@@ -1,0 +1,1598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dead End Finder</title>
+<meta name="claude:search" content="A research dashboard of cancer research dead ends: stopped clinical trials with posted results, published papers reporting that a drug did not work or was not safe, and anonymous lab reports from researchers. Search a drug, lab code or gene, open a page per drug, check a candidate list, ask Claude to explain why a trial ended with a verified quote, watch drugs for new dead ends, save records with notes, and log a failed experiment for review. Looks like a modern SaaS analytics app with a sidebar and command search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fafafa,#0a0a0b);--panel:light-dark(#fff,#111113);--sunk:light-dark(#f4f4f5,#18181b);
+--border:light-dark(#e8e8ea,#232327);--border-2:light-dark(#d9d9de,#2e2e33);
+--text:light-dark(#0a0a0b,#ededef);--muted:light-dark(#6b6b76,#a1a1aa);--faint:light-dark(#9b9ba5,#71717a);
+--brand:#f5b400;
+--efficacy:light-dark(#e5484d,#eb5a5f);--enrollment:light-dark(#3b6fe0,#5b86f0);--safety:light-dark(#d4930a,#c98a08);
+--rest:light-dark(#c4c4cc,#4a4a52);--business:var(--rest);--supply:var(--rest);--logistics:var(--rest);--other:var(--rest);--unknown:var(--rest);
+--shadow:light-dark(0 1px 2px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.4));
+--nav-w:232px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Geist,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--enrollment);outline-offset:2px}
+
+/* shell */
+.app{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);min-height:100%}
+.nav{position:sticky;top:0;height:100vh;border-right:1px solid var(--border);background:var(--bg);display:flex;flex-direction:column;padding:16px 12px calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-weight:600;font-size:15px;text-decoration:none}
+.brand svg{width:22px;height:22px;flex:none}
+.nav-l{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.nav-l a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;min-height:36px}
+.nav-l a:hover{background:var(--sunk);color:var(--text)}
+.nav-l a[aria-current=page]{background:var(--panel);color:var(--text);box-shadow:inset 0 0 0 1px var(--border),var(--shadow)}
+.nav-l svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-l .ct{margin-left:auto;font-size:12px;color:var(--faint)}
+.nav-h{margin:20px 10px 6px;font-size:12px;font-weight:500;color:var(--faint)}
+.nav-f{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--border);font-size:12px;color:var(--faint);line-height:1.5}
+.nav-f a{color:var(--muted)}
+
+.main{display:flex;flex-direction:column;min-height:100vh}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:56px;padding:0 max(24px,env(safe-area-inset-right,0px)) 0 24px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.menu{display:none;border:1px solid var(--border);background:var(--panel);border-radius:8px;width:36px;height:36px;align-items:center;justify-content:center}
+.menu svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none}
+.crumbs{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--text)}
+.crumbs b{color:var(--text);font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.crumbs i{font-style:normal;color:var(--faint)}
+.search{position:relative;margin-left:auto;width:min(440px,46vw)}
+.search>svg{position:absolute;left:11px;top:50%;width:15px;height:15px;transform:translateY(-50%);stroke:var(--faint);fill:none;stroke-width:1.8;pointer-events:none}
+#q{width:100%;height:36px;border:1px solid var(--border);border-radius:9px;background:var(--panel);padding:0 52px 0 34px;outline:none;box-shadow:var(--shadow)}
+#q:focus{border-color:var(--enrollment);box-shadow:0 0 0 3px color-mix(in srgb,var(--enrollment) 22%,transparent)}
+#q::placeholder{color:var(--faint)}
+#q::-webkit-search-cancel-button{display:none}
+#q:not(:placeholder-shown)~.kbd{display:none}
+.kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:500 11px "Geist Mono",monospace;color:var(--faint);border:1px solid var(--border);border-radius:5px;padding:1px 5px;background:var(--sunk)}
+.dd{position:absolute;left:0;right:0;top:42px;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px -8px rgba(0,0,0,.18);padding:6px;max-height:70vh;overflow:auto}
+.dd-h{padding:6px 10px 4px;font-size:12px;color:var(--faint);font-weight:500}
+.opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px}
+.opt[aria-selected=true]{background:var(--sunk)}
+.opt .nm{font-weight:500}
+.opt .al{color:var(--faint);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt .n{margin-left:auto;font:500 12px "Geist Mono",monospace;color:var(--muted)}
+.opt svg{width:15px;height:15px;stroke:var(--faint);fill:none;stroke-width:1.8;flex:none}
+
+.view{padding:28px 24px 64px;width:100%;max-width:1280px;margin:0 auto}
+
+/* page parts */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ph h1{margin:0;font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.ph p{margin:6px 0 0;color:var(--muted);max-width:72ch;font-size:14px}
+.aka{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--panel);font-size:12px;color:var(--muted);font-weight:500}
+.linkish{border:0;background:none;padding:0 4px;color:var(--enrollment);font-size:12px;font-weight:500;min-height:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.kpi .l{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:500;font-size:13px}
+.kpi .l i{width:8px;height:8px;border-radius:2px}
+.kpi .v{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:8px;font-variant-numeric:tabular-nums}
+.kpi .s{color:var(--faint);font-size:13px;margin-top:2px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.grid.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column}
+.panel>.panel-b{flex:1;display:flex;flex-direction:column}
+.panel>.panel-b>.chart{flex:1}
+.panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 18px 0}
+.panel-h h2{margin:0;font-size:14px;font-weight:600}
+.panel-h p{margin:0;color:var(--faint);font-size:12px}
+.panel-b{padding:14px 18px 18px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);padding:12px 18px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:2px}
+
+/* charts */
+.chart{position:relative;min-height:230px}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart .grid-l{stroke:var(--border);stroke-width:1}
+.chart .ax{fill:var(--faint);font:11px "Geist Mono",monospace}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px -6px rgba(0,0,0,.2);padding:10px 12px;font-size:12px;min-width:170px;z-index:5}
+.tip b{display:block;font-size:13px;margin-bottom:6px}
+.tip div{display:flex;align-items:center;gap:8px;line-height:1.7}
+.tip i{width:8px;height:8px;border-radius:2px}
+.tip span{margin-left:auto;font-family:"Geist Mono",monospace;padding-left:14px}
+.bars{display:grid;gap:12px}
+.bar-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.bar-r .nm{display:flex;align-items:center;gap:8px;font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar-r .nm i{width:8px;height:8px;border-radius:2px;flex:none}
+.bar-r .nv{font:500 12px "Geist Mono",monospace;color:var(--muted)}
+.bar-r .nv em{font-style:normal;color:var(--faint);margin-left:6px}
+.bar-r .tr{grid-column:1 / -1;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.bar-r .tr span{display:block;height:100%;border-radius:3px}
+button.bar-r{border:0;background:none;padding:4px 6px;margin:-4px -6px;border-radius:8px;text-align:left;width:calc(100% + 12px)}
+button.bar-r:hover{background:var(--sunk)}
+.mix{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--sunk);gap:1px;min-width:80px}
+.mix span{display:block;height:100%}
+
+/* tables */
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border)}
+.segc{display:inline-flex;background:var(--sunk);border-radius:9px;padding:3px;gap:2px}
+.segc button{border:0;background:none;border-radius:7px;padding:0 10px;height:30px;font-weight:500;color:var(--muted)}
+.segc button[aria-pressed=true]{background:var(--panel);color:var(--text);box-shadow:var(--shadow),inset 0 0 0 1px var(--border)}
+.segc button em{font-style:normal;color:var(--faint);margin-left:4px;font-size:12px}
+.tbar select,.tbar input{height:36px;border:1px solid var(--border);border-radius:9px;background:var(--panel);padding:0 10px;outline:none}
+.tbar input{flex:1;min-width:160px;max-width:280px;margin-left:auto}
+.tbar input:focus,.tbar select:focus{border-color:var(--enrollment)}
+.tscroll{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-weight:500;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;background:var(--panel)}
+.tbl th:first-child,.tbl td:first-child{padding-left:18px}
+.tbl th:last-child,.tbl td:last-child{padding-right:18px}
+.tbl th button{border:0;background:none;padding:0;font-weight:500;color:inherit;display:inline-flex;align-items:center;gap:4px}
+.tbl th[aria-sort] button{color:var(--text)}
+.tbl th button::after{content:"";width:8px;height:8px;opacity:.5;background:currentColor;clip-path:polygon(50% 0,100% 40%,0 40%,0 60%,100% 60%,50% 100%)}
+.tbl th[aria-sort=ascending] button::after{clip-path:polygon(50% 0,100% 60%,0 60%);opacity:1}
+.tbl th[aria-sort=descending] button::after{clip-path:polygon(0 40%,100% 40%,50% 100%);opacity:1}
+.tbl td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tbody tr{cursor:pointer}
+.tbl tbody tr:hover td{background:var(--sunk)}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl .num{text-align:right;font-family:"Geist Mono",monospace;font-variant-numeric:tabular-nums}
+.tbl th.num{font-family:inherit}
+.tbl th.num button{flex-direction:row-reverse}
+.tbl .dim{color:var(--muted);white-space:nowrap}
+.rsn{display:inline-flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
+.rsn i{width:8px;height:8px;border-radius:2px;flex:none}
+.tt{font-weight:500;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:62ch}
+.tm{color:var(--faint);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62ch}
+.tbl.drugs .tm{max-width:34ch}
+@media(max-width:1280px){.tbl.drugs .h-lg{display:none}}
+.tbl.drugs td:first-child{min-width:220px}
+.idc{font:12px "Geist Mono",monospace;color:var(--muted);white-space:nowrap}
+.tfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.pager{display:flex;gap:6px}
+.btn{height:32px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);font-weight:500;box-shadow:var(--shadow)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.none{padding:40px 18px;text-align:center;color:var(--muted)}
+.none b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+.lbl{display:block;font-weight:500;margin-bottom:8px}
+textarea{width:100%;min-height:170px;resize:vertical;border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:12px 14px;font:14px/1.6 "Geist Mono",ui-monospace,monospace;color:var(--text);outline:none}
+textarea:focus{border-color:var(--enrollment);box-shadow:0 0 0 3px color-mix(in srgb,var(--enrollment) 22%,transparent)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.row .hint{color:var(--faint);font-size:13px;margin-left:4px}
+.btn.primary:hover{opacity:.9}
+.vd{display:inline-flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
+.vd i{width:8px;height:8px;border-radius:50%;flex:none}
+.vd.v-failed i{background:var(--efficacy)}.vd.v-unfinished i{background:var(--enrollment)}.vd.v-unclear i{background:var(--rest)}.vd.v-none i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--faint)}
+.segc{max-width:100%;overflow-x:auto;scrollbar-width:none}.segc button{white-space:nowrap;flex:none}
+.callout{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--panel);margin-bottom:12px;color:var(--muted);font-size:13px}
+.callout b{color:var(--text);font-weight:600}
+.callout svg{width:16px;height:16px;flex:none;margin-top:2px;stroke:var(--enrollment);fill:none;stroke-width:1.8}
+.foot-note{margin:12px 0 0;color:var(--faint);font-size:12px}
+.sv{width:32px;height:32px;border:1px solid transparent;border-radius:8px;background:none;display:inline-flex;align-items:center;justify-content:center;color:var(--faint);flex:none}
+.sv:hover{background:var(--sunk);color:var(--text);border-color:var(--border)}
+.sv svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round}
+.sv[aria-pressed=true]{color:var(--brand)}.sv[aria-pressed=true] svg{fill:var(--brand);stroke:var(--brand)}
+.tbl .c-sv{width:44px;padding-right:12px!important;text-align:right}
+.dr-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.dr-act .open{margin-top:0}
+.btn.save{display:inline-flex;align-items:center;gap:6px;height:34px}
+.btn.save svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round}
+.btn.save[aria-pressed=true] svg{fill:var(--brand);stroke:var(--brand)}
+.notebox{margin-top:16px}
+.notebox textarea{min-height:84px;font-family:inherit;font-size:14px}
+.notebox small{display:block;color:var(--faint);font-size:12px;margin-top:6px}
+.snote{margin-top:4px;font-size:13px;color:var(--text);border-left:2px solid var(--brand);padding-left:8px;max-width:62ch}
+.store{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--faint)}
+.store i{width:6px;height:6px;border-radius:50%;background:var(--faint)}
+.store.acct i{background:#2fa36b}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 14px;border-radius:10px;font-weight:500;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);animation:fade .15s ease}
+
+/* recent list */
+.feed{list-style:none;margin:0;padding:0}
+.feed li{border-top:1px solid var(--border)}
+.feed li:first-child{border-top:0}
+.feed button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;width:100%;border:0;background:none;text-align:left;padding:12px 18px;align-items:start}
+.feed button:hover{background:var(--sunk)}
+.feed .rsn{grid-row:1 / 3;padding-top:2px}
+.feed .rsn span{display:none}
+.feed .yr{font:12px "Geist Mono",monospace;color:var(--faint)}
+
+/* about */
+.prose{max-width:72ch;font-size:15px;line-height:1.65}
+.prose h2{font-size:16px;margin:28px 0 6px}
+.prose p,.prose li{color:var(--muted)}
+.prose b{color:var(--text);font-weight:600}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:40;animation:fade .15s ease}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--panel);border-left:1px solid var(--border);z-index:41;display:flex;flex-direction:column;box-shadow:-24px 0 48px -12px rgba(0,0,0,.25);animation:slide .2s ease}
+.dr-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.dr-h .x{margin-left:auto;width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:var(--panel);display:flex;align-items:center;justify-content:center}
+.dr-h .x svg{width:14px;height:14px;stroke:currentColor;stroke-width:2}
+.dr-b{padding:20px 18px calc(28px + env(safe-area-inset-bottom,0px));overflow:auto}
+.dr-b h3{margin:0;font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+.dr-b .open{display:inline-flex;align-items:center;gap:6px;margin-top:14px;height:34px;padding:0 12px;border-radius:8px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:500}
+.quote{margin:20px 0 0;padding:14px 16px;background:var(--sunk);border-radius:10px;border-left:3px solid var(--c)}
+.quote small{display:block;color:var(--faint);font-size:12px;font-weight:500;margin-bottom:4px}
+.quote p{margin:0;font-size:15px;line-height:1.55}
+dl.facts{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 14px;margin:22px 0 0;font-size:13px}
+.facts dt{color:var(--faint)}
+.facts dd{margin:0}
+.facts .dlinks{display:flex;flex-wrap:wrap;gap:6px}
+.facts .dlinks button{border:1px solid var(--border);background:var(--panel);border-radius:6px;height:26px;padding:0 8px;font-size:12px;font-weight:500}
+.facts .dlinks button:hover{border-color:var(--border-2);background:var(--sunk)}
+.note{margin-top:22px;font-size:12px;color:var(--faint)}
+@keyframes slide{from{transform:translateX(24px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim{animation:none}}
+
+/* phones and narrow panes */
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .nav{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:50;transform:translateX(-100%);transition:transform .2s ease;background:var(--panel);padding-top:calc(16px + env(safe-area-inset-top,0px))}
+ .app.open .nav{transform:none;box-shadow:24px 0 48px -12px rgba(0,0,0,.3)}
+ .menu{display:inline-flex}
+ .top{padding:0 16px;padding-top:env(safe-area-inset-top,0px);height:calc(56px + env(safe-area-inset-top,0px))}
+ .crumbs{display:none}
+ .search{width:auto;flex:1}
+ #q{font-size:16px}
+ .kbd{display:none}
+ .view{padding:20px 16px 56px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid,.grid.even{grid-template-columns:minmax(0,1fr)}
+ .tbar input{max-width:none;margin-left:0;flex-basis:100%}
+ .tbl.rec thead{display:none}
+ .tbl.rec tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:8px;padding:12px 16px;border-bottom:1px solid var(--border)}
+ .tbl.rec td{border:0;padding:0!important}
+ .tbl.rec .c-r{grid-column:1}.tbl.rec .c-y{grid-column:2;grid-row:1;text-align:right}.tbl.rec .c-sv{grid-column:3;grid-row:1;width:auto}
+ .tbl.rec .c-t{grid-column:1 / -1;margin-top:6px}
+ .tbl.rec .c-p,.tbl.rec .c-id{display:none}
+ .tbl.rec tbody tr:hover td{background:none}
+ .tbl.drugs .h-sm{display:none}
+ dl.facts{grid-template-columns:100px minmax(0,1fr)}
+}
+@media(max-width:900px){.nav-scrim{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.3)}}
+
+/* posted results */
+.res{margin-top:20px;border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.res h4{margin:0 0 10px;font-size:13px;font-weight:600}
+.res-o{padding:10px 0;border-top:1px solid var(--border)}
+.res-o:first-of-type{border-top:0;padding-top:0}
+.res-o b{display:block;font-weight:500;font-size:14px;line-height:1.45}
+.res-tf{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+.res-o ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.res-o li{margin:2px 0}
+.res-o p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.res-p{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px!important}
+.res-src{margin:10px 0 0;font-size:12px;color:var(--faint)}
+.quote .qn{margin-top:8px;font-size:13px;color:var(--muted)}
+/* AI reading */
+.ai{margin-top:14px}
+.ai>.btn{display:inline-flex;align-items:center;gap:7px;height:34px}
+.ai>.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.ai-h{display:block;color:var(--faint);font-size:12px;margin-top:6px}
+.ai-card{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--panel);box-shadow:inset 3px 0 0 var(--c,var(--border))}
+.ai-card small{display:block;color:var(--faint);font-size:12px;font-weight:500;margin-bottom:6px}
+.ai-card p{margin:8px 0 0;font-size:14px;line-height:1.55}
+.ai-v{margin-top:2px}
+.ai-card blockquote{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:var(--sunk);font-size:13px;line-height:1.5}
+.ai-card blockquote span{display:block;font-size:12px;margin-top:4px;color:var(--faint)}
+.ai-card blockquote.ok span::before{content:"✓ ";color:#2fa36b;font-weight:600}
+.ai-card blockquote.bad span::before{content:"! ";color:var(--safety);font-weight:700}
+.ai-x{color:var(--muted);font-size:13px!important}
+.ai-x b{color:var(--text);font-weight:600}
+.ai-f{color:var(--faint);font-size:12px!important}
+.ai-card .sk{height:10px;border-radius:5px;background:var(--sunk);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.ai-card .linkish{margin-top:10px}
+/* watchlist */
+.nav-l .ct.hot{background:var(--efficacy);color:#fff;border-radius:9px;padding:0 6px;min-width:18px;text-align:center}
+.callout.hot svg{stroke:var(--efficacy)}
+.callout a{color:var(--text);font-weight:500}
+.wcard{margin-bottom:12px}
+.wcard h2 .linkish{font:inherit;color:var(--text)}
+.wact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;background:color-mix(in srgb,var(--efficacy) 14%,transparent);color:var(--text);font-size:12px;font-weight:600}
+.dim{color:var(--faint);font-size:13px}
+/* forms */
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:500;font-size:13px}
+.form input:not([type=checkbox]),.form select{height:38px;border:1px solid var(--border);border-radius:9px;background:var(--panel);padding:0 10px;outline:none;font-weight:400;font-size:14px;color:var(--text);width:100%}
+.form textarea{min-height:92px;font-family:inherit;font-size:14px;font-weight:400}
+.form input:focus,.form select:focus{border-color:var(--enrollment);box-shadow:0 0 0 3px color-mix(in srgb,var(--enrollment) 22%,transparent)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.req{font-weight:400;color:var(--faint);font-size:12px;margin-left:6px}
+.form label.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);line-height:1.5}
+.ck input{margin-top:3px;width:16px;height:16px;flex:none;accent-color:var(--text)}
+.mine{list-style:none;margin:8px 0;padding:0;font-size:13px}
+.mine li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--border)}
+.mine em{font-style:normal;color:var(--faint);white-space:nowrap}
+.rvi{padding:14px 18px;border-top:1px solid var(--border)}
+.rvi:first-child{border-top:0}
+.rvi pre{margin:0;white-space:pre-wrap;font:13px/1.55 "Geist Mono",ui-monospace,monospace;color:var(--text);background:var(--sunk);border-radius:8px;padding:12px}
+@media (max-width:720px){.f2{grid-template-columns:1fr}}
+
+.rep-filt { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:10px 16px;
+            border-bottom:1px solid var(--bd); font-size:13px; }
+.rep-filt label { display:flex; align-items:center; gap:7px; font-weight:550; cursor:pointer; }
+.rep-filt .tm { font-size:12px; }
+.tagw { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; font-size:11px;
+         font-weight:600; letter-spacing:.01em; vertical-align:2px; cursor:help;
+         background:light-dark(#fdf2d8,#3a2f12); color:light-dark(#7a5a00,#e8c76a);
+         border:1px solid light-dark(#e8d08a,#5c4a1c); }
+/* tried again */
+.tbl.rep td{vertical-align:top}
+.tbl.rep .c-tl{min-width:210px;width:38%}
+.rep-h .segc{margin-left:auto}
+.tbl.rep .tm{font-weight:400;margin-top:2px}
+.tbl.rep .lk{font:inherit;color:var(--text);padding:0}
+.tbl.rep .lk:hover{color:var(--enrollment)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border:1px solid var(--border);border-radius:13px;background:var(--panel);font:500 12px/1 "Geist Mono",ui-monospace,monospace;color:var(--text);cursor:pointer}
+.chip:hover{border-color:var(--border-2);background:var(--sunk)}
+.chip i{width:7px;height:7px;border-radius:50%;flex:none}
+.chip-more{display:inline-flex;align-items:center;height:26px;color:var(--faint);font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.none.none-l{text-align:left;max-width:68ch;margin:0 auto;padding:32px 20px}
+.none.none-l b{text-align:left}
+.none.none-l p{margin:0 0 12px;font-size:14px;line-height:1.6}
+.none.none-l p b{display:inline;font-size:inherit;margin:0}
+.none.none-l em{font-style:italic}
+
+.minibar{display:block;height:3px;border-radius:2px;background:var(--text);opacity:.22;width:var(--w);margin-top:5px;margin-left:auto}
+
+.prose sup{font-size:11px;color:var(--enrollment);font-weight:600;margin-left:1px}
+.refs{margin:10px 0 0;padding-left:20px;font-size:13px;line-height:1.6;color:var(--muted)}
+.refs li{margin-bottom:8px}
+.refs i{font-style:italic}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <nav class="nav" aria-label="Main">
+  <a class="brand" href="#overview" data-nav="overview">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="2.6" transform="rotate(45 12 12)" fill="var(--brand)"/><path d="M8.5 9.2h7M12 9.2v7.3" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg>
+   Dead End Finder
+  </a>
+  <ul class="nav-l" id="navl">
+   <li><a href="#overview" data-nav="overview"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Overview</a></li>
+   <li><a href="#drugs" data-nav="drugs"><svg viewBox="0 0 24 24"><rect x="2.8" y="8.2" width="18.4" height="7.6" rx="3.8" transform="rotate(-40 12 12)"/><path d="M9.2 8.7l6 5.6"/></svg>Drugs<span class="ct" id="ct-drugs"></span></a></li>
+   <li><a href="#trials" data-nav="trials"><svg viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v5.2L5 18a2 2 0 0 0 1.8 2.9h10.4A2 2 0 0 0 19 18l-5-9.3V3.5"/><path d="M7.4 14h9.2"/></svg>Stopped trials<span class="ct" id="ct-trials"></span></a></li>
+   <li><a href="#targets" data-nav="targets"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></svg>Targets<span class="ct" id="ct-targets"></span></a></li>
+   <li><a href="#completed" data-nav="completed"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5 11-11"/><path d="M4 19.5h16"/></svg>Missed endpoint<span class="ct" id="ct-completed"></span></a></li>
+   <li><a href="#papers" data-nav="papers"><svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></svg>Negative papers<span class="ct" id="ct-papers"></span></a></li>
+   <li><a href="#reports" data-nav="reports"><svg viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v6l-4.8 8.6A1.6 1.6 0 0 0 7.1 20.5h9.8a1.6 1.6 0 0 0 1.4-2.4l-4.8-8.6v-6"/><circle cx="10.5" cy="16" r=".6"/><circle cx="13.5" cy="14" r=".6"/></svg>Lab reports<span class="ct" id="ct-reports"></span></a></li>
+  </ul>
+  <p class="nav-h">Tools</p>
+  <ul class="nav-l">
+   <li><a href="#check" data-nav="check"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg>Check a list</a></li>
+   <li><a href="#repeat" data-nav="repeat"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4.2v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 19.8v-4.5h4.5"/></svg>Tried again<span class="ct" id="ct-rep"></span></a></li>
+   <li><a href="#unfinished" data-nav="unfinished"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4.5V9h-4.5"/></svg>Unfinished trials<span class="ct" id="ct-unf"></span></a></li>
+   <li><a href="#saved" data-nav="saved"><svg viewBox="0 0 24 24"><path d="M6.5 3.8h11a1 1 0 0 1 1 1v15.4l-6.5-4.3-6.5 4.3V4.8a1 1 0 0 1 1-1z"/></svg>Saved<span class="ct" id="ct-saved"></span></a></li>
+   <li><a href="#watch" data-nav="watch"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Watchlist<span class="ct" id="ct-watch"></span></a></li>
+   <li><a href="#log" data-nav="log"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Log a failed experiment</a></li>
+  </ul>
+  <p class="nav-h">Reference</p>
+  <ul class="nav-l">
+   <li><a href="#about" data-nav="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg>About the data</a></li>
+  </ul>
+  <div class="nav-f"><span id="built"></span><br>Sources: <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a>, <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubMed</a><br>A research tool, not medical advice.</div>
+ </nav>
+ <div class="main">
+  <header class="top">
+   <button class="menu" id="menu" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <div class="crumbs" id="crumbs"></div>
+   <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a drug, lab code, gene or combo" role="combobox" aria-expanded="false" aria-controls="dd" aria-autocomplete="list" aria-label="Search a drug, lab code, gene or combo">
+    <span class="kbd" id="kbd">Ctrl K</span>
+    <div class="dd" id="dd" role="listbox" hidden></div>
+   </div>
+  </header>
+  <div class="view" id="view"><p class="none" id="loading">Loading the archive…</p></div>
+ </div>
+</div>
+<div id="drawer-root"></div>
+
+<script>
+(async () => {
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm = s => String(s).toLowerCase().replace(/\s+/g, " ").trim();
+const fmt = n => n.toLocaleString("en-US");
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const plural = (n, w, p) => `${fmt(n)} ${n === 1 ? w : (p || w + "s")}`;
+
+// ---------------------------------------------------------------- data
+let DATA = /*__DATA__*/null;
+if (!DATA) {
+ try {
+  const r = await fetch("dead-ends.json");
+  if (!r.ok) throw 0;
+  const reader = r.body.getReader(); const parts = []; let got = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; $("loading").textContent = `Loading the archive… ${(got / 1e6).toFixed(1)} MB`; }
+  DATA = JSON.parse(await new Blob(parts).text());
+ } catch (e) { $("loading").textContent = "The archive didn't load. Refresh the page to try again."; return; }
+}
+const T = DATA.trials, D = DATA.drugs, DN = D.map(g => g.map(nm)), AKA = DATA.aka || D.map(g => g.slice(1));
+const NOW = new Date().getFullYear();
+const R = [["efficacy","Didn't work"],["safety","Safety problems"],["enrollment","Couldn't enroll"],["business","Business or funding"],
+ ["supply","Drug supply"],["logistics","Site or staff"],["other","Other reason"],["unknown","No reason given"]];
+const RN = Object.fromEntries(R), RANK = Object.fromEntries(R.map(([k], i) => [k, i]));
+// chart series: red and amber never sit next to each other
+const SER = [["efficacy","Didn't work"],["enrollment","Couldn't enroll"],["safety","Safety problems"],["rest","Everything else"]];
+const ser = r => r === "efficacy" || r === "safety" || r === "enrollment" ? r : "rest";
+T.forEach((t, i) => { t.i = i; t.y = +t.yr || 0; t.txt = nm([t.t, t.c.join(" "), t.k.join(" "), t.d.map(g => D[g].join(" ")).join(" ")].join(" ")); });
+const byDrug = D.map(() => []); T.forEach(t => t.d.forEach(g => byDrug[g].push(t)));
+const TR = T.filter(t => t.s === "t"), PA = T.filter(t => t.s === "p"), CM = T.filter(t => t.s === "c");
+function stats(recs) {
+ const c = { n: recs.length, t: 0, p: 0, lr: 0, cm: 0, last: 0 }; R.forEach(([k]) => c[k] = 0);
+ for (const r of recs) { c[r.r]++; r.s === "p" ? c.p++ : r.s === "r" ? c.lr++ : r.s === "c" ? c.cm++ : c.t++; if (r.y > c.last && r.y <= NOW) c.last = r.y; }
+ return c;
+}
+const DS = D.map((g, i) => byDrug[i].length ? stats(byDrug[i]) : null);
+const DRUGS = DS.map((s, g) => s && s.n >= 2 ? g : -1).filter(g => g >= 0).sort((a, b) => DS[b].n - DS[a].n);
+$("ct-drugs").textContent = fmt(DRUGS.length); $("ct-trials").textContent = fmt(TR.length); $("ct-papers").textContent = fmt(PA.length); $("ct-completed").textContent = fmt(CM.length);
+$("built").textContent = `Updated ${DATA.built}`;
+if (/Mac|iPhone|iPad/.test(navigator.platform || "")) $("kbd").textContent = "⌘K";
+
+// ---------------------------------------------------------------- search
+const terms = q => q.split(/\s*(?:\+|,|&|\bvs\.?\b|\bversus\b|\band\b|\bwith\b|\bplus\b)\s*/i).map(nm).filter(s => s.length >= 2);
+const starts = (n, term) => n.startsWith(term) || n.includes(" " + term) || n.includes("-" + term) || n.includes("(" + term);
+const groupsFor = term => { const o = []; DN.forEach((g, i) => { if (g.some(n => n === term || (term.length >= 3 && starts(n, term)))) o.push(i); }); return o; };
+function runSearch(q) {
+ const info = terms(q).map(term => ({ term, g: new Set(groupsFor(term)), re: new RegExp("(^|[^a-z0-9])" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i") }));
+ const hits = info.length ? T.filter(t => info.every(x => t.d.some(d => x.g.has(d)) || x.re.test(t.txt))) : [];
+ return { info, hits };
+}
+
+// ---------------------------------------------------------------- small views
+const dot = k => `<i style="background:var(--${k})"></i>`;
+const rsn = k => `<span class="rsn">${dot(k)}<span>${RN[k]}</span></span>`;
+const status = t => t.s === "p" ? "Paper" : t.s === "r" ? "Lab report" : t.s === "c" ? "Completed, missed endpoint" : t.st.charAt(0) + t.st.slice(1).toLowerCase();
+const recUrl = t => t.s === "r" ? "" : t.s === "p" ? "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(t.id) + "/" : "https://clinicaltrials.gov/study/" + encodeURIComponent(t.id);
+
+function kpis(s) {
+ const k = (lab, v, sub, key) => `<div class="kpi"><div class="l">${key ? dot(key) : ""}${lab}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
+ return `<div class="kpis">
+  ${k("Dead ends on record", fmt(s.n), [s.t ? plural(s.t, "stopped trial") : "", s.cm ? `${fmt(s.cm)} missed endpoint` : "", s.p ? plural(s.p, "paper") : "", s.lr ? plural(s.lr, "lab report") : ""].filter(Boolean).join(" · ") || "none")}
+  ${k("Didn't work", fmt(s.efficacy), `${pct(s.efficacy, s.n)}% of dead ends`, "efficacy")}
+  ${k("Safety problems", fmt(s.safety), `${pct(s.safety, s.n)}% of dead ends`, "safety")}
+  ${k("Couldn't enroll", fmt(s.enrollment), `${pct(s.enrollment, s.n)}% of dead ends`, "enrollment")}
+ </div>`;
+}
+function reasonBars(s) {
+ // the bar's length is the share of all records, the same number the label shows:
+ // scaling it to the largest reason instead would draw a 31% bar as a full one
+ return `<div class="bars">${R.filter(([k]) => s[k]).map(([k, l]) => `<div class="bar-r"><span class="nm">${dot(k)}${l}</span><span class="nv">${fmt(s[k])}<em>${pct(s[k], s.n)}%</em></span><span class="tr"><span style="width:${(s.n ? s[k] / s.n * 100 : 0).toFixed(2)}%;background:var(--${k})"></span></span></div>`).join("")}</div>`;
+}
+function mix(s) {
+ const rest = s.n - s.efficacy - s.safety - s.enrollment;
+ return `<span class="mix" title="Didn't work ${s.efficacy} · Couldn't enroll ${s.enrollment} · Safety ${s.safety} · Everything else ${rest}">${[["efficacy", s.efficacy], ["enrollment", s.enrollment], ["safety", s.safety], ["rest", rest]].filter(([, n]) => n).map(([k, n]) => `<span style="flex:${n};background:var(--${k})"></span>`).join("")}</span>`;
+}
+function topList(items, drugLinks) {
+ if (!items.length) return `<p class="none" style="padding:24px 0">Nothing recorded.</p>`;
+ const max = items[0][1];
+ return `<div class="bars">${items.map(([label, n, g]) => {
+  const inner = `<span class="nm">${esc(label)}</span><span class="nv">${fmt(n)}</span><span class="tr"><span style="width:${n / max * 100}%;background:var(--text);opacity:.75"></span></span>`;
+  return drugLinks ? `<button type="button" class="bar-r" data-drug="${g}">${inner}</button>` : `<div class="bar-r">${inner}</div>`;
+ }).join("")}</div>`;
+}
+// "Carcinoma, Non-Small-Cell Lung", "NSCLC" and "Non Small Cell Lung Cancer" are one cancer
+function condKey(x) {
+ let s = nm(x).replace(/\bnsclc\b/g, "non small cell lung cancer").replace(/\bsclc\b/g, "small cell lung cancer").replace(/\bcrc\b/g, "colorectal cancer").replace(/\baml\b/g, "acute myeloid leukemia").replace(/\ball\b/g, "acute lymphoblastic leukemia").replace(/\bcll\b/g, "chronic lymphocytic leukemia").replace(/\bhcc\b/g, "hepatocellular carcinoma").replace(/\brcc\b/g, "renal cell carcinoma");
+ s = s.replace(/leukaemia/g, "leukemia").replace(/tumou?rs?|neoplasms?|carcinomas?|cancers?|malignanc(y|ies)/g, "cancer").replace(/[^a-z ]/g, " ");
+ const w = [...new Set(s.split(/\s+/).filter(x => x && !["of","the","and","stage","advanced","metastatic","recurrent","refractory","relapsed","adult","unresectable","or","in","with","iv","iii","ii","i"].includes(x)))];
+ if (w.length > 1 && w.includes("cancer") && !w.includes("small") ) { /* keep */ }
+ return w.sort().join(" ");
+}
+function topConditions(recs, k = 6) {
+ const c = new Map();
+ recs.forEach(t => { const seen = new Set(); t.c.forEach(x => { const key = condKey(x); if (!key || seen.has(key)) return; seen.add(key); const e = c.get(key) || { n: 0, labels: new Map() }; e.n++; e.labels.set(x.trim(), (e.labels.get(x.trim()) || 0) + 1); c.set(key, e); }); });
+ return [...c.values()].sort((a, b) => b.n - a.n).slice(0, k).map(e => [[...e.labels].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0], e.n]);
+}
+function partners(recs, self, k = 6) {
+ const c = new Map();
+ recs.forEach(t => t.d.forEach(g => { if (!self.has(g)) c.set(g, (c.get(g) || 0) + 1); }));
+ return [...c].sort((a, b) => b[1] - a[1]).slice(0, k).map(([g, n]) => [D[g][0], n, g]);
+}
+const panel = (title, note, body, extra = "") => `<section class="panel"><div class="panel-h"><h2>${title}</h2>${note ? `<p>${note}</p>` : ""}</div>${extra}<div class="panel-b">${body}</div></section>`;
+const legend = () => `<div class="legend">${SER.map(([k, l]) => `<span>${dot(k)}${l}</span>`).join("")}</div>`;
+
+// ---------------------------------------------------------------- year chart
+const charts = [];
+function yearChart(recs) { charts.push(recs); return `<div class="chart" data-chart="${charts.length - 1}" role="img" aria-label="Dead ends by year"></div>`; }
+function niceStep(max) { const raw = max / 4, p = 10 ** Math.floor(Math.log10(raw || 1)); return [1, 2, 5, 10].map(m => m * p).find(s => s >= raw) || p; }
+function drawChart(el) {
+ const recs = charts[+el.dataset.chart]; if (!recs) return;
+ const now = new Date().getFullYear();
+ const ys = recs.map(t => t.y).filter(y => y >= 1990 && y <= now);
+ if (!ys.length) { el.innerHTML = `<p class="none">No dated records.</p>`; return; }
+ let a = Math.max(Math.min(...ys), now - 31), b = Math.max(...ys);
+ if (b - a < 9) a = Math.max(1990, b - 9);
+ const years = []; for (let y = a; y <= b; y++) years.push(y);
+ const by = new Map(years.map(y => [y, { efficacy: 0, enrollment: 0, safety: 0, rest: 0 }]));
+ recs.forEach(t => { if (!t.y) return; const c = by.get(Math.max(t.y, a)); if (c) c[ser(t.r)]++; });
+ const tot = c => c.efficacy + c.enrollment + c.safety + c.rest;
+ const max = Math.max(1, ...[...by.values()].map(tot));
+ const step = niceStep(max), top = Math.ceil(max / step) * step;
+ const W = el.clientWidth, H = el.clientHeight, L = 40, B = 22, Tp = 6, Rr = 4;
+ const iw = W - L - Rr, ih = H - B - Tp, bw = iw / years.length, gap = Math.min(4, bw * .25);
+ const Y = v => Tp + ih - v / top * ih;
+ let svg = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+ for (let v = 0; v <= top; v += step) svg += `<line class="grid-l" x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+ const every = years.length > 24 ? 5 : years.length > 12 ? 2 : 1;
+ years.forEach((y, i) => {
+  const x = L + i * bw + gap / 2, w = Math.max(1, bw - gap), c = by.get(y);
+  let base = Y(0); const segs = SER.map(([k]) => [k, c[k]]).filter(([, n]) => n);
+  segs.forEach(([k, n], j) => {
+   const h = n / top * ih, yTop = base - h, last = j === segs.length - 1, gapH = j ? 1.5 : 0;
+   const hh = Math.max(0, h - gapH);
+   if (last && hh > 3) { const r = Math.min(3, w / 2, hh); svg += `<path d="M${x} ${base - gapH} V${yTop + r} Q${x} ${yTop} ${x + r} ${yTop} H${x + w - r} Q${x + w} ${yTop} ${x + w} ${yTop + r} V${base - gapH} Z" fill="var(--${k})"/>`; }
+   else svg += `<rect x="${x}" y="${yTop}" width="${w}" height="${hh}" fill="var(--${k})"/>`;
+   base = yTop;
+  });
+  if ((y - a) % every === 0) svg += `<text class="ax" x="${L + i * bw + bw / 2}" y="${H - 4}" text-anchor="middle">${every === 1 ? String(y).slice(2).padStart(3, "'") : y}</text>`;
+  svg += `<rect data-y="${y}" x="${L + i * bw}" y="${Tp}" width="${bw}" height="${ih}" fill="transparent"/>`;
+ });
+ svg += `</svg><div class="tip" hidden></div>`;
+ el.innerHTML = svg;
+ const tip = el.querySelector(".tip");
+ el.onpointermove = e => {
+  const r = e.target.closest("rect[data-y]"); if (!r) { tip.hidden = true; return; }
+  const y = +r.dataset.y, c = by.get(y);
+  tip.innerHTML = `<b>${y} · ${plural(tot(c), "dead end")}</b>${SER.map(([k, l]) => `<div>${dot(k)}${l}<span>${fmt(c[k])}</span></div>`).join("")}`;
+  tip.hidden = false;
+  const bx = el.getBoundingClientRect(), px = e.clientX - bx.left;
+  tip.style.left = Math.min(Math.max(0, px + 14), bx.width - tip.offsetWidth) + "px";
+  tip.style.top = Math.max(0, e.clientY - bx.top - tip.offsetHeight - 12) + "px";
+ };
+ el.onpointerleave = () => { tip.hidden = true; };
+}
+const ro = new ResizeObserver(es => es.forEach(e => drawChart(e.target)));
+
+// ---------------------------------------------------------------- records table
+function recordTable(recs, opt = {}) {
+ const id = "t" + Math.random().toString(36).slice(2, 8);
+ tables.set(id, { recs, src: opt.src || "", reason: "", phase: "", q: "", sort: "r", dir: 1, page: 0, per: 25, showSrc: !opt.src });
+ return `<section class="panel" data-table="${id}"></section>`;
+}
+const tables = new Map();
+function mountTable(el) {
+ const st = tables.get(el.dataset.table); if (!st) return;
+ const phases = [...new Set(st.recs.flatMap(r => r.ph))].sort();
+ const cnt = { "": st.recs.length, t: st.recs.filter(r => r.s === "t").length, c: st.recs.filter(r => r.s === "c").length, p: st.recs.filter(r => r.s === "p").length, r: st.recs.filter(r => r.s === "r").length };
+ el.innerHTML = `<div class="tbar">
+   ${st.showSrc ? `<div class="segc" role="group" aria-label="Record type">${[["", "All"], ["t", "Stopped"], ...(cnt.c ? [["c", "Missed endpoint"]] : []), ["p", "Papers"], ...(cnt.r ? [["r", "Lab reports"]] : [])].map(([v, l]) => `<button type="button" data-src="${v}" aria-pressed="${st.src === v}">${l}<em>${fmt(cnt[v])}</em></button>`).join("")}</div>` : ""}
+   <select data-f="reason" aria-label="Reason"><option value="">All reasons</option><option value="notfail">Stopped, not failed</option>${R.map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select>
+   ${phases.length ? `<select data-f="phase" aria-label="Phase"><option value="">All phases</option>${phases.map(p => `<option>${esc(p)}</option>`).join("")}</select>` : ""}
+   <input data-f="q" type="search" placeholder="Filter by word or record ID" aria-label="Filter these records by word or record ID">
+  </div>
+  <div class="tscroll"><table class="tbl rec"><thead><tr>
+   <th data-s="r" class="c-r"><button type="button">Reason</button></th><th class="c-t">Study</th><th data-s="ph" class="c-p"><button type="button">Phase</button></th><th data-s="y" class="c-y"><button type="button">Year</button></th><th class="c-id">Record</th><th class="c-sv"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Save</span></th>
+  </tr></thead><tbody></tbody></table></div>
+  <div class="tfoot"><span class="tcount"></span><div class="pager"><button type="button" class="btn" data-p="-1">Previous</button><button type="button" class="btn" data-p="1">Next</button></div></div>`;
+ const tbody = el.querySelector("tbody");
+ const phaseRank = p => p.length ? parseInt((p[0].match(/\d/) || [9])[0]) : 9;
+ function draw() {
+  const q = nm(st.q);
+  let list = st.recs.filter(r => (!st.src || r.s === st.src) && (!st.reason || (st.reason === "notfail" ? r.s === "t" && UNF.has(r.r) : r.r === st.reason)) && (!st.phase || r.ph.includes(st.phase)) && (!q || r.txt.includes(q) || nm(r.why).includes(q) || nm(r.sp).includes(q) || nm(r.id).includes(q)));
+  const by = { r: (a, b) => RANK[a.r] - RANK[b.r] || b.y - a.y, y: (a, b) => (a.y || 0) - (b.y || 0), ph: (a, b) => phaseRank(a.ph) - phaseRank(b.ph) };
+  list.sort((a, b) => by[st.sort](a, b) * st.dir);
+  const pages = Math.max(1, Math.ceil(list.length / st.per)); st.page = Math.min(st.page, pages - 1);
+  const slice = list.slice(st.page * st.per, st.page * st.per + st.per);
+  tbody.innerHTML = slice.length ? slice.map(t => `<tr data-rec="${t.i}" tabindex="0">
+   <td class="c-r">${rsn(t.r)}</td>
+   <td class="c-t"><div class="tt">${esc(t.t)}</div><div class="tm">${esc(status(t))}${t.sp ? " · " + esc(t.sp) : ""}${t.d.length ? " · " + t.d.slice(0, 3).map(g => esc(D[g][0])).join(", ") : ""}</div></td>
+   <td class="c-p dim">${t.ph.length ? esc(t.ph.join(", ")) : "—"}</td>
+   <td class="c-y dim mono">${t.yr ? esc(t.yr) : "—"}</td>
+   <td class="c-id"><span class="idc">${t.s === "p" ? "PMID " : ""}${esc(t.id)}</span></td><td class="c-sv">${saveBtn(t)}</td></tr>`).join("")
+   : `<tr><td colspan="6"><div class="none"><b>Nothing matches these filters</b>Clear a filter to see more records.</div></td></tr>`;
+  el.querySelector(".tcount").textContent = list.length ? `${fmt(st.page * st.per + 1)}–${fmt(st.page * st.per + slice.length)} of ${plural(list.length, "record")}` : "0 records";
+  el.querySelector('[data-p="-1"]').disabled = st.page === 0;
+  el.querySelector('[data-p="1"]').disabled = st.page >= pages - 1;
+  el.querySelectorAll("th[data-s]").forEach(th => th.dataset.s === st.sort ? th.setAttribute("aria-sort", st.dir === 1 ? (st.sort === "r" ? "ascending" : st.sort === "y" ? "ascending" : "ascending") : "descending") : th.removeAttribute("aria-sort"));
+ }
+ el.addEventListener("click", e => {
+  const s = e.target.closest("[data-src]"); if (s) { st.src = s.dataset.src; st.page = 0; el.querySelectorAll("[data-src]").forEach(b => b.setAttribute("aria-pressed", b === s)); draw(); return; }
+  const p = e.target.closest("[data-p]"); if (p) { st.page += +p.dataset.p; draw(); el.scrollIntoView({ block: "start", behavior: "auto" }); return; }
+  const th = e.target.closest("th[data-s] button"); if (th) { const k = th.parentElement.dataset.s; if (st.sort === k) st.dir *= -1; else { st.sort = k; st.dir = k === "y" ? -1 : 1; } st.page = 0; draw(); }
+ });
+ el.addEventListener("input", e => { const f = e.target.dataset.f; if (!f) return; st[f] = e.target.value; st.page = 0; draw(); });
+ draw();
+}
+
+// ---------------------------------------------------------------- drugs table
+function drugTable(limit) {
+ const id = "d" + Math.random().toString(36).slice(2, 8);
+ dtables.set(id, { limit, q: "", sort: "n", dir: -1, page: 0, per: limit || 50 });
+ return `<section class="panel" data-dtable="${id}"></section>`;
+}
+const dtables = new Map();
+function mountDrugTable(el) {
+ const st = dtables.get(el.dataset.dtable); if (!st) return;
+ el.innerHTML = `${st.limit ? `<div class="panel-h"><h2>Most-stopped drugs</h2><p><a href="#drugs" data-nav="drugs">See all ${fmt(DRUGS.length)}</a></p></div><div style="height:10px"></div>` : `<div class="tbar"><input data-f="q" type="search" placeholder="Filter drugs by name or code" aria-label="Filter drugs" style="margin-left:0;max-width:340px"></div>`}
+  <div class="tscroll"><table class="tbl drugs"><thead><tr>
+   <th>Drug</th><th data-s="n" class="num"><button type="button">Dead ends</button></th><th data-s="efficacy" class="num"><button type="button">Didn't work</button></th><th data-s="safety" class="num h-sm"><button type="button">Safety</button></th><th data-s="enrollment" class="num h-sm"><button type="button">Couldn't enroll</button></th><th class="h-sm">Mix</th><th data-s="last" class="num h-sm h-lg"><button type="button">Latest</button></th>
+  </tr></thead><tbody></tbody></table></div>
+  ${st.limit ? "" : `<div class="tfoot"><span class="tcount"></span><div class="pager"><button type="button" class="btn" data-p="-1">Previous</button><button type="button" class="btn" data-p="1">Next</button></div></div>`}`;
+ const tbody = el.querySelector("tbody");
+ function draw() {
+  const q = nm(st.q);
+  let list = DRUGS.filter(g => !q || DN[g].some(n => n.includes(q)));
+  list.sort((a, b) => (DS[a][st.sort] - DS[b][st.sort]) * st.dir || DS[b].n - DS[a].n);
+  const pages = Math.max(1, Math.ceil(list.length / st.per)); st.page = Math.min(st.page, pages - 1);
+  const slice = list.slice(st.page * st.per, st.page * st.per + st.per);
+  tbody.innerHTML = slice.length ? slice.map(g => { const s = DS[g]; return `<tr data-drug="${g}" tabindex="0">
+   <td><div class="tt">${esc(D[g][0])}</div>${(AKA[g] || []).length ? `<div class="tm">${AKA[g].slice(0, 4).map(esc).join(" · ")}</div>` : ""}</td>
+   <td class="num">${fmt(s.n)}</td><td class="num">${fmt(s.efficacy)}</td><td class="num h-sm">${fmt(s.safety)}</td><td class="num h-sm">${fmt(s.enrollment)}</td><td class="h-sm">${mix(s)}</td><td class="num h-sm h-lg">${s.last || "—"}</td></tr>`; }).join("")
+   : `<tr><td colspan="7"><div class="none"><b>No drugs match</b>Try another spelling, a brand name or a lab code.</div></td></tr>`;
+  el.querySelectorAll("th[data-s]").forEach(th => th.dataset.s === st.sort ? th.setAttribute("aria-sort", st.dir === 1 ? "ascending" : "descending") : th.removeAttribute("aria-sort"));
+  const tc = el.querySelector(".tcount");
+  if (tc) { tc.textContent = list.length ? `${fmt(st.page * st.per + 1)}–${fmt(st.page * st.per + slice.length)} of ${plural(list.length, "drug")}` : "0 drugs"; el.querySelector('[data-p="-1"]').disabled = st.page === 0; el.querySelector('[data-p="1"]').disabled = st.page >= pages - 1; }
+ }
+ el.addEventListener("click", e => {
+  const p = e.target.closest("[data-p]"); if (p) { st.page += +p.dataset.p; draw(); el.scrollIntoView({ block: "start" }); return; }
+  const th = e.target.closest("th[data-s] button"); if (th) { const k = th.parentElement.dataset.s; if (st.sort === k) st.dir *= -1; else { st.sort = k; st.dir = -1; } st.page = 0; draw(); }
+ });
+ el.addEventListener("input", e => { if (e.target.dataset.f === "q") { st.q = e.target.value; st.page = 0; draw(); } });
+ draw();
+}
+
+// ---------------------------------------------------------------- pages
+const ALL = stats(T), ALLTR = stats(TR);
+function pageOverview() {
+ const thisYear = new Date().getFullYear();
+ const recent = [...TR].filter(t => t.why && t.r !== "unknown" && t.y && t.y <= thisYear).sort((a, b) => b.y - a.y || RANK[a.r] - RANK[b.r]).slice(0, 7);
+ return {
+  crumbs: [["Overview"]],
+  html: `<div id="ov-watch">${watchBanner()}</div><div class="ph"><div><h1>Overview</h1><p>What didn't work in cancer research, in one place: every stopped cancer trial on ClinicalTrials.gov, trials that finished and missed their endpoint, and published papers reporting a drug failed. New trials cite a median of two earlier trials of the same treatment, however many exist — so most of this is invisible when the next one is designed. Search a drug, a lab code or a target above.</p></div></div>
+  ${kpis(ALL)}
+  <div class="grid">${panel("Dead ends by year", "Trials by start year, papers by publication year", yearChart(T), legend())}${panel("Why they stopped", plural(ALL.n, "record"), reasonBars(ALL))}</div>
+  ${drugTable(10)}<div style="height:12px"></div>
+  <div>${panel("Recently stopped", "Newest trials by start year", `<ul class="feed">${recent.map(t => `<li><button type="button" data-rec="${t.i}"><span class="rsn">${dot(t.r)}<span>${RN[t.r]}</span></span><span class="tt" style="-webkit-line-clamp:2">${esc(t.t)}</span><span class="yr">${esc(t.yr)}</span><span class="tm" style="grid-column:2 / 4">${RN[t.r]} · ${esc(t.why)}</span></button></li>`).join("")}</ul>`).replace('<div class="panel-b">', '<div class="panel-b" style="padding:6px 0 4px">')}</div>`
+ };
+}
+// Where to look when this archive has nothing: the registries that hold everything, not just failures.
+function offsite(q) {
+ const parts = terms(q).length ? terms(q) : [nm(q)];
+ const ct = "https://clinicaltrials.gov/search?cond=cancer&intr=" + encodeURIComponent(parts.join(" AND "));
+ const pm = "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(parts.map(t => `"${t}"`).join(" AND ") + " AND cancer");
+ return `<a class="btn" href="${ct}" target="_blank" rel="noopener">All cancer trials on ClinicalTrials.gov ↗</a><a class="btn" href="${pm}" target="_blank" rel="noopener">Search PubMed ↗</a>`;
+}
+function entityPage({ title, sub, recs, aka, crumbs, self, act, searchTerms, extra }) {
+ const s = stats(recs);
+ if (!recs.length) return { crumbs, html: `<div class="ph"><div><h1>${esc(title)}</h1>${sub}</div>${act || ""}</div><section class="panel"><div class="none none-l"><b>No failure on record — which is not the same as untested</b>
+  <p>This archive holds only trials that were <b>stopped</b> and papers reporting that a drug <b>didn't work</b>. Trials that finished, and trials still running, are not in here at all: ${fmt(14678)} stopped cancer trials, out of more than 100,000 cancer trials registered. So a blank result means nobody has failed at this <em>on record</em>. It does not mean nobody has tried it.</p>
+  <p>Check the spelling, try a brand name or lab code, or search one drug at a time. To find out whether it has been done at all, search the full registries:</p>
+  <div class="row" style="justify-content:center">${offsite(searchTerms || title)}</div></div></section>` };
+ return {
+  crumbs,
+  html: `<div class="ph"><div><h1>${esc(title)}</h1>${sub}${aka || ""}</div>${act || ""}</div>
+  ${kpis(s)}
+  <div class="grid">${panel("Dead ends by year", "Trials by start year, papers by publication year", yearChart(recs), legend())}${panel("Why they stopped", plural(s.n, "record"), reasonBars(s) + unfNote(recs))}</div>
+  <div class="grid even">${panel("Cancers it was tested in", "Most frequent", topList(topConditions(recs)))}${extra || panel("Most often paired with", "Drugs in the same stopped studies", topList(partners(recs, self || new Set()), true))}</div>
+  ${recordTable(recs)}`
+ };
+}
+function akaTags(names, key) {
+ if (!names.length) return "";
+ const shown = names.slice(0, 10);
+ return `<div class="aka">${shown.map(n => `<span class="tag">${esc(n)}</span>`).join("")}${names.length > 10 ? `<button type="button" class="linkish" data-more-aka="${key}">+${names.length - 10} more names</button>` : ""}</div>`;
+}
+function pageDrug(g) {
+ if (!D[g] || !byDrug[g] || !byDrug[g].length) return pageOverview();
+ const names = AKA[g] || [];
+ return entityPage({ title: D[g][0], sub: `<p>${names.length ? `Also known as ${plural(names.length, "other name")}. Searching any of them finds this drug.` : "Recorded under one name."}</p>`, recs: byDrug[g], aka: akaTags(names, "g" + g), crumbs: [["Drugs", "drugs"], [D[g][0]]], self: new Set([g]), act: watchBtn("d", D[g][0], D[g][0]), searchTerms: D[g][0] });
+}
+function pageSearch(q) {
+ const { info, hits } = runSearch(q);
+ const self = new Set(info.flatMap(x => [...x.g]));
+ const aka = info.map(x => { const n = [...new Set([...x.g].flatMap(g => D[g]))].filter(n => nm(n) !== x.term); return n.length ? `<p style="margin-top:10px"><b style="color:var(--text);font-weight:500">${esc(x.term)}</b> also matches ${n.slice(0, 8).map(esc).join(", ")}${n.length > 8 ? ` and ${n.length - 8} more` : ""}.</p>` : ""; }).join("");
+ const sub = `<p>${info.length > 1 ? `Records that match all ${info.length} terms. ` : ""}Matched by drug names, lab codes, titles, conditions and keywords.</p>`;
+ return entityPage({ title: `“${q}”`, sub: sub + aka, recs: hits, crumbs: [["Search"], [q]], self, act: watchBtn("q", q, `“${q}”`), searchTerms: q });
+}
+function pageList(kind) {
+ const recs = kind === "trials" ? TR : kind === "completed" ? CM : PA, s = stats(recs);
+ const title = kind === "trials" ? "Stopped trials" : kind === "completed" ? "Missed endpoint" : "Negative papers";
+ const sub = kind === "trials" ? "Every interventional cancer trial on ClinicalTrials.gov that was terminated, withdrawn or suspended, with the sponsor's stated reason."
+  : kind === "completed" ? "Cancer trials that ran to the end, posted their statistics, and did not reach significance on any primary outcome. These are the clearest dead ends on record: the question was asked properly and the answer was no."
+  : "PubMed papers on the most-tested drugs whose abstracts say a drug didn't work or wasn't safe, with the sentence that says so.";
+ return { crumbs: [[title]], html: `<div class="ph"><div><h1>${title}</h1><p>${sub}</p></div></div>${kpis(s)}${kind === "completed" ? `<div class="callout"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg><span><b>This verdict was worked out, not stated.</b> ClinicalTrials.gov has no "endpoint met" field, so a trial is here only when every superiority test it posted on a primary outcome came back above p=0.05. Four in five completed trials post no statistics at all and can't be judged, so this is a floor, not a full count. The numbers are shown with every record: read them.</span></div>` : ""}${recordTable(recs, { src: kind === "trials" ? "t" : kind === "completed" ? "c" : "p" })}` };
+}
+function pageDrugs() {
+ return { crumbs: [["Drugs"]], html: `<div class="ph"><div><h1>Drugs</h1><p>Every drug with at least two dead ends on record. Names are merged when trial records agree they're the same drug, so a brand name, generic name and lab code share one page.</p></div></div>${drugTable(0)}` };
+}
+
+// ---------------------------------------------------------------- stopped, not failed
+// trials that ended for reasons that say nothing about whether the drug worked
+const UNF = new Set(["enrollment", "business", "supply", "logistics"]);
+const UNFTR = TR.filter(t => UNF.has(t.r));
+$("ct-unf").textContent = fmt(UNFTR.length);
+// the count has to match the page you land on, which hides the backbones
+setTimeout(() => { try { $("ct-rep").textContent = fmt(repeatRows().filter(r => !WIDE.has(r.g)).length); } catch (e) {} }, 0);
+function unfNote(recs) {
+ const n = recs.filter(t => t.s === "t" && UNF.has(t.r)).length;
+ return n ? `<p class="foot-note">${plural(n, "trial")} stopped for reasons other than the drug failing. Pick "Stopped, not failed" in the table below to see them.</p>` : "";
+}
+function pageUnfinished() {
+ const s = stats(UNFTR), by = new Map();
+ // count only Phase 2 and 3 trials, where a drug was far enough along that stopping it mattered
+ UNFTR.forEach(t => { if (!t.ph.some(p => p === "Phase 2" || p === "Phase 3")) return; t.d.forEach(g => { if (DS[g]) by.set(g, (by.get(g) || 0) + 1); }); });
+ const rows = [...by].map(([g, n]) => ({ g, n, fail: DS[g].efficacy + DS[g].safety }))
+  .sort((a, b) => b.n - a.n).slice(0, 20);
+ const k = (lab, v, sub, key) => `<div class="kpi"><div class="l">${key ? dot(key) : ""}${lab}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
+ return { crumbs: [["Stopped, not failed"]], html: `<div class="ph"><div><h1>Stopped, not failed</h1><p>These trials ended for reasons that had nothing to do with whether the drug worked: slow enrollment, funding, a business decision, drug supply or staffing. The idea behind them was never properly tested, so some may be worth reopening.</p></div></div>
+ <div class="kpis">
+  ${k("Stopped, not failed", fmt(UNFTR.length), `${pct(UNFTR.length, TR.length)}% of all stopped trials`)}
+  ${k("Couldn't enroll", fmt(s.enrollment), "Too few patients signed up", "enrollment")}
+  ${k("Business or funding", fmt(s.business), "Sponsor or money decisions", "business")}
+  ${k("Supply, site or staff", fmt(s.supply + s.logistics), "Drug supply, investigators, sites", "logistics")}
+ </div>
+ <div class="callout"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg><span><b>Read the sponsor's note before reopening anything.</b> Reasons are sorted by keywords, and a "business decision" can sometimes hide weak early results.</span></div>
+ <section class="panel" style="margin-bottom:12px"><div class="panel-h"><h2>Most unfinished Phase 2 and 3 trials</h2><p>Being on this list says nothing about whether a drug works</p></div><div style="height:10px"></div>
+  <div class="tscroll"><table class="tbl drugs"><thead><tr><th>Drug</th><th class="num">Phase 2–3, not failed</th><th class="num">Didn't work or unsafe</th><th class="num h-sm">All dead ends</th><th class="h-sm">Mix</th></tr></thead>
+  <tbody>${rows.map(r => `<tr data-drug="${r.g}" tabindex="0"><td><div class="tt">${esc(D[r.g][0])}</div>${(AKA[r.g] || []).length ? `<div class="tm">${AKA[r.g].slice(0, 3).map(esc).join(" · ")}</div>` : ""}</td><td class="num">${fmt(r.n)}</td><td class="num">${fmt(r.fail)}</td><td class="num h-sm">${fmt(DS[r.g].n)}</td><td class="h-sm">${mix(DS[r.g])}</td></tr>`).join("")}</tbody></table></div>
+ </section>
+ ${recordTable(UNFTR, { src: "t" })}` };
+}
+
+// ---------------------------------------------------------------- check a list
+let checkText = "", checkRes = null, checkFilter = "";
+const HEADER_WORDS = new Set(["drug", "drugs", "name", "names", "compound", "compounds", "candidate", "candidates", "score", "rank", "smiles", "id", "gene", "target", "perturbation", "pert_iname"]);
+function parseList(text) {
+ const out = [], seen = new Set();
+ const cells = text.split(/\r?\n/).filter(l => !/^\s*#/.test(l)).flatMap(l => l.split(/[;,\t|]+/));
+ for (let raw of cells) {
+  const v = raw.replace(/^\s*\d+[.)]\s+/, "").replace(/["']/g, "").trim();
+  if (!v || /^[-+\d.,eE%\s]+$/.test(v) || HEADER_WORDS.has(nm(v))) continue;
+  if (seen.has(nm(v))) continue;
+  seen.add(nm(v)); out.push(v);
+  if (out.length >= 300) break;
+ }
+ return out;
+}
+function matchDrug(term) {
+ const t = nm(term); let best = -1;
+ DN.forEach((g, i) => { if (DS[i] && g.includes(t) && (best < 0 || DS[i].n > DS[best].n)) best = i; });
+ if (best < 0 && t.length >= 4) groupsFor(t).forEach(i => { if (DS[i] && (best < 0 || DS[i].n > DS[best].n)) best = i; });
+ return best;
+}
+const VERDICT = { failed: "Failed before", unfinished: "Stopped, not failed", unclear: "Stopped, reason unclear", none: "No failure on record" };
+const VRANK = { failed: 0, unfinished: 1, unclear: 2, none: 3 };
+function checkList(text) {
+ return parseList(text).map(term => {
+  const g = matchDrug(term);
+  if (g < 0) return { term, g, v: "none", n: 0, fail: 0, unf: 0, s: null };
+  const s = DS[g], fail = s.efficacy + s.safety, unf = byDrug[g].filter(t => t.s === "t" && UNF.has(t.r)).length;
+  return { term, g, s, n: s.n, fail, unf, v: fail ? "failed" : unf ? "unfinished" : "unclear" };
+ }).sort((a, b) => VRANK[a.v] - VRANK[b.v] || b.fail - a.fail || b.n - a.n);
+}
+function pageCheck() {
+ return { crumbs: [["Check a list"]], html: `<div class="ph"><div><h1>Check a list</h1><p>Paste candidate drugs from CellGemma, a screen or a paper. Each one is matched to all its known names and checked against every stopped trial and negative paper, so you can see which ideas already hit a dead end before you test them.</p></div></div>
+ <section class="panel" style="margin-bottom:12px"><div class="panel-b">
+  <label class="lbl" for="cl">Candidate drugs</label>
+  <textarea id="cl" spellcheck="false" placeholder="One per line, or separated by commas. Scores and extra columns are ignored.&#10;&#10;sotorasib&#10;MK-3475&#10;vorinostat, panobinostat"></textarea>
+  <div class="row"><button type="button" class="btn primary" id="cl-run">Check list</button><button type="button" class="btn" id="cl-ex">Load an example</button><button type="button" class="btn" id="cl-clear">Clear</button><span class="hint">Up to 300 names. Brand names and lab codes work too.</span></div>
+ </div></section>
+ <div id="cl-out"></div>` };
+}
+function drawCheck() {
+ const out = $("cl-out"); if (!out) return;
+ if (!checkRes) { out.innerHTML = ""; return; }
+ if (!checkRes.length) { out.innerHTML = `<section class="panel"><div class="none"><b>No drug names found</b>Put one name per line, or separate names with commas.</div></section>`; return; }
+ const c = { failed: 0, unfinished: 0, unclear: 0, none: 0 }; checkRes.forEach(r => c[r.v]++);
+ const k = (lab, v, sub, cls) => `<div class="kpi"><div class="l">${cls ? `<span class="vd v-${cls}"><i></i></span>` : ""}${lab}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
+ const list = checkRes.filter(r => !checkFilter || r.v === checkFilter);
+ out.innerHTML = `<div class="kpis">
+   ${k("Candidates checked", fmt(checkRes.length), `${fmt(checkRes.length - c.none)} matched a known drug`)}
+   ${k("Failed before", fmt(c.failed), "A trial or paper says it didn't work or wasn't safe", "failed")}
+   ${k("Stopped, not failed", fmt(c.unfinished), "Trials ended for other reasons", "unfinished")}
+   ${k("No failure on record", fmt(c.none), "Not the same as untested — check the registries", "none")}
+  </div>
+  <section class="panel"><div class="tbar">
+   <div class="segc" role="group" aria-label="Show">${[["", "All", checkRes.length], ["failed", "Failed before", c.failed], ["unfinished", "Stopped, not failed", c.unfinished], ["none", "No failure on record", c.none]].map(([v, l, n]) => `<button type="button" data-cf="${v}" aria-pressed="${checkFilter === v}">${l}<em>${fmt(n)}</em></button>`).join("")}</div>
+   <button type="button" class="btn" id="cl-copy" style="margin-left:auto">Copy results</button>
+  </div>
+  <div class="tscroll"><table class="tbl drugs"><thead><tr><th>Candidate</th><th>Verdict</th><th>Matched drug</th><th class="num">Didn't work or unsafe</th><th class="num h-sm">Stopped, not failed</th><th class="num h-sm">All dead ends</th></tr></thead>
+  <tbody>${list.map(r => `<tr ${r.g >= 0 ? `data-drug="${r.g}" tabindex="0"` : 'style="cursor:default"'}>
+   <td><div class="tt mono" style="font-weight:500">${esc(r.term)}</div></td>
+   <td><span class="vd v-${r.v}"><i></i>${VERDICT[r.v]}</span></td>
+   <td>${r.g >= 0 ? `<div class="tt">${esc(D[r.g][0])}</div>` : `<span class="dim">—</span>`}</td>
+   <td class="num">${r.g >= 0 ? fmt(r.fail) : "—"}</td><td class="num h-sm">${r.g >= 0 ? fmt(r.unf) : "—"}</td><td class="num h-sm">${r.g >= 0 ? fmt(r.n) : "—"}</td></tr>`).join("") || `<tr><td colspan="6"><div class="none">No candidates in this group.</div></td></tr>`}</tbody></table></div>
+  <div class="tfoot"><span>Click a matched drug to see its records. <b>"No failure on record" is not a green light</b>: this archive holds only stopped trials and negative papers, so a blank means no failure was found, not that the idea is untested.</span></div></section>`;
+}
+function mountCheck() {
+ const ta = $("cl"); ta.value = checkText;
+ const run = () => { checkText = ta.value; checkFilter = ""; checkRes = checkList(checkText); drawCheck(); };
+ $("cl-run").onclick = run;
+ ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); run(); } });
+ ta.addEventListener("input", () => { checkText = ta.value; });
+ $("cl-ex").onclick = () => { ta.value = ["# example list, as a screen might export it: name, score", "vorinostat\t0.91", "ublituximab\t0.88", "sotorasib\t0.86", "mebendazole\t0.83", "MK-3475\t0.80", "atorvastatin\t0.78", "BI-3406\t0.75", "celecoxib\t0.71", "lanreotide\t0.69", "RMC-6236\t0.66", "disulfiram\t0.62"].join("\n"); run(); };
+ $("cl-clear").onclick = () => { ta.value = ""; checkText = ""; checkRes = null; drawCheck(); ta.focus(); };
+ $("cl-out").addEventListener("click", async e => {
+  const f = e.target.closest("[data-cf]"); if (f) { checkFilter = f.dataset.cf; drawCheck(); return; }
+  if (e.target.closest("#cl-copy")) {
+   const b = e.target.closest("#cl-copy");
+   const tsv = ["Candidate\tVerdict\tMatched drug\tDidn't work or unsafe\tStopped, not failed\tAll dead ends", ...checkRes.map(r => [r.term, VERDICT[r.v], r.g >= 0 ? D[r.g][0] : "", r.fail, r.unf, r.n].join("\t"))].join("\n");
+   try { await navigator.clipboard.writeText(tsv); b.textContent = "Copied"; } catch (err) { b.textContent = "Copy isn't available here"; }
+   setTimeout(() => { b.textContent = "Copy results"; }, 2000);
+  }
+ });
+ drawCheck();
+}
+
+
+// ---------------------------------------------------------------- saved
+// Each person's saves are private to them: stored under their own part of the
+// page's database when it's available, otherwise in this browser only.
+const keyOf = t => (t.s === "p" ? "p-" : t.s === "c" ? "c-" : "t-") + String(t.id).replace(/[^A-Za-z0-9_.~:@+-]/g, "");
+const BYKEY = new Map(T.map(t => [keyOf(t), t]));
+const SAVED = new Map();
+const store = { mode: "loading", note: "", loaded: false };
+let col = null;
+const BM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8h11a1 1 0 0 1 1 1v15.4l-6.5-4.3-6.5 4.3V4.8a1 1 0 0 1 1-1z"/></svg>';
+function saveBtn(t, big) {
+ const k = keyOf(t), on = SAVED.has(k);
+ return big
+  ? `<button type="button" class="btn save" data-save="${k}" aria-pressed="${on}">${BM}<span>${on ? "Saved" : "Save"}</span></button>`
+  : `<button type="button" class="sv" data-save="${k}" aria-pressed="${on}" aria-label="${on ? "Remove from saved" : "Save"}" title="${on ? "Remove from saved" : "Save"}">${BM}</button>`;
+}
+function noteBox(t) {
+ const it = SAVED.get(keyOf(t)); if (!it) return "";
+ return `<div class="notebox"><label class="lbl" for="dr-nt">Your note</label><textarea id="dr-nt" data-key="${keyOf(t)}" placeholder="Why it matters, what to check, who to ask">${esc(it.note || "")}</textarea><small>${store.mode === "account" ? "Saved to your account. Only you can see it." : "Saved in this browser only."}</small></div>`;
+}
+function localLoad() { try { (JSON.parse(localStorage.getItem("def-saved") || "[]") || []).forEach(x => x && x.key && SAVED.set(x.key, x)); } catch (e) {} }
+function localSave() { try { localStorage.setItem("def-saved", JSON.stringify([...SAVED.values()])); } catch (e) {} }
+function toLocal(msg) { col = null; store.mode = "local"; store.note = msg || "Saved in this browser only. Open the shared page while signed in to keep them with your account."; SAVED.clear(); localLoad(); savedChanged(); }
+async function initStore() {
+ try {
+  const c = window.claude;
+  if (c && typeof c.use === "function") {
+   const [db, user] = await Promise.all([c.use("db"), c.use("user")]);
+   const uid = user ? await user.id() : null;
+   if (db && uid) {
+    col = db.doc("data/users/" + uid + "/lib").collection("saved");
+    store.mode = "account"; store.note = "Saved to your account. Only you can see them.";
+    const slow = setTimeout(() => { if (!store.loaded) { store.note = "Your saved list can't be reached yet. It will appear when the connection returns."; savedChanged(); } }, 10000);
+    col.onSnapshot(snap => {
+     SAVED.clear();
+     snap.docs.forEach(d => { const v = d.data(); if (v) SAVED.set(d.id, { ...v, key: d.id }); });
+     if (!snap.metadata.fromCache && !store.loaded) { store.loaded = true; clearTimeout(slow); store.note = "Saved to your account. Only you can see them."; }
+     savedChanged();
+    }, () => { clearTimeout(slow); toLocal("Your account's saved list isn't available right now, so new saves stay in this browser."); });
+    savedChanged();
+    return;
+   }
+  }
+ } catch (e) {}
+ toLocal();
+}
+let toastTimer;
+function toast(msg) {
+ document.querySelector(".toast")?.remove(); clearTimeout(toastTimer);
+ const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+ document.body.appendChild(t); toastTimer = setTimeout(() => t.remove(), 1800);
+}
+async function toggleSave(k) {
+ const t = BYKEY.get(k); if (!t) return;
+ if (store.mode === "loading") { toast("Getting your saved list ready…"); return; }
+ const had = SAVED.has(k);
+ const body = { kind: t.s === "p" ? "paper" : t.s === "r" ? "report" : "trial", rid: String(t.id), title: String(t.t).slice(0, 300), note: "", at: Date.now() };
+ if (had) SAVED.delete(k); else SAVED.set(k, { ...body, key: k });
+ savedChanged(); toast(had ? "Removed from saved" : "Saved");
+ if (store.mode === "account" && col) {
+  try { had ? await col.doc(k).delete() : await col.doc(k).set(body); }
+  catch (e) {
+   if (e && e.code === "quota_exceeded") { toast("Your saved list is full. Remove some items first."); if (!had) SAVED.delete(k); savedChanged(); return; }
+   toLocal("You can view this page but can't save to it, so saves stay in this browser.");
+   if (had) SAVED.delete(k); else SAVED.set(k, { ...body, key: k });
+   localSave(); savedChanged();
+  }
+ } else localSave();
+}
+const noteTimers = new Map();
+function saveNote(k, note) {
+ const it = SAVED.get(k); if (!it) return;
+ it.note = note.slice(0, 2000);
+ clearTimeout(noteTimers.get(k));
+ noteTimers.set(k, setTimeout(async () => {
+  if (store.mode === "account" && col) { try { await col.doc(k).update({ note: it.note }); } catch (e) { toast("Your note couldn't be saved. Try again."); } }
+  else localSave();
+ }, 700));
+}
+document.addEventListener("input", e => { if (e.target.id === "dr-nt") saveNote(e.target.dataset.key, e.target.value); });
+function savedChanged() {
+ $("ct-saved").textContent = SAVED.size ? fmt(SAVED.size) : "";
+ document.querySelectorAll("[data-save]").forEach(b => {
+  const on = SAVED.has(b.dataset.save); b.setAttribute("aria-pressed", on);
+  if (b.classList.contains("save")) b.querySelector("span").textContent = on ? "Saved" : "Save";
+  else { b.setAttribute("aria-label", on ? "Remove from saved" : "Save"); b.title = on ? "Remove from saved" : "Save"; }
+ });
+ const nb = $("dr-note");
+ if (nb) { const k = $("drawer-root").querySelector(".btn.save")?.dataset.save; const has = !!nb.querySelector("textarea"); if (k && SAVED.has(k) !== has) nb.innerHTML = noteBox(BYKEY.get(k)); }
+ if (route && route.v === "saved") drawSaved();
+}
+let savedQ = "";
+function pageSaved() {
+ return { crumbs: [["Saved"]], html: `<div class="ph"><div><h1>Saved</h1><p>Trials and papers you've bookmarked, with your notes. Use the bookmark on any record, or Save in its detail panel.</p></div><span class="store" id="sv-store"></span></div>
+ <section class="panel"><div class="tbar"><input id="sv-q" type="search" placeholder="Filter saved by word" aria-label="Filter saved records" style="margin-left:0;max-width:340px"><button type="button" class="btn" id="sv-copy" style="margin-left:auto">Copy as table</button></div>
+ <div id="sv-list"></div></section>` };
+}
+function drawSaved() {
+ const box = $("sv-list"); if (!box) return;
+ const st = $("sv-store"); st.className = "store" + (store.mode === "account" ? " acct" : ""); st.innerHTML = `<i></i>${esc(store.mode === "loading" ? "Loading your saved list…" : store.note)}`;
+ const q = nm(savedQ);
+ const items = [...SAVED.values()].sort((a, b) => (b.at || 0) - (a.at || 0)).filter(it => { if (!q) return true; const t = BYKEY.get(it.key); return nm((t ? t.txt + " " + t.why : it.title) + " " + (it.note || "")).includes(q); });
+ if (!SAVED.size) { box.innerHTML = `<div class="none"><b>Nothing saved yet</b>Use the bookmark on any trial or paper to keep it here with your notes.</div>`; return; }
+ if (!items.length) { box.innerHTML = `<div class="none"><b>No saved records match</b>Try another word.</div>`; return; }
+ box.innerHTML = `<div class="tscroll"><table class="tbl rec"><thead><tr><th class="c-r">Reason</th><th class="c-t">Study</th><th class="c-p">Phase</th><th class="c-y">Year</th><th class="c-id">Record</th><th class="c-sv"></th></tr></thead><tbody>${items.map(it => {
+  const t = BYKEY.get(it.key);
+  if (!t) return `<tr><td class="c-r dim">—</td><td class="c-t"><div class="tt">${esc(it.title || it.rid)}</div><div class="tm">No longer in the archive</div>${it.note ? `<div class="snote">${esc(it.note)}</div>` : ""}</td><td class="c-p dim">—</td><td class="c-y dim">—</td><td class="c-id"><span class="idc">${esc(it.rid || "")}</span></td><td class="c-sv"><button type="button" class="sv" data-save="${esc(it.key)}" aria-pressed="true" aria-label="Remove from saved">${BM}</button></td></tr>`;
+  return `<tr data-rec="${t.i}" tabindex="0"><td class="c-r">${rsn(t.r)}</td><td class="c-t"><div class="tt">${esc(t.t)}</div><div class="tm">${esc(status(t))}${t.sp ? " · " + esc(t.sp) : ""}</div>${it.note ? `<div class="snote">${esc(it.note)}</div>` : ""}</td><td class="c-p dim">${t.ph.length ? esc(t.ph.join(", ")) : "—"}</td><td class="c-y dim mono">${t.yr ? esc(t.yr) : "—"}</td><td class="c-id"><span class="idc">${t.s === "p" ? "PMID " : ""}${esc(t.id)}</span></td><td class="c-sv">${saveBtn(t)}</td></tr>`;
+ }).join("")}</tbody></table></div><div class="tfoot"><span>${plural(items.length, "saved record")}</span></div>`;
+}
+document.addEventListener("input", e => { if (e.target.id === "sv-q") { savedQ = e.target.value; drawSaved(); } });
+document.addEventListener("click", async e => {
+ const b = e.target.closest("#sv-copy"); if (!b) return;
+ const rows = [...SAVED.values()].sort((x, y) => (y.at || 0) - (x.at || 0)).map(it => { const t = BYKEY.get(it.key); return [t ? t.t : it.title, t ? status(t) : it.kind, t ? t.id : it.rid, t ? RN[t.r] : "", t ? t.yr : "", t ? recUrl(t) : "", (it.note || "").replace(/\s+/g, " ")].map(v => String(v ?? "").replace(/\t/g, " ")).join("\t"); });
+ const tsv = ["Title\tType\tRecord\tReason\tYear\tLink\tNote", ...rows].join("\n");
+ try { await navigator.clipboard.writeText(tsv); b.textContent = "Copied"; } catch (err) { b.textContent = "Copy isn't available here"; }
+ setTimeout(() => { b.textContent = "Copy as table"; }, 2000);
+});
+
+// ---------------------------------------------------------------- shared services
+// The page's database, the viewer's id and Claude-in-the-page arrive after first paint
+// (or never, when the page is opened as a plain file). Every feature below works
+// without them and lights up when they resolve.
+const SV = { db: null, uid: null, sample: null, owner: false, admin: false, ready: false };
+async function initServices() {
+ const c = window.claude;
+ if (!c || typeof c.use !== "function") { SV.ready = true; return; }
+ const [db, user, sample] = await Promise.all([c.use("db"), c.use("user"), c.use("sample")].map(p => p.catch(() => null)));
+ SV.db = db; SV.sample = sample;
+ if (user) { try { SV.uid = await user.id(); } catch (e) {} SV.owner = (await user.isOwner().catch(() => false)) || false; SV.admin = SV.owner || (await user.canEdit().catch(() => false)) || false; }
+ SV.ready = true;
+}
+
+// ---------------------------------------------------------------- posted results
+const clip = (s, n) => { s = String(s ?? ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+function resBlock(t) {
+ const r = t.res; if (!r) return "";
+ const out = (r.o || []).map(o => `<div class="res-o"><b>${esc(o.t)}</b>${o.tf ? `<span class="res-tf">${esc(o.tf)}${o.u ? " · " + esc(o.u) : ""}</span>` : ""}
+   ${o.v && o.v.length ? `<ul>${o.v.map(v => `<li>${esc(v)}</li>`).join("")}</ul>` : ""}
+   ${o.p && o.p.length ? `<p class="res-p">${o.p.map(esc).join("<br>")}</p>` : ""}</div>`).join("");
+ return `<section class="res"><h4>Posted results</h4>
+  ${out || ""}
+  ${r.ae && r.ae.length ? `<div class="res-o"><b>Most common serious adverse events</b><span class="res-tf">people affected, all arms</span><ul>${r.ae.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
+  ${r.lim ? `<div class="res-o"><b>Limitations noted by the sponsor</b><p>${esc(r.lim)}</p></div>` : ""}
+  <p class="res-src">From the results the sponsor posted on ClinicalTrials.gov. First three primary outcomes shown.</p></section>`;
+}
+// Everything the AI may read about one record, as plain text. The quote it returns is
+// checked against exactly this text.
+function recordText(t) {
+ const L = [`Title: ${t.t}`];
+ if (t.s === "p") L.push(`Type: published paper (PMID ${t.id})`, `Key sentence from the abstract: ${t.why || "none"}`);
+ else if (t.s === "c") L.push(`Type: completed clinical trial ${t.id} that posted results`, `Judged from its posted statistics: every superiority test on a primary outcome was above p=0.05 (best p=${t.pmin}). No sponsor statement says the endpoint was missed.`);
+ else if (t.s === "r") L.push("Type: anonymous lab report from a researcher", `What happened: ${t.why || "none"}`, t.tried ? `What they tried: ${t.tried}` : "", t.wy ? `Why they think it failed: ${t.wy}` : "");
+ else L.push(`Type: clinical trial ${t.id}, status ${t.st}`, `Sponsor's reason for stopping: ${t.why || "none given"}`, t.n != null ? `Enrolled: ${t.n}` : "");
+ if (t.ph.length) L.push(`Phase: ${t.ph.join(", ")}`);
+ if (t.c.length) L.push(`Conditions: ${t.c.slice(0, 6).join(", ")}`);
+ if (t.d.length) L.push(`Drugs: ${t.d.map(g => D[g][0]).join(", ")}`);
+ const r = t.res;
+ if (r) {
+  (r.o || []).forEach((o, i) => { L.push(`Primary outcome ${i + 1}: ${o.t}${o.tf ? ` (time frame: ${o.tf})` : ""}${o.u ? ` [${o.u}]` : ""}`); (o.v || []).forEach(v => L.push(`  ${v}`)); (o.p || []).forEach(p => L.push(`  Analysis: ${p}`)); });
+  if (r.ae && r.ae.length) L.push(`Serious adverse events (people affected): ${r.ae.join("; ")}`);
+  if (r.lim) L.push(`Limitations noted by the sponsor: ${r.lim}`);
+ }
+ return L.filter(Boolean).join("\n");
+}
+const squash = s => String(s || "").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\s+/g, " ").trim();
+const quoteOk = (q, t) => { const a = squash(q).replace(/^["'.…\s]+|["'.…\s]+$/g, ""); return a.length >= 8 && squash(recordText(t)).includes(a); };
+const AI_V = ["efficacy", "safety", "enrollment", "business", "supply", "logistics", "other", "unknown"];
+function aiPrompt(t) {
+ return `You are helping a cancer researcher understand why a study ended or failed. Read ONLY the record below. Do not use outside knowledge about the drug or the trial.
+
+Decide the main reason, as exactly one of these codes:
+efficacy = the drug didn't work (futility, no benefit, missed endpoint, progression)
+safety = toxicity or safety problems
+enrollment = couldn't recruit enough people
+business = sponsor decision, funding or strategy
+supply = drug supply problems
+logistics = site, staff or investigator problems
+other = a reason that fits none of these
+unknown = the record doesn't say
+
+Then reply with JSON only, in this exact shape:
+{"verdict": "<code>", "summary": "<2 to 3 plain sentences: what was tested, what happened, and what the record leaves unknown>", "quote": "<the shortest exact phrase copied word for word from the record that best supports the verdict, or an empty string if none>", "confidence": "<low|medium|high>"}
+
+Rules: copy the quote character for character from the record. If posted results show the drug missed its goal but the stopping note says something else, say so in the summary. Never claim the drug works or doesn't work beyond what the record says.
+
+RECORD
+${recordText(t)}`;
+}
+const AI = new Map(); // key -> {state, data, err}
+let aiCtl = null;
+function aiBlock(t) {
+ if (!SV.sample) return "";
+ const k = keyOf(t), a = AI.get(k);
+ if (!a || a.state === "idle") return `<div class="ai"><button type="button" class="btn" data-ai="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Explain what happened</button><span class="ai-h">Claude reads this record${t.res ? " and its posted results" : ""} and quotes its source.</span></div>`;
+ if (a.state === "busy") return `<div class="ai"><div class="ai-card busy"><small>Reading the record…</small><p class="sk"></p><p class="sk" style="width:70%"></p><button type="button" class="linkish" data-ai-stop>Stop</button></div></div>`;
+ if (a.state === "error") return `<div class="ai"><div class="ai-card"><small>Couldn't explain this one</small><p>${esc(a.err)}</p>${a.retry ? `<button type="button" class="btn" data-ai="${k}" style="margin-top:8px">Try again</button>` : ""}</div></div>`;
+ const d = a.data, v = AI_V.includes(d.verdict) ? d.verdict : "unknown", ok = d.quote && quoteOk(d.quote, t);
+ const differs = v !== "unknown" && v !== t.r && !(v === "other" && t.r === "unknown");
+ return `<div class="ai"><div class="ai-card" style="--c:var(--${v})">
+  <small>Claude's reading · ${esc(["low", "medium", "high"].includes(d.confidence) ? d.confidence : "low")} confidence</small>
+  <div class="ai-v">${rsn(v)}</div>
+  <p>${esc(clip(d.summary, 900))}</p>
+  ${d.quote ? `<blockquote class="${ok ? "ok" : "bad"}">“${esc(clip(d.quote, 400))}”<span>${ok ? "Found word for word in this record" : "Not found in this record. Don't rely on this quote"}</span></blockquote>` : `<blockquote class="bad"><span>No supporting words in the record</span></blockquote>`}
+  ${differs ? `<p class="ai-x">The keyword label says <b>${esc(RN[t.r])}</b>. This reading says <b>${esc(RN[v])}</b>. Check the record.</p>` : ""}
+  <p class="ai-f">AI can misread. ${a.cached ? "Saved from an earlier reading on this page." : ""}</p>
+ </div></div>`;
+}
+function drawAI(k) { const box = $("dr-ai"), t = BYKEY.get(k); if (box && t && box.dataset.key === k) box.innerHTML = aiBlock(t); }
+function cleanAI(o) { return o && typeof o === "object" ? { verdict: String(o.verdict || "unknown").toLowerCase().trim(), summary: clip(o.summary, 900), quote: clip(o.quote, 400), confidence: String(o.confidence || "low").toLowerCase() } : null; }
+async function explain(k) {
+ const t = BYKEY.get(k); if (!t || !SV.sample) return;
+ AI.set(k, { state: "busy" }); drawAI(k);
+ // a reading someone already asked for on this page
+ if (SV.db) { try { const s = await SV.db.doc("ai/" + k).get(); const d = s.exists ? cleanAI(s.data()) : null; if (d && d.summary) { AI.set(k, { state: "done", data: d, cached: true }); drawAI(k); return; } } catch (e) {} }
+ aiCtl?.abort(); aiCtl = new AbortController();
+ try {
+  const raw = await SV.sample.json(aiPrompt(t), { modelTier: "default", signal: aiCtl.signal });
+  const d = cleanAI(raw); if (!d || !d.summary) throw { code: "invalid_json" };
+  AI.set(k, { state: "done", data: d });
+  if (SV.db) SV.db.doc("ai/" + k).set({ ...d, at: Date.now() }).catch(() => {});
+ } catch (e) {
+  const code = e && e.code;
+  if (code === "cancelled") AI.set(k, { state: "idle" });
+  else if (code === "not_granted") { AI.set(k, { state: "error", err: "Claude isn't available on this page for you, so explanations are turned off." }); SV.sample = null; }
+  else if (code === "rate_limited") AI.set(k, { state: "error", err: "You've asked for a lot of explanations. Wait a little, then try again.", retry: true });
+  else AI.set(k, { state: "error", err: "The answer didn't come back in a usable form.", retry: true });
+ }
+ drawAI(k);
+}
+
+// ---------------------------------------------------------------- watchlist
+// Watch a drug (by its name, so it survives a rebuild) or a search. Each time the
+// archive is refreshed, records get a first-seen date; anything newer than your last
+// look is "new".
+const WATCH = new Map(); let wcol = null, wmode = "local";
+const today = () => new Date().toISOString().slice(0, 10);
+const wkey = (kind, q) => kind + "-" + nm(q).replace(/[^a-z0-9]+/g, "_").slice(0, 120);
+function watchRecs(w) {
+ if (w.kind === "d") { const gs = groupsFor(nm(w.q)); const exact = gs.filter(g => DN[g].includes(nm(w.q))); const use = exact.length ? exact : gs.slice(0, 1); return [...new Set(use.flatMap(g => byDrug[g]))]; }
+ return runSearch(w.q).hits;
+}
+function watchNew(w) { return watchRecs(w).filter(t => (t.fs || "") > (w.seen || "")); }
+function totalNew() { let n = 0; WATCH.forEach(w => n += watchNew(w).length); return n; }
+function watchBtn(kind, q, label) {
+ const k = wkey(kind, q), on = WATCH.has(k);
+ return `<button type="button" class="btn save" data-watch="${esc(kind)}" data-wq="${esc(q)}" data-wl="${esc(label)}" aria-pressed="${on}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>${on ? "Watching" : "Watch"}</span></button>`;
+}
+function wLocalSave() { try { localStorage.setItem("def-watch", JSON.stringify([...WATCH.values()])); } catch (e) {} }
+function wLocalLoad() { try { (JSON.parse(localStorage.getItem("def-watch") || "[]") || []).forEach(w => w && w.k && WATCH.set(w.k, w)); } catch (e) {} }
+async function toggleWatch(kind, q, label) {
+ const k = wkey(kind, q), had = WATCH.has(k);
+ const w = { k, kind, q: String(q).slice(0, 200), label: String(label || q).slice(0, 200), seen: DATA.built || today(), at: Date.now() };
+ had ? WATCH.delete(k) : WATCH.set(k, w);
+ watchChanged(); toast(had ? "Stopped watching" : "Watching. New dead ends will show in your watchlist.");
+ if (wcol) { try { had ? await wcol.doc(k).delete() : await wcol.doc(k).set(w); return; } catch (e) { wcol = null; wmode = "local"; } }
+ wLocalSave();
+}
+async function markSeen(k) {
+ const w = WATCH.get(k); if (!w) return;
+ w.seen = DATA.built || today(); watchChanged();
+ if (wcol) { try { await wcol.doc(k).update({ seen: w.seen }); return; } catch (e) {} }
+ wLocalSave();
+}
+function watchChanged() {
+ const n = totalNew(); $("ct-watch").textContent = n ? fmt(n) : WATCH.size ? "" : "";
+ $("ct-watch").classList.toggle("hot", n > 0);
+ document.querySelectorAll("[data-watch]").forEach(b => { const on = WATCH.has(wkey(b.dataset.watch, b.dataset.wq)); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "Watching" : "Watch"; });
+ if (route && route.v === "watch") drawWatch();
+ const bn = $("ov-watch"); if (bn) bn.innerHTML = watchBanner();
+}
+function watchBanner() {
+ const n = totalNew(); if (!n) return "";
+ return `<div class="callout hot"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><div><b>${plural(n, "new dead end")} on your watchlist.</b> <a href="#watch" data-nav="watch">See what's new</a></div></div>`;
+}
+function pageWatch() {
+ return { crumbs: [["Watchlist"]], html: `<div class="ph"><div><h1>Watchlist</h1><p>Drugs and searches you're following. When the archive is refreshed, any trial that newly stopped, paper or lab report that matches shows up here as new.</p></div><span class="store${wmode === "account" ? " acct" : ""}"><i></i>${wmode === "account" ? "Kept with your account. Only you can see it." : "Kept in this browser only."}</span></div>
+ <div id="w-list"></div>
+ <p class="foot-note">Updates arrive when the archive is rebuilt (last: ${esc(DATA.built)}). Email alerts need a small server and aren't built yet.</p>` };
+}
+function drawWatch() {
+ const box = $("w-list"); if (!box) return;
+ if (!WATCH.size) { box.innerHTML = `<section class="panel"><div class="none"><b>You're not watching anything yet</b>Open a drug or run a search, then press Watch.</div></section>`; return; }
+ const ws = [...WATCH.values()].map(w => ({ w, all: watchRecs(w), nu: watchNew(w) })).sort((a, b) => b.nu.length - a.nu.length || (b.w.at || 0) - (a.w.at || 0));
+ box.innerHTML = ws.map(({ w, all, nu }) => {
+  const last = all.reduce((m, t) => t.y > m && t.y <= NOW ? t.y : m, 0);
+  const list = (nu.length ? nu : []).slice(0, 8);
+  return `<section class="panel wcard"><div class="panel-h"><div><h2><button type="button" class="linkish" data-wopen="${esc(w.k)}">${esc(w.label)}</button></h2><p>${w.kind === "d" ? "Drug" : "Search"} · ${plural(all.length, "dead end")} on record${last ? ` · latest ${last}` : ""}</p></div>
+   <div class="wact">${nu.length ? `<span class="pill">${fmt(nu.length)} new</span><button type="button" class="btn" data-wseen="${esc(w.k)}">Mark as seen</button>` : `<span class="dim">Nothing new since ${esc(w.seen || "you started watching")}</span>`}<button type="button" class="btn" data-watch="${esc(w.kind)}" data-wq="${esc(w.q)}" data-wl="${esc(w.label)}" aria-pressed="true"><span>Stop watching</span></button></div></div>
+   ${list.length ? `<ul class="feed">${list.map(t => `<li><button type="button" data-rec="${t.i}"><span class="rsn">${dot(t.r)}<span>${RN[t.r]}</span></span><span class="tt" style="-webkit-line-clamp:2">${esc(t.t)}</span><span class="yr">${esc(status(t))}</span></button></li>`).join("")}</ul>${nu.length > 8 ? `<div class="tfoot"><span>and ${fmt(nu.length - 8)} more</span></div>` : ""}` : ""}
+  </section>`;
+ }).join("");
+}
+async function initWatch() {
+ if (SV.db && SV.uid) {
+  wcol = SV.db.doc("data/users/" + SV.uid + "/lib").collection("watch"); wmode = "account";
+  wcol.onSnapshot(snap => { WATCH.clear(); snap.docs.forEach(d => { const v = d.data(); if (v && v.q) WATCH.set(d.id, { ...v, k: d.id }); }); watchChanged(); }, () => { wcol = null; wmode = "local"; WATCH.clear(); wLocalLoad(); watchChanged(); });
+  return;
+ }
+ wLocalLoad(); watchChanged();
+}
+
+// ---------------------------------------------------------------- lab reports
+// Researchers log experiments that didn't work. A report goes into the sender's own
+// private inbox slot; the page's owner reads the inbox, and only approved reports are
+// published, without anything that names the sender.
+const STAGES = ["Cell lines", "Organoids or 3D culture", "Animal model", "Patient samples", "Early clinical", "Other"];
+const OUTCOMES = [["efficacy", "Didn't work"], ["safety", "Toxic or unsafe"], ["other", "Couldn't reproduce a published result"], ["other", "Worked only partly"]];
+const ROLES = ["Principal investigator", "Postdoc", "Graduate student", "Research staff", "Industry scientist", "Clinician", "Other"];
+const RP = []; // published lab reports, as records
+let inbox = null, inboxItems = [], reviewQ = [], dismissed = new Set(), reportIds = new Set();
+function reportToRec(id, r) {
+ const drugs = String(r.drug || "").split(/\s*(?:,|;|\+|\band\b|\bwith\b)\s*/i).map(s => s.trim()).filter(Boolean).slice(0, 5);
+ const gs = [...new Set(drugs.flatMap(d => { const t = nm(d); const g = groupsFor(t); const ex = g.filter(x => DN[x].includes(t)); return ex.length ? ex : g.slice(0, 1); }))];
+ const oc = OUTCOMES[+r.outcome] || OUTCOMES[0];
+ return { s: "r", id: "LR-" + String(id).slice(0, 12), t: clip(`${drugs.join(" + ") || "Unnamed drug"}${r.target ? " on " + r.target : ""}${r.cancer ? " in " + r.cancer : ""}`, 200),
+  why: clip(r.happened, 1200), tried: clip(r.tried, 1200), wy: clip(r.why, 800), r: oc[0], oc: oc[1], st: "REPORTED", ph: [STAGES[+r.stage] || "Other"], yr: String(r.year || "").slice(0, 4), y: +r.year || 0,
+  c: r.cancer ? [clip(r.cancer, 80)] : [], k: r.target ? [clip(r.target, 80)] : [], d: gs, sp: "Anonymous " + nm(ROLES[+r.role] || "researcher"), n: null, fs: String(r.approved || "").slice(0, 10), rid: id };
+}
+function addReports(list) {
+ const touched = new Set();
+ for (const [id, r] of list) {
+  if (reportIds.has(id)) continue; reportIds.add(id);
+  const t = reportToRec(id, r); t.i = T.length; t.txt = nm([t.t, t.c.join(" "), t.k.join(" "), t.d.map(g => D[g].join(" ")).join(" "), t.why].join(" "));
+  T.push(t); RP.push(t); BYKEY.set(keyOf(t), t); t.d.forEach(g => { byDrug[g].push(t); touched.add(g); });
+ }
+ touched.forEach(g => DS[g] = stats(byDrug[g]));
+ $("ct-reports").textContent = RP.length ? fmt(RP.length) : "";
+ if (touched.size || list.length) { watchChanged(); if (route && ["reports", "drug", "search", "overview"].includes(route.v) && !$("drawer-root").innerHTML && !document.activeElement?.closest?.("#view input, #view textarea, #view select")) render(); }
+}
+function initReports() {
+ if (!SV.db) return;
+ SV.db.collection("reports").onSnapshot(snap => addReports(snap.docs.map(d => [d.id, d.data() || {}])), () => {});
+ if (SV.uid) {
+  inbox = SV.db.doc("inbox/" + SV.uid);
+  inbox.onSnapshot(s => { inboxItems = s.exists && Array.isArray(s.data().items) ? s.data().items : []; if (route && route.v === "log") drawMine(); }, () => {});
+ }
+ if (SV.admin && SV.uid) {
+  SV.db.doc("data/users/" + SV.uid + "/lib/review/state").onSnapshot(s => { dismissed = new Set(s.exists ? s.data().dismissed || [] : []); drawReview(); }, () => {});
+  SV.db.collection("inbox").onSnapshot(snap => { reviewQ = snap.docs.flatMap(d => ((d.data() || {}).items || []).map(it => ({ ...it, from: d.id }))); drawReview(); }, () => {});
+ }
+}
+function optList(list, sel) { return list.map((l, i) => `<option value="${i}"${+sel === i ? " selected" : ""}>${esc(Array.isArray(l) ? l[1] : l)}</option>`).join(""); }
+function pageLog() {
+ const can = !!(SV.db && SV.uid);
+ return { crumbs: [["Log a failed experiment"]], html: `<div class="ph"><div><h1>Log a failed experiment</h1><p>Most negative results are never published. If a drug didn't work in your hands, a few sentences here can save someone else months. Reports are reviewed, then published without your name.</p></div></div>
+ <div class="grid">
+ <section class="panel"><div class="panel-b">
+  <form id="lf" class="form" novalidate>
+   <div class="f2"><label><span>Drug or drugs<span class="req">required</span></span><input name="drug" required maxlength="200" placeholder="e.g. sotorasib + cetuximab"></label>
+   <label>Target or gene<input name="target" maxlength="80" placeholder="e.g. KRAS G12C"></label></div>
+   <div class="f2"><label>Cancer type<input name="cancer" maxlength="80" placeholder="e.g. colorectal"></label>
+   <label>Model<select name="stage">${optList(STAGES, 0)}</select></label></div>
+   <div class="f2"><label>Outcome<select name="outcome">${optList(OUTCOMES, 0)}</select></label>
+   <label>Year of the work<input name="year" inputmode="numeric" maxlength="4" placeholder="${NOW}"></label></div>
+   <label><span>What you tried<span class="req">required</span></span><textarea name="tried" required maxlength="1200" placeholder="Doses, schedule, cell lines or models, how many repeats"></textarea></label>
+   <label><span>What happened<span class="req">required</span></span><textarea name="happened" required maxlength="1200" placeholder="The result, with numbers if you have them"></textarea></label>
+   <label>Why you think it failed<textarea name="why" maxlength="800" placeholder="Optional. Resistance, wrong model, delivery, a hunch"></textarea></label>
+   <div class="f2"><label>Your role<select name="role">${optList(ROLES, 0)}</select></label><span></span></div>
+   <label class="ck"><input type="checkbox" name="ok" required> I'm allowed to share this, and it contains no patient information or anything that identifies a person.</label>
+   <div class="row"><button type="submit" class="btn primary" ${can ? "" : "disabled"}>Send for review</button><button type="button" class="btn" id="lf-copy">Copy as text</button><span class="hint" id="lf-msg">${can ? "" : "Sending needs a signed-in account with access to this page. You can copy the report as text and send it to the page's owner instead."}</span></div>
+  </form>
+ </div></section>
+ <section class="panel"><div class="panel-h"><div><h2>How your identity is handled</h2><p>Plain terms</p></div></div><div class="panel-b prose" style="font-size:14px">
+  <p><b>Published reports carry no name.</b> They show the drug, model, result and your role, such as "anonymous postdoc".</p>
+  <p><b>Who you are is checked by your sign-in.</b> Only people signed in with access to this page can send a report, so each report is tied to a real account. The reviewer sees an account code, not your name or email.</p>
+  <p><b>Every report is read before it's published.</b> The reviewer can turn down anything that looks wrong or identifies a patient.</p>
+  <p><b>Leave out anything you can't share</b>: unpublished data your lab or company hasn't cleared, patient details, or collaborator names.</p>
+ </div><div id="lf-mine"></div></section>
+ </div>
+ ${SV.admin ? `<section class="panel" style="margin-top:12px"><div class="panel-h"><div><h2>Reports waiting for review</h2><p>Only you and the page's editors see this</p></div></div><div id="rv"></div></section>` : ""}` };
+}
+function formData(f) {
+ const g = n => (f.elements[n]?.value || "").trim();
+ return { drug: g("drug"), target: g("target"), cancer: g("cancer"), stage: +g("stage") || 0, outcome: +g("outcome") || 0, year: /^\d{4}$/.test(g("year")) ? g("year") : "", tried: g("tried"), happened: g("happened"), why: g("why"), role: +g("role") || 0 };
+}
+function reportText(r) {
+ return [`Failed experiment report`, `Drug: ${r.drug}`, r.target && `Target: ${r.target}`, r.cancer && `Cancer: ${r.cancer}`, `Model: ${STAGES[r.stage]}`, `Outcome: ${OUTCOMES[r.outcome][1]}`, r.year && `Year: ${r.year}`, `Role: ${ROLES[r.role]}`, ``, `What was tried: ${r.tried}`, ``, `What happened: ${r.happened}`, r.why && `\nWhy it may have failed: ${r.why}`].filter(x => x !== "" && x != null && x !== false).join("\n");
+}
+function mountLog() {
+ const f = $("lf"); if (!f) return;
+ const msg = $("lf-msg");
+ f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const r = formData(f);
+  if (!r.drug || !r.tried || !r.happened) { msg.textContent = "Fill in the drug, what you tried and what happened."; return; }
+  if (!f.elements.ok.checked) { msg.textContent = "Tick the box to confirm you can share this."; return; }
+  if (!inbox) return;
+  const btn = f.querySelector("[type=submit]"); btn.disabled = true; msg.textContent = "Sending…";
+  try {
+   const s = await inbox.get(); const items = s.exists && Array.isArray(s.data().items) ? [...s.data().items] : [];
+   if (items.length >= 25) { msg.textContent = "You have 25 reports waiting. Wait for some to be reviewed first."; btn.disabled = false; return; }
+   items.push({ ...r, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), at: Date.now() });
+   await inbox.set({ items });
+   f.reset(); msg.textContent = "Sent. Thank you. It will appear in Lab reports once it's reviewed."; toast("Report sent for review");
+  } catch (err) { msg.textContent = err && err.code === "permission_denied" ? "Your access to this page doesn't allow sending. Copy it as text instead." : "It didn't send. Try again in a moment."; }
+  btn.disabled = false;
+ });
+ $("lf-copy").onclick = async () => { const b = $("lf-copy"); try { await navigator.clipboard.writeText(reportText(formData(f))); b.textContent = "Copied"; } catch (e) { b.textContent = "Copy isn't available here"; } setTimeout(() => b.textContent = "Copy as text", 2000); };
+ drawMine(); drawReview();
+}
+function drawMine() {
+ const box = $("lf-mine"); if (!box) return;
+ const mine = inboxItems.filter(it => !reportIds.has(it.id));
+ const pub = inboxItems.filter(it => reportIds.has(it.id));
+ box.innerHTML = inboxItems.length ? `<div class="panel-b" style="border-top:1px solid var(--border)"><b style="font-weight:600">Your reports</b><ul class="mine">${inboxItems.slice().reverse().map(it => `<li><span>${esc(it.drug)}${it.cancer ? " · " + esc(it.cancer) : ""}</span><em>${reportIds.has(it.id) ? "Published" : "Waiting for review"}</em></li>`).join("")}</ul><small class="dim">${fmt(pub.length)} published, ${fmt(mine.length)} waiting. Only you see this list.</small></div>` : "";
+}
+function drawReview() {
+ const box = $("rv"); if (!box) return;
+ const q = reviewQ.filter(it => it.id && !reportIds.has(it.id) && !dismissed.has(it.id)).sort((a, b) => (a.at || 0) - (b.at || 0));
+ if (!q.length) { box.innerHTML = `<div class="none"><b>Nothing waiting</b>New reports appear here as they're sent.</div>`; return; }
+ box.innerHTML = q.slice(0, 50).map(it => `<div class="rvi"><pre>${esc(reportText(it))}</pre><div class="row"><button type="button" class="btn primary" data-rv-ok="${esc(it.id)}">Publish anonymously</button><button type="button" class="btn" data-rv-no="${esc(it.id)}">Turn down</button><span class="hint">From account ${esc(String(it.from).slice(0, 8))}… · ${esc(new Date(it.at || 0).toISOString().slice(0, 10))}</span></div></div>`).join("");
+}
+async function review(id, ok) {
+ const it = reviewQ.find(x => x.id === id); if (!it || !SV.db) return;
+ try {
+  if (ok) { const { from, at, ...rest } = it; const clean = Object.fromEntries(Object.entries(rest).filter(([k]) => ["drug", "target", "cancer", "stage", "outcome", "year", "tried", "happened", "why", "role", "id"].includes(k))); await SV.db.doc("reports/" + id).set({ ...clean, approved: today() }); toast("Published"); }
+  else { dismissed.add(id); await SV.db.doc("data/users/" + SV.uid + "/lib/review/state").set({ dismissed: [...dismissed].slice(-2000) }); toast("Turned down"); }
+ } catch (e) { toast(e && e.code === "permission_denied" ? "Only the page's owner or editors can review." : "That didn't save. Try again."); }
+ drawReview();
+}
+function pageReports() {
+ const s = stats(RP);
+ return { crumbs: [["Lab reports"]], html: `<div class="ph"><div><h1>Lab reports</h1><p>Experiments researchers logged themselves: drugs that didn't work in cell lines, animals or early studies, the kind of result that rarely gets published. Each was reviewed before it appeared here. Names are never shown.</p></div><a class="btn primary" href="#log" data-nav="log" style="display:inline-flex;align-items:center">Log a failed experiment</a></div>
+  ${RP.length ? kpis(s) + recordTable(RP, { src: "r" }) : `<section class="panel"><div class="none"><b>No lab reports yet</b>${SV.db ? "Be the first: log an experiment that didn't work." : "Lab reports load on the shared page. Opened as a file, this archive can't reach them."}</div></section>`}` };
+}
+document.addEventListener("click", e => {
+ const w = e.target.closest("[data-watch]"); if (w) { toggleWatch(w.dataset.watch, w.dataset.wq, w.dataset.wl); return; }
+ const s = e.target.closest("[data-wseen]"); if (s) { markSeen(s.dataset.wseen); return; }
+ const o = e.target.closest("[data-wopen]"); if (o) { const x = WATCH.get(o.dataset.wopen); if (!x) return; if (x.kind === "d") { const gs = watchRecs(x).length ? groupsFor(nm(x.q)) : []; const ex = gs.filter(g => DN[g].includes(nm(x.q))); const g = (ex.length ? ex : gs)[0]; if (g != null && byDrug[g].length) { go({ v: "drug", g }); return; } } $("q").value = x.q; go({ v: "search", q: x.q }); return; }
+ const ok = e.target.closest("[data-rv-ok]"); if (ok) { ok.disabled = true; review(ok.dataset.rvOk, true); return; }
+ const no = e.target.closest("[data-rv-no]"); if (no) { no.disabled = true; review(no.dataset.rvNo, false); return; }
+});
+
+
+// ---------------------------------------------------------------- tried again
+// The same drug stopped for futility or safety in the same cancer, more than once.
+// Only stopped trials and negative papers are in this archive, so this counts repeated
+// FAILURES, never a drug's whole record: trials that finished fine are not here to count.
+const CONDLABEL = new Map();  // cancer key -> how often each spelling was used
+// the name most records actually use, not the shortest ("Lung Cancer", not "Lung Tumor")
+const condName = k => { const m = CONDLABEL.get(k); return m ? [...m].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0] : k; };
+function repeatPairs() {
+ const m = new Map();
+ T.forEach(t => {
+  if (!t.y || t.y > NOW) return;
+  const seen = new Set();
+  t.c.forEach(x => {
+   const k = condKey(x); if (!k || seen.has(k)) return; seen.add(k);
+   const lab = x.trim();
+   if (!CONDLABEL.has(k)) CONDLABEL.set(k, new Map());
+   const seenLab = CONDLABEL.get(k); seenLab.set(lab, (seenLab.get(lab) || 0) + 1);
+   t.d.forEach(g => { const key = g + "|" + k; if (!m.has(key)) m.set(key, []); m.get(key).push(t); });
+  });
+ });
+ const out = [];
+ m.forEach((recs, key) => {
+  const cut = key.indexOf("|"), g = +key.slice(0, cut), c = key.slice(cut + 1);
+  const fails = recs.filter(t => t.r === "efficacy" || t.r === "safety").sort((a, b) => a.y - b.y);
+  const years = new Set(fails.map(t => t.y));
+  if (fails.length < 3 || years.size < 2) return;
+  out.push({ g, c, fails, n: fails.length, other: recs.length - fails.length,
+             eff: fails.filter(t => t.r === "efficacy").length, first: fails[0].y, last: fails[fails.length - 1].y, span: years.size });
+ });
+ return out;
+}
+// Ranking by raw count just lists the most-used drugs, which says nothing. The gap between
+// the first failure and the last is the interesting one: a long gap is a repeat nobody saw.
+const REPSORT = [["gap", "Longest gap", "A failure, then the same failure years later"],
+                 ["recent", "Still recurring", "Most recent repeated failure"],
+                 ["count", "Most failures", "Dominated by the most-used drugs"]];
+const REPBY = { gap: (a, b) => (b.last - b.first) - (a.last - a.first) || b.n - a.n,
+                recent: (a, b) => b.last - a.last || b.n - a.n,
+                count: (a, b) => b.n - a.n || b.span - a.span };
+let REPEAT = null, repeatN = 25, repeatSort = "gap", repeatHide = true;
+const repeatRows = () => (REPEAT = REPEAT || repeatPairs());
+// Cisplatin in lung cancer tops this list with nine failures across 44 years, and it is standard
+// of care. A drug that appears in hundreds of trials will appear in hundreds of stopped ones too,
+// and this archive cannot see the trials that worked. Flagging the heavily-used drugs in the row
+// itself is more honest than a caveat above a table nobody reads twice.
+// Which drugs these are, and why, is worked out at build time: see widely_used() in build.py.
+const WIDE = new Set(DATA.wide || []);
+
+// one chip per failure, newest first, so nothing overlaps however many there are
+function failChips(r) {
+ const show = [...r.fails].reverse().slice(0, 10);
+ return `<div class="chips">${show.map(t => `<button type="button" class="chip" data-rec="${t.i}" title="${esc(RN[t.r] + " · " + t.t.slice(0, 110))}"><i style="background:var(--${t.r})"></i>${esc(t.yr)}</button>`).join("")}${r.fails.length > 10 ? `<span class="chip-more">+${r.fails.length - 10} earlier</span>` : ""}</div>`;
+}
+function pageRepeat() {
+ // Sorted by gap, the top of this list is cisplatin, fluorouracil, cyclophosphamide — the
+ // chemotherapy backbones, which are in everything and so are in everything that stopped.
+ // Hiding them by default makes the first screen the one worth reading.
+ const all = [...repeatRows()].sort(REPBY[repeatSort]);
+ const wide = all.filter(r => WIDE.has(r.g)).length;
+ const rows = repeatHide ? all.filter(r => !WIDE.has(r.g)) : all;
+ const shown = rows.slice(0, repeatN);
+ const total = rows.reduce((n, r) => n + r.n, 0);
+ const recent = rows.filter(r => r.last >= NOW - 5).length;
+ const k = (lab, v, sub, key) => `<div class="kpi"><div class="l">${key ? dot(key) : ""}${lab}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
+ return { crumbs: [["Tried again"]], html: `<div class="ph"><div><h1>Tried again</h1><p>A drug that was stopped for futility or safety in one cancer, and then stopped the same way in that cancer again, in a different year. Sometimes a repeat is the right call: a new combination, a selected group of patients, a better dose. Sometimes nobody knew it had been tried. These are the places worth reading before a next attempt.</p></div></div>
+  <div class="kpis">
+   ${k("Drug and cancer pairs", fmt(rows.length), "Failed three or more times, across different years")}
+   ${k("Failures in them", fmt(total), "Stopped for futility or safety", "efficacy")}
+   ${k("Still recurring", fmt(recent), `A failure in the last five years`)}
+  </div>
+  <div class="callout"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg><span><b>This counts failures, not a drug's record.</b> The archive holds only stopped trials and negative papers, so it can't see the trials of the same drug that finished fine — several of these drugs are standard treatments. It also records a start year, not when results were known, so trials that overlapped can look like repeats. Open the records before drawing a conclusion.</span></div>
+  <section class="panel"><div class="panel-h rep-h"><div><h2>Most repeated failures</h2><p>${esc(REPSORT.find(x => x[0] === repeatSort)[2])}</p></div><div class="segc" role="group" aria-label="Sort by">${REPSORT.map(([v, l]) => `<button type="button" data-rsort="${v}" aria-pressed="${repeatSort === v}">${l}</button>`).join("")}</div><span class="legend"><span><i style="background:var(--efficacy)"></i>Didn't work</span><span><i style="background:var(--safety)"></i>Safety problems</span></span></div>
+   <div class="rep-filt"><label><input type="checkbox" id="rep-hide"${repeatHide ? " checked" : ""}> Hide standard chemotherapy backbones</label><span class="tm">${repeatHide ? `${fmt(wide)} pairs hidden — chemotherapy backbones like cisplatin and cyclophosphamide are in so many trials that a repeat says little` : `showing all ${fmt(all.length)} pairs, backbones included`}</span></div>
+   <div class="tscroll"><table class="tbl drugs rep"><thead><tr><th>Drug and cancer</th><th class="num">Failures</th><th class="num h-sm">Years apart</th><th>Each failure, newest first</th></tr></thead>
+   <tbody>${shown.map(r => `<tr><td><div class="tt"><button type="button" class="linkish lk" data-drug="${r.g}">${esc(D[r.g][0])}</button></div>${WIDE.has(r.g) ? `<span class="tagw" title="${esc(D[r.g][0])} is in ${fmt(byDrug[r.g].length)} records here and is given in a large share of cancer trials. A drug in very many trials turns up in very many stopped ones, and the archive cannot see the trials where it worked, so repeats tell you little on their own.">widely used</span>` : ""}<div class="tm">${esc(condName(r.c))}${r.other ? ` · ${fmt(r.other)} other stopped records` : ""}</div></td>
+    <td class="num">${fmt(r.n)}<div class="tm">${r.eff === r.n ? "all futility" : r.eff ? `${fmt(r.eff)} futility, ${fmt(r.n - r.eff)} safety` : "all safety"}</div></td>
+    <td class="num h-sm">${fmt(r.last - r.first)}<div class="tm">${r.first}–${r.last}</div></td>
+    <td class="c-tl">${failChips(r)}</td></tr>`).join("")}</tbody></table></div>
+   <div class="tfoot"><span>${shown.length === rows.length ? plural(rows.length, "pair") : `Showing ${fmt(shown.length)} of ${fmt(rows.length)} pairs`}</span>${shown.length < rows.length ? `<button type="button" class="btn" id="rep-more">Show more</button>` : ""}</div>
+  </section>` };
+}
+document.addEventListener("click", e => {
+ if (e.target.closest("#rep-more")) { repeatN += 50; render(); return; }
+ if (e.target.id === "rep-hide") { repeatHide = e.target.checked; repeatN = 25; render(); return; }
+ const rs = e.target.closest("[data-rsort]"); if (rs) { repeatSort = rs.dataset.rsort; repeatN = 25; render(); }
+});
+
+
+// ---------------------------------------------------------------- targets
+// Trials have no target field, so these come from patterns run over each record's title,
+// keywords, conditions and drug names. A target page is therefore a good search, not a
+// curated list: read the records before trusting a count.
+const TG = (DATA.targets || []).map(([name, kind]) => ({name, kind}));
+const byTarget = TG.map(() => []);
+T.forEach(t => (t.tg || []).forEach(i => { if (byTarget[i]) byTarget[i].push(t); }));
+const TGS = byTarget.map(recs => recs.length ? stats(recs) : null);
+const TGORDER = TGS.map((s, i) => s && s.n >= 3 ? i : -1).filter(i => i >= 0).sort((a, b) => TGS[b].n - TGS[a].n);
+$("ct-targets").textContent = fmt(TGORDER.length);
+let tgKind = "";
+function pageTargets() {
+ const kinds = [...new Set(TGORDER.map(i => TG[i].kind))].sort();
+ const list = TGORDER.filter(i => !tgKind || TG[i].kind === tgKind);
+ const max = list.length ? TGS[list[0]].n : 1;
+ return { crumbs: [["Targets"]], html: `<div class="ph"><div><h1>Targets</h1><p>What has already failed against each target. Trials don't record a target, so these are found by pattern in each record's title, keywords, conditions and drug names — a good search rather than a curated list. Open one and read the records.</p></div></div>
+ <section class="panel"><div class="tbar"><div class="segc" role="group" aria-label="Kind of target">${[["", "All"], ...kinds.map(k => [k, k])].map(([v, l]) => `<button type="button" data-tgk="${esc(v)}" aria-pressed="${tgKind === v}">${esc(l[0].toUpperCase() + l.slice(1))}</button>`).join("")}</div></div>
+  <div class="tscroll"><table class="tbl drugs"><thead><tr><th>Target</th><th>Kind</th><th class="num">Dead ends</th><th class="num">Didn't work or unsafe</th><th class="h-sm">Mix</th></tr></thead>
+  <tbody>${list.map(i => { const st = TGS[i];
+   return `<tr data-target="${i}" tabindex="0"><td><div class="tt">${esc(TG[i].name)}</div></td><td class="dim">${esc(TG[i].kind)}</td><td class="num">${fmt(st.n)}<span class="minibar" style="--w:${(st.n / max * 100).toFixed(1)}%"></span></td><td class="num">${fmt(st.efficacy + st.safety)}</td><td class="h-sm">${mix(st)}</td></tr>`;
+  }).join("")}</tbody></table></div>
+  <div class="tfoot"><span>${plural(list.length, "target")} with three or more dead ends</span></div></section>` };
+}
+function pageTarget(i) {
+ const tg = TG[i]; if (!tg || !byTarget[i].length) return pageTargets();
+ const recs = byTarget[i];
+ // which drugs show up most against this target
+ const dc = new Map();
+ recs.forEach(t => t.d.forEach(g => dc.set(g, (dc.get(g) || 0) + 1)));
+ const top = [...dc].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([g, n]) => [D[g][0], n, g]);
+ return entityPage({
+  title: tg.name,
+  sub: `<p>Everything on record that mentions this ${esc(tg.kind)} target: ${plural(recs.length, "dead end")}. Found by pattern, so check each record.</p>`,
+  recs, crumbs: [["Targets", "targets"], [tg.name]], searchTerms: tg.name,
+  act: watchBtn("q", tg.name, tg.name),
+  extra: top.length ? panel("Drugs most often tried against it", "In these records", topList(top, true)) : "",
+ });
+}
+
+function pageAbout() {
+ return { crumbs: [["About the data"]], html: `<div class="ph"><div><h1>About the data</h1><p>How the archive is built, and what it can and can't tell you.</p></div></div>
+ <section class="panel"><div class="panel-b prose">
+ <h2 style="margin-top:4px">Why this exists</h2>
+ <p>New trials mostly don't know what the old ones found. When Robinson and Goodman went through 1,523 randomised trials, the median report cited <b>two</b> earlier trials of the same treatments — and that number <b>didn't rise</b> as more prior trials became available to cite. Among trials with at least five earlier trials they could have cited, 23% cited none at all. Fewer than a quarter of relevant prior trials were cited, and the authors list the consequences plainly: wasted resources, incorrect conclusions, and unnecessary risk to the people who take part.<sup>1</sup></p>
+ <p>For stopped trials in particular, the registry is usually the only record there is. Of 905 terminated trials with results, <b>72%</b> had their primary outcome data on ClinicalTrials.gov but only <b>22%</b> had it in a published paper. Worse, <b>68%</b> of those trials stopped for reasons that had nothing to do with the data — accrual, money, administration — and of those, only <b>14%</b> were ever published.<sup>2</sup> That is the gap this archive sits in: the trials least likely to be written up are exactly the ones whose records most need reading.</p>
+ <p>This doesn't fix publication bias, and it doesn't make unpublished data appear. It takes the records that <i>are</i> public, puts every name for a drug together, and shows what the sponsor said. That's a small part of a large problem — roughly half of registered trials are never published in full, which is one of the three links in the chain behind the estimate that 85% of medical research spending is avoidably wasted.<sup>3</sup></p>
+ <h2>How often is it wrong?</h2>
+ <p>A tool like this is only worth using if it tells you its error rate, so here is one, measured rather than asserted. <b>300 records were read one by one</b> and marked right or wrong against what the source actually says — three separate samples of 100, each one 8 records from every reason label, 24 papers and 12 missed-endpoint trials.</p>
+ <p class="dim" style="font-size:13px">There are three samples because one is not enough: single samples of 100 came back at 96, 90, 91 and 88 out of 100 on builds that differed hardly at all, so any one of them would have been a number picked by luck. All three below were drawn <b>after</b> the sorting rules were frozen, on seeds never used while tuning them, and judged before anything else was changed. Earlier samples were used to find and fix mistakes, so scoring on those same records would have measured the fixes rather than the tool.</p>
+ <div class="tscroll"><table class="tbl drugs" style="margin-top:6px"><thead><tr><th>Records checked</th><th class="num">Right</th><th class="num">Of</th><th class="num">Accuracy</th></tr></thead><tbody>
+  <tr><td>Stopped trials, reason label</td><td class="num">173</td><td class="num">192</td><td class="num">90% <span class="dim">(85–94%)</span></td></tr>
+  <tr><td>Negative papers, is it really negative</td><td class="num">59</td><td class="num">72</td><td class="num">82% <span class="dim">(72–89%)</span></td></tr>
+  <tr><td>Missed endpoint, against the posted p-value</td><td class="num">36</td><td class="num">36</td><td class="num">100% <span class="dim">(90–100%)</span></td></tr>
+  <tr><td><b>All</b></td><td class="num"><b>268</b></td><td class="num"><b>300</b></td><td class="num"><b>89%</b> <span class="dim">(85–92%)</span></td></tr>
+ </tbody></table></div>
+ <p>The ranges are 95% intervals. The overall figure hides the thing worth knowing, which is that the error is not spread evenly — it sits almost entirely in one bucket:</p>
+ <div class="tscroll"><table class="tbl drugs" style="margin-top:6px"><thead><tr><th>Reason label</th><th class="num">Right</th><th class="num">Of</th><th class="num">Accuracy</th></tr></thead><tbody>
+  <tr><td>Couldn't get drug</td><td class="num">24</td><td class="num">24</td><td class="num">100% <span class="dim">(86–100%)</span></td></tr>
+  <tr><td>Money or company reasons</td><td class="num">24</td><td class="num">24</td><td class="num">100% <span class="dim">(86–100%)</span></td></tr>
+  <tr><td>No reason given</td><td class="num">24</td><td class="num">24</td><td class="num">100% <span class="dim">(86–100%)</span></td></tr>
+  <tr><td>Safety problems</td><td class="num">22</td><td class="num">24</td><td class="num">92% <span class="dim">(74–98%)</span></td></tr>
+  <tr><td>Site or staff problems</td><td class="num">22</td><td class="num">24</td><td class="num">92% <span class="dim">(74–98%)</span></td></tr>
+  <tr><td>Couldn't enroll</td><td class="num">21</td><td class="num">24</td><td class="num">88% <span class="dim">(69–96%)</span></td></tr>
+  <tr><td>Didn't work</td><td class="num">21</td><td class="num">24</td><td class="num">88% <span class="dim">(69–96%)</span></td></tr>
+  <tr><td><b>Something else</b></td><td class="num"><b>15</b></td><td class="num"><b>24</b></td><td class="num"><b>63%</b> <span class="dim">(43–79%)</span></td></tr>
+ </tbody></table></div>
+ <p><b>Treat "something else" as unread.</b> It is the bucket a record lands in when nothing recognisable is in the sponsor's note, and roughly a third of what is in it states a reason this archive already has a name for — a programme divested, a funding agreement terminated, "Insufficient Patient Population", a risk-benefit ratio called unacceptable. Two passes reading the whole bucket moved about 350 records out of it, and what is left is several thousand sentences no two of which are alike, so keyword matching is near its limit there. The other seven labels are reliable; that one is a waiting room. Every record shows the sponsor's own words underneath, which is the part to read.</p>
+ <p>The thirteen paper errors cluster too. Five were negative results about something that is not a cancer treatment — a contrast agent, an influenza vaccine, vitamin E on surgical scars — which slip through because the paper is still indexed under cancer. Three were findings about a biomarker or a subgroup rather than the drug, two were lab or animal work, two had conclusions that were actually positive, and one said the drug's efficacy "remains to be established", which is not a failure. Those are the shapes to distrust when a paper result looks odd.</p>
+ <p>The earlier rounds mattered more than the final number. Hand-reading three samples of papers showed the same thing each time: a <i>results</i> sentence that reads like a failure usually isn't one. "Treatment-related deaths occurred in five patients" is routine reporting in a trial that worked; "the major dose-limiting toxicities were thrombocytopenia" is a dose-finding table; "no significant difference between granisetron and ondansetron" says two drugs are alike, not that either failed. So papers are now read <b>only</b> for the authors' own conclusion, and symmetric head-to-head comparisons are dropped. That cut the paper count from 648 to ${fmt(PA.length)}. It costs recall, and that is the right way round here: a paper this misses leaves you where you already were, while a paper it gets wrong sends you away from something that might work.</p>
+ <p>All three samples, every judgement with a note on why, and the scoring script are in the project as <span class="mono">audit/</span>. Redraw on a seed of your own, disagree with any call, and get your own number.</p>
+ <h2>Does the sorting agree with people who did it by hand?</h2>
+ <p>One way to check a keyword classifier is to compare it with researchers who read trials themselves. Zhang and DuBois hand-coded 1,975 terminated US oncology trials.<sup>4</sup> Their split, against this archive's:</p>
+ <div class="tscroll"><table class="tbl drugs" style="margin-top:6px"><thead><tr><th>Reason</th><th class="num">Hand-coded (published)</th><th class="num">This archive</th></tr></thead><tbody>
+  <tr><td>Couldn't enroll</td><td class="num">34.5%</td><td class="num">${pct(ALLTR.enrollment, TR.length)}%</td></tr>
+  <tr><td>Didn't work</td><td class="num">7.4%</td><td class="num">${pct(ALLTR.efficacy, TR.length)}%</td></tr>
+  <tr><td>Safety problems</td><td class="num">4.6%</td><td class="num">${pct(ALLTR.safety, TR.length)}%</td></tr>
+ </tbody></table></div>
+ <p>Enrollment lines up closely. This archive finds fewer efficacy and safety stops than the readers did, which is the direction to prefer: it under-claims failure rather than over-claims it. That gap is deliberate — a great many sponsors write "terminated for strategic reasons, <i>not</i> due to safety", and counting the word "safety" there would turn a business decision into a safety failure, so those are excluded. The two sets of trials aren't identical (theirs is US-only, a different period, 1,975 trials), so treat this as a sanity check rather than a validation.</p>
+ <h2>Stopped trials</h2><p>Every interventional cancer trial on <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a> with the status Terminated, Withdrawn or Suspended: <b>${fmt(TR.length)}</b> trials. Each one shows the reason its sponsor gave, word for word.</p>
+ <h2>Missed endpoint</h2><p>Cancer trials that ran to the end, posted their statistics, and did not reach significance on any primary outcome: <b>${fmt(CM.length)}</b> of them. ClinicalTrials.gov has no "endpoint met" field, so this verdict is <b>worked out here, not stated by anyone</b>: a trial is included only when every superiority test it posted on a primary outcome came back above p=0.05. Two further restrictions matter. A test trying to show <i>non-inferiority</i> is skipped, because there a p-value above 0.05 means something else entirely. And the primary outcome has to be about whether the treatment worked — survival, response or progression. Plenty of cancer trials have a primary outcome that counts toxicities or scores symptoms, and "p=0.4 on dose-limiting toxicities" or "p=0.9 on Ki-67" says nothing about whether the drug shrinks tumours; judging those as failures was adding several hundred records that did not belong. Of 13,437 completed cancer trials with posted results, most post no statistics at all, and of those that do, only these ${fmt(CM.length)} both tested a treatment-efficacy endpoint for superiority and missed it. Treat this as a floor, and read the numbers on each record.</p>
+ <h2>Negative papers</h2><p>For the drugs tested most often in trials (about 1,400 in this build), PubMed was searched for cancer papers with phrases like "did not improve" or "futility". A paper is kept only if its conclusion clearly says that <b>that</b> drug didn't work or wasn't safe. Only the authors' <b>conclusion</b> counts — a results sentence that sounds like a failure usually isn't one — and a sentence that sets two things against each other ("although A was ineffective, B worked") is split so the claim has to be about the drug itself. A drug named only as the comparator doesn't count, and nor do symmetric comparisons ("no difference between A and B", which says they are alike), dose and schedule comparisons, quality-of-life endpoints, biomarker correlations, dose-finding toxicity tables, lab-only work, or negative results about supportive care rather than the cancer treatment. Case reports and reviews are left out. <b>${fmt(PA.length)}</b> papers passed. The sentence is shown with every paper.</p>
+ <h2>Reasons</h2><p>Reasons are sorted by keywords in the sponsor's note or the paper's sentence, into didn't work, safety problems, couldn't enroll, business or funding, drug supply, site or staff, other, or no reason given. <b>Keyword sorting makes mistakes</b>, so read the quoted words before relying on a label.</p>
+ <h2>Drug names</h2><p>Trials often list a drug with its other names, such as a lab code and a brand name. Those names are joined only when the records consistently agree, so searching any one finds the rest. A few joins may still be wrong.</p>
+ <h2>Tools</h2><p><b>Check a list</b> takes candidate drugs from CellGemma, a screen or a paper and marks each one as failed before, stopped but not failed, or no record. <b>Stopped, not failed</b> lists trials that ended for enrollment, funding, supply or staffing reasons, since the idea behind them was never properly tested.</p>
+ <h2>Saved</h2><p>Bookmarks and notes are private to each person. On the shared page they're kept with your account; opened as a file, they stay in that browser.</p>
+ <h2>Posted results and AI readings</h2><p>For ${fmt(TR.filter(t => t.res).length)} stopped trials the sponsor posted results. The detail panel shows the primary outcomes, statistics, serious adverse events and stated limitations. <b>Explain what happened</b> asks Claude to read only that record and say why the study ended, with a quote. The quote is checked word for word against the record, and you're told when it doesn't match or when Claude's reading disagrees with the keyword label.</p>
+ <h2>Tried again</h2><p>A drug stopped for futility or safety in one cancer, then stopped the same way in that cancer again in a different year, three times or more. Because this archive holds only stopped trials and negative papers, it counts repeated <b>failures</b>, never a drug's whole record: trials of the same drug that finished fine aren't here to be counted. Trials also record a start year, not when their results were known, so trials that ran at the same time can look like repeats.</p>
+ <p>Sorted by the gap between the first failure and the last, the top of that list used to be cisplatin, fluorouracil and cyclophosphamide — the chemotherapy backbones, which are standard of care. A drug given in a very large share of trials turns up in a very large share of the stopped ones, and nothing here can see the trials where it worked, so a repeat tells you nothing about it. Those drugs are marked <span class="tagw" style="margin:0">widely used</span> and hidden by default; the checkbox above the table brings them back. Which drugs count is worked out in the build, by record count plus a hand-written list of the standard regimens, and both are in the project if you disagree.</p>
+ <h2>Watchlist</h2><p>Watch a drug or a search. Each rebuild of the archive records when every trial and paper first appeared, so anything new since your last look is flagged. Email alerts need a server and aren't built yet.</p>
+ <h2>Lab reports</h2><p>Researchers can log experiments that didn't work, from cell lines to early studies. Only signed-in people with access to the page can send one, so each report is tied to a real account. Reports are read before they're published, and published reports never show a name, only a role such as "anonymous postdoc". They are not independently checked.</p>
+ <h2>What a blank result means</h2><p><b>This archive holds failures only.</b> Of the 100,000-plus interventional cancer trials registered on ClinicalTrials.gov, the ${fmt(TR.length)} here are the ones that were stopped. Trials that finished, and trials still running, are not in the archive at all, and papers are kept only when they report that a drug didn't work. So finding nothing means no failure is on record. It does not mean the idea is untested, and it is not evidence that something is worth trying. Every empty result links straight to the full registries so you can check there.</p>
+ <h2>What it can't tell you</h2><p>No result doesn't mean nobody has tried something. Most early lab work and many negative results are never published or registered. This is a research tool, not medical advice. If you're a patient, talk with your care team before reading anything into a result here.</p>
+ <h2>Sources</h2>
+ <ol class="refs">
+  <li>Robinson KA, Goodman SN. A systematic examination of the citation of prior research in reports of randomized, controlled trials. <i>Ann Intern Med</i> 2011;154(1):50–55. <a href="https://pubmed.ncbi.nlm.nih.gov/21200038/" target="_blank" rel="noopener">PubMed</a></li>
+  <li>Williams RJ, Tse T, DiPiazza K, Zarin DA. Terminated trials in the ClinicalTrials.gov results database: evaluation of availability of primary outcome data and reasons for termination. <i>PLoS ONE</i> 2015;10(5):e0127242. <a href="https://pubmed.ncbi.nlm.nih.gov/26011295/" target="_blank" rel="noopener">PubMed</a></li>
+  <li>Chalmers I, Glasziou P. Avoidable waste in the production and reporting of research evidence. <i>Lancet</i> 2009;374(9683):86–89. <a href="https://pubmed.ncbi.nlm.nih.gov/19525005/" target="_blank" rel="noopener">PubMed</a></li>
+  <li>Zhang E, DuBois SG. Early termination of oncology clinical trials in the United States. <i>Cancer Med</i> 2023;12(5):5517–5525. <a href="https://pubmed.ncbi.nlm.nih.gov/36305832/" target="_blank" rel="noopener">PubMed</a></li>
+ </ol>
+ <p style="margin-top:22px">Updated ${esc(DATA.built)}.</p>
+ </div></section>` };
+}
+
+// ---------------------------------------------------------------- router
+let route = null, selfNav = false;
+function parse() {
+ const h = location.hash.slice(1);
+ if (/^drug-\d+$/.test(h)) return { v: "drug", g: +h.slice(5) };
+ if (/^target-\d+$/.test(h)) return { v: "target", i: +h.slice(7) };
+ if (["drugs", "targets", "trials", "completed", "papers", "about", "check", "unfinished", "repeat", "saved", "watch", "log", "reports"].includes(h)) return { v: h };
+ return { v: "overview" };
+}
+function go(r, push = true) {
+ route = r;
+ if (push) { const h = r.v === "drug" ? "drug-" + r.g : r.v === "target" ? "target-" + r.i : r.v === "search" ? "search" : r.v; try { if (location.hash.slice(1) !== h) { selfNav = true; location.hash = h; } } catch (e) {} }
+ render();
+}
+addEventListener("hashchange", () => { if (selfNav) { selfNav = false; return; } if (location.hash === "#search" && route && route.v === "search") return; go(parse(), false); });
+function render() {
+ charts.length = 0; tables.clear(); dtables.clear(); ro.disconnect();
+ const r = route, page = r.v === "drug" ? pageDrug(r.g) : r.v === "target" ? pageTarget(r.i) : r.v === "targets" ? pageTargets() : r.v === "search" ? pageSearch(r.q) : r.v === "drugs" ? pageDrugs() : r.v === "trials" || r.v === "papers" || r.v === "completed" ? pageList(r.v) : r.v === "about" ? pageAbout() : r.v === "check" ? pageCheck() : r.v === "unfinished" ? pageUnfinished() : r.v === "repeat" ? pageRepeat() : r.v === "saved" ? pageSaved() : r.v === "watch" ? pageWatch() : r.v === "log" ? pageLog() : r.v === "reports" ? pageReports() : pageOverview();
+ $("view").innerHTML = page.html;
+ $("crumbs").innerHTML = page.crumbs.map(([l, to], i) => i < page.crumbs.length - 1 && to ? `<a href="#${to}" data-nav="${to}">${esc(l)}</a><i>/</i>` : i < page.crumbs.length - 1 ? `<span>${esc(l)}</span><i>/</i>` : `<b>${esc(l)}</b>`).join("");
+ const active = r.v === "drug" ? "drugs" : r.v === "target" ? "targets" : r.v;
+ document.querySelectorAll("#navl a, .nav-l a").forEach(a => a.dataset.nav === active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+ $("view").querySelectorAll("[data-chart]").forEach(el => { drawChart(el); ro.observe(el); });
+ $("view").querySelectorAll("[data-table]").forEach(mountTable);
+ $("view").querySelectorAll("[data-dtable]").forEach(mountDrugTable);
+ if (r.v === "check") mountCheck();
+ if (r.v === "saved") drawSaved();
+ if (r.v === "watch") drawWatch();
+ if (r.v === "log") mountLog();
+ document.title = page.crumbs[page.crumbs.length - 1][0] + " · Dead End Finder";
+ window.scrollTo(0, 0);
+ $("app").classList.remove("open"); closeNavScrim();
+}
+
+// ---------------------------------------------------------------- drawer
+let lastFocus = null;
+function openRec(i) {
+ const t = T[i]; if (!t) return;
+ lastFocus = document.activeElement;
+ const paper = t.s === "p";
+ const fact = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+ $("drawer-root").innerHTML = `<div class="scrim" data-close></div>
+ <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-t" style="--c:var(--${t.r})">
+  <div class="dr-h">${rsn(t.r)}<span class="idc">${paper ? "PMID " : ""}${esc(t.id)}</span><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dr-b">
+   <h3 id="dr-t">${esc(t.t)}</h3>
+   <div class="dr-act">${t.s === "r" ? `<span class="dim">Anonymous lab report, reviewed before publishing</span>` : `<a class="open" href="${recUrl(t)}" target="_blank" rel="noopener">Open on ${paper ? "PubMed" : "ClinicalTrials.gov"} ↗</a>`}${saveBtn(t, true)}</div>
+   <div id="dr-note">${noteBox(t)}</div>
+   ${t.s === "r" ? `<div class="quote"><small>What they tried</small><p>${esc(t.tried)}</p></div><div class="quote"><small>What happened · ${esc(t.oc)}</small><p>${esc(t.why)}</p></div>${t.wy ? `<div class="quote"><small>Why they think it failed</small><p>${esc(t.wy)}</p></div>` : ""}` : `<div class="quote"><small>${t.calc ? "Worked out from the posted statistics — not a statement by the sponsor" : t.why ? (paper ? "From the abstract" : "Sponsor's reason for stopping") : "Reason"}</small><p>${t.why ? esc(t.why) : "The sponsor gave no reason."}</p>${t.calc ? `<p class="qn">This trial finished and posted results. ${t.ntest > 1 ? `All ${fmt(t.ntest)} superiority tests on its primary outcomes came back` : "Its primary outcome analysis came back"} above p=0.05, so it is counted as not having shown a benefit. ClinicalTrials.gov has no "endpoint met" field, so no one stated this — check the numbers below.</p>` : ""}</div>`}
+   <div id="dr-ai" data-key="${keyOf(t)}">${aiBlock(t)}</div>
+   ${resBlock(t)}
+   <dl class="facts">
+    ${fact("Type", paper ? "Published paper" : t.s === "r" ? "Lab report" : "Clinical trial")}
+    ${paper || t.s === "r" ? "" : fact("Status", esc(t.s === "c" ? "Completed" : status(t)))}
+    ${fact(paper ? "Published" : t.s === "r" ? "Year" : "Started", t.yr ? esc(t.yr) : "")}
+    ${t.s === "r" ? fact("Model", esc(t.ph[0])) : ""}
+    ${t.s === "r" ? "" : fact("Phase", t.ph.length ? esc(t.ph.join(", ")) : "")}
+    ${fact("Enrolled", t.n != null ? plural(t.n, "person", "people") : "")}
+    ${fact(paper ? "Journal" : t.s === "r" ? "Reported by" : "Sponsor", esc(t.sp))}
+    ${fact(paper ? "Topics" : t.s === "r" ? "Cancer and target" : "Conditions", t.c.length ? t.c.slice(0, 6).map(esc).join(", ") : "")}
+    ${fact("Drugs", t.d.length ? `<div class="dlinks">${t.d.map(g => `<button type="button" data-drug="${g}">${esc(D[g][0])}</button>`).join("")}</div>` : "")}
+   </dl>
+   <p class="note">${t.s === "r" ? `Reported by a researcher and reviewed, not independently checked.` : t.calc ? `Judged from the posted p-values alone. A trial can miss its primary outcome and still show something useful, and a single p-value is a thin way to read a study.` : `The "${RN[t.r]}" label was sorted by keywords in the quoted words above and can be wrong.`}</p>
+  </div>
+ </aside>`;
+ $("drawer-root").querySelector(".x").focus();
+}
+function closeRec() { aiCtl?.abort(); $("drawer-root").innerHTML = ""; if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+$("drawer-root").addEventListener("click", e => {
+ if (e.target.closest("[data-close]")) { closeRec(); return; }
+ const sb = e.target.closest("[data-save]"); if (sb) { toggleSave(sb.dataset.save); return; }
+ const ai = e.target.closest("[data-ai]"); if (ai) { explain(ai.dataset.ai); return; }
+ if (e.target.closest("[data-ai-stop]")) { aiCtl?.abort(); return; }
+ const d = e.target.closest("[data-drug]"); if (d) { closeRec(); go({ v: "drug", g: +d.dataset.drug }); }
+});
+
+// ---------------------------------------------------------------- clicks across pages
+document.addEventListener("click", e => {
+ const n = e.target.closest("[data-nav]"); if (n) { e.preventDefault(); go({ v: n.dataset.nav }); return; }
+ if (e.target.closest("#drawer-root")) return;
+ const sb = e.target.closest("[data-save]"); if (sb) { toggleSave(sb.dataset.save); return; }
+ const rec = e.target.closest("[data-rec]"); if (rec) { openRec(+rec.dataset.rec); return; }
+ const d = e.target.closest("[data-drug]"); if (d && !e.target.closest(".dd")) { go({ v: "drug", g: +d.dataset.drug }); return; }
+ const tg = e.target.closest("[data-target]"); if (tg) { go({ v: "target", i: +tg.dataset.target }); return; }
+ const tk = e.target.closest("[data-tgk]"); if (tk) { tgKind = tk.dataset.tgk; render(); return; }
+ const more = e.target.closest("[data-more-aka]"); if (more) { const g = +more.dataset.moreAka.slice(1); more.parentElement.innerHTML = (AKA[g] || []).map(n => `<span class="tag">${esc(n)}</span>`).join(""); }
+});
+document.addEventListener("keydown", e => {
+ if (e.key === "Escape") { if ($("drawer-root").innerHTML) { closeRec(); return; } if ($("app").classList.contains("open")) { $("app").classList.remove("open"); closeNavScrim(); return; } }
+ if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) { e.preventDefault(); $("q").focus(); $("q").select(); }
+ if (e.key === "Enter" && e.target.matches("tr[data-rec],tr[data-drug]")) e.target.click();
+});
+
+// ---------------------------------------------------------------- mobile menu
+function closeNavScrim() { document.querySelector(".nav-scrim")?.remove(); }
+$("menu").onclick = () => { $("app").classList.add("open"); const s = document.createElement("div"); s.className = "nav-scrim"; s.onclick = () => { $("app").classList.remove("open"); closeNavScrim(); }; document.body.appendChild(s); };
+
+// ---------------------------------------------------------------- typeahead
+const q = $("q"), dd = $("dd");
+let opts = [], sel = -1;
+function suggest() {
+ const v = q.value.trim(), term = nm(v);
+ if (term.length < 2) { hideDD(); return; }
+ const scored = [];
+ if (!/[+,&]/.test(v)) DRUGS.forEach(g => {
+  let best = 9, hit = null;
+  for (let i = 0; i < DN[g].length; i++) { const n = DN[g][i]; const sc = n === term ? 0 : n.startsWith(term) ? 1 : starts(n, term) ? 2 : 9; if (sc < best) { best = sc; hit = D[g][i]; } }
+  if (best < 9) scored.push([g, best, hit]);
+ });
+ scored.sort((a, b) => a[1] - b[1] || DS[b[0]].n - DS[a[0]].n);
+ opts = scored.slice(0, 6).map(([g, , hit]) => ({ g, hit }));
+ opts.push({ search: v });
+ sel = 0;
+ dd.innerHTML = (opts.length > 1 ? `<div class="dd-h">Drugs</div>` : "") + opts.map((o, i) => o.search
+  ? `<div class="dd-h">Everything</div><div class="opt" role="option" id="o${i}" data-i="${i}" aria-selected="${i === sel}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span class="nm">Search all records for “${esc(o.search)}”</span></div>`
+  : `<div class="opt" role="option" id="o${i}" data-i="${i}" aria-selected="${i === sel}"><span class="nm">${esc(D[o.g][0])}</span>${nm(o.hit) !== nm(D[o.g][0]) ? `<span class="al">matches ${esc(o.hit)}</span>` : ""}<span class="n">${fmt(DS[o.g].n)}</span></div>`).join("");
+ dd.hidden = false; q.setAttribute("aria-expanded", "true"); q.setAttribute("aria-activedescendant", "o" + sel);
+}
+function hideDD() { dd.hidden = true; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); }
+function pick(i) {
+ const o = opts[i]; if (!o) return;
+ hideDD(); q.blur();
+ if (o.search) go({ v: "search", q: o.search.trim() }); else { q.value = ""; go({ v: "drug", g: o.g }); }
+}
+q.addEventListener("input", suggest);
+q.addEventListener("focus", () => { if (q.value.trim().length >= 2) suggest(); });
+q.addEventListener("keydown", e => {
+ if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (dd.hidden) return; e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length; dd.querySelectorAll(".opt").forEach((el, i) => el.setAttribute("aria-selected", i === sel)); q.setAttribute("aria-activedescendant", "o" + sel); dd.querySelector(`#o${sel}`)?.scrollIntoView({ block: "nearest" }); }
+ else if (e.key === "Enter") { e.preventDefault(); if (!dd.hidden && sel >= 0) pick(sel); else if (q.value.trim()) go({ v: "search", q: q.value.trim() }); }
+ else if (e.key === "Escape") { hideDD(); }
+});
+dd.addEventListener("pointerdown", e => { const o = e.target.closest(".opt"); if (o) { e.preventDefault(); pick(+o.dataset.i); } });
+document.addEventListener("pointerdown", e => { if (!e.target.closest(".search")) hideDD(); });
+
+go(parse(), false);
+initServices().then(() => { initStore(); initWatch(); initReports(); if ($("dr-ai")) $("dr-ai").innerHTML = aiBlock(BYKEY.get($("dr-ai").dataset.key)); if (route && route.v === "log") render(); });
+})();
+</script>
+</body>
+</html>

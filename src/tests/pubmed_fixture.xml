@@ -1,0 +1,13 @@
+<?xml version="1.0"?><PubmedArticleSet>
+<PubmedArticle><MedlineCitation><PMID>90000001</PMID><Article><Journal><ISOAbbreviation>Test J Oncol</ISOAbbreviation><JournalIssue><PubDate><Year>2019</Year></PubDate></JournalIssue></Journal>
+<ArticleTitle>TEST FIXTURE PAPER (not real): Drug Alpha in KRAS-mutant lung cancer, a randomized phase II trial</ArticleTitle>
+<Abstract><AbstractText Label="RESULTS">Median survival was 9.1 months. Grade 3 events were rare.</AbstractText><AbstractText Label="CONCLUSIONS">Adding Drug Alpha to chemotherapy did not improve progression-free survival in this population.</AbstractText></Abstract>
+<PublicationTypeList><PublicationType>Clinical Trial, Phase II</PublicationType></PublicationTypeList></Article>
+<MeshHeadingList><MeshHeading><DescriptorName>Lung Neoplasms</DescriptorName></MeshHeading></MeshHeadingList></MedlineCitation></PubmedArticle>
+<PubmedArticle><MedlineCitation><PMID>90000002</PMID><Article><Journal><ISOAbbreviation>Test Cancer Res</ISOAbbreviation><JournalIssue><PubDate><MedlineDate>2016 Jan-Feb</MedlineDate></PubDate></JournalIssue></Journal>
+<ArticleTitle>TEST FIXTURE PAPER (not real): BX-77 in EGFR exon 20 tumors</ArticleTitle>
+<Abstract><AbstractText>BX-77 caused unacceptable toxicity at the planned dose and the study was terminated early. Two patients had partial responses.</AbstractText></Abstract></Article></MedlineCitation></PubmedArticle>
+<PubmedArticle><MedlineCitation><PMID>90000003</PMID><Article><Journal><ISOAbbreviation>Test Rev</ISOAbbreviation><JournalIssue><PubDate><Year>2021</Year></PubDate></JournalIssue></Journal>
+<ArticleTitle>TEST FIXTURE PAPER (not real): A positive study of Drug Gamma</ArticleTitle>
+<Abstract><AbstractText>Drug Gamma improved survival significantly.</AbstractText></Abstract></Article></MedlineCitation></PubmedArticle>
+</PubmedArticleSet>

@@ -1,0 +1,8084 @@
+{
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0001",
+     "briefTitle": "TEST FIXTURE 1 (not a real trial): Drug Gamma in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2001-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 29
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0002",
+     "briefTitle": "TEST FIXTURE 2 (not a real trial): Drug Epsilon in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2005-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 217
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0003",
+     "briefTitle": "TEST FIXTURE 3 (not a real trial): Drug Alpha in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2016-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 299
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0004",
+     "briefTitle": "TEST FIXTURE 4 (not a real trial): Drug Delta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2007-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 276
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0005",
+     "briefTitle": "TEST FIXTURE 5 (not a real trial): Drug Alpha in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2016-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 49
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0006",
+     "briefTitle": "TEST FIXTURE 6 (not a real trial): Drug Epsilon in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2019-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 397
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0007",
+     "briefTitle": "TEST FIXTURE 7 (not a real trial): Drug Gamma in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2005-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 399
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0008",
+     "briefTitle": "TEST FIXTURE 8 (not a real trial): Drug Beta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "2021-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 311
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0009",
+     "briefTitle": "TEST FIXTURE 9 (not a real trial): Drug Alpha in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2013-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 342
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0010",
+     "briefTitle": "TEST FIXTURE 10 (not a real trial): Drug Alpha in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2009-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 233
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0011",
+     "briefTitle": "TEST FIXTURE 11 (not a real trial): Drug Alpha in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2000-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 359
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0012",
+     "briefTitle": "TEST FIXTURE 12 (not a real trial): Drug Gamma in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "1998-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 86
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0013",
+     "briefTitle": "TEST FIXTURE 13 (not a real trial): Drug Epsilon in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2021-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 200
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0014",
+     "briefTitle": "TEST FIXTURE 14 (not a real trial): Drug Delta in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2002-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 142
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0015",
+     "briefTitle": "TEST FIXTURE 15 (not a real trial): Drug Delta in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2000-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 118
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0016",
+     "briefTitle": "TEST FIXTURE 16 (not a real trial): Drug Beta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2007-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 214
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0017",
+     "briefTitle": "TEST FIXTURE 17 (not a real trial): Drug Epsilon in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2025-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 335
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0018",
+     "briefTitle": "TEST FIXTURE 18 (not a real trial): Drug Alpha in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Sponsor business decision",
+     "startDateStruct": {
+      "date": "2010-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 53
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0019",
+     "briefTitle": "TEST FIXTURE 19 (not a real trial): Drug Delta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2003-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 307
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0020",
+     "briefTitle": "TEST FIXTURE 20 (not a real trial): Drug Alpha in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2009-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 106
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0021",
+     "briefTitle": "TEST FIXTURE 21 (not a real trial): Drug Epsilon in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2009-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 59
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0022",
+     "briefTitle": "TEST FIXTURE 22 (not a real trial): Drug Delta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2001-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 135
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0023",
+     "briefTitle": "TEST FIXTURE 23 (not a real trial): Drug Delta in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "2002-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 388
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0024",
+     "briefTitle": "TEST FIXTURE 24 (not a real trial): Drug Epsilon in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2014-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 182
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0025",
+     "briefTitle": "TEST FIXTURE 25 (not a real trial): Drug Beta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2005-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 205
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Betamab",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0026",
+     "briefTitle": "TEST FIXTURE 26 (not a real trial): Drug Beta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "1998-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 132
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0027",
+     "briefTitle": "TEST FIXTURE 27 (not a real trial): Drug Beta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2009-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 112
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Betamab",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0028",
+     "briefTitle": "TEST FIXTURE 28 (not a real trial): Drug Alpha in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2017-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 334
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0029",
+     "briefTitle": "TEST FIXTURE 29 (not a real trial): Drug Gamma in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2022-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 91
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0030",
+     "briefTitle": "TEST FIXTURE 30 (not a real trial): Drug Delta in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2010-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 81
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0031",
+     "briefTitle": "TEST FIXTURE 31 (not a real trial): Drug Beta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2002-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 179
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0032",
+     "briefTitle": "TEST FIXTURE 32 (not a real trial): Drug Beta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2018-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 383
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Betamab",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0033",
+     "briefTitle": "TEST FIXTURE 33 (not a real trial): Drug Beta in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2006-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 256
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0034",
+     "briefTitle": "TEST FIXTURE 34 (not a real trial): Drug Beta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "1999-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 339
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Betamab",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0035",
+     "briefTitle": "TEST FIXTURE 35 (not a real trial): Drug Epsilon in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2002-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 9
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0036",
+     "briefTitle": "TEST FIXTURE 36 (not a real trial): Drug Delta in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2013-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 31
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0037",
+     "briefTitle": "TEST FIXTURE 37 (not a real trial): Drug Gamma in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2005-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 21
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0038",
+     "briefTitle": "TEST FIXTURE 38 (not a real trial): Drug Alpha in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2008-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 262
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0039",
+     "briefTitle": "TEST FIXTURE 39 (not a real trial): Drug Beta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2014-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 267
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Betamab",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0040",
+     "briefTitle": "TEST FIXTURE 40 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2010-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 37
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0041",
+     "briefTitle": "TEST FIXTURE 41 (not a real trial): Drug Beta in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2022-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 329
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0042",
+     "briefTitle": "TEST FIXTURE 42 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2021-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 249
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0043",
+     "briefTitle": "TEST FIXTURE 43 (not a real trial): Drug Beta in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Sponsor business decision",
+     "startDateStruct": {
+      "date": "2014-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 215
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Betamab",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0044",
+     "briefTitle": "TEST FIXTURE 44 (not a real trial): Drug Beta in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2008-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 225
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0045",
+     "briefTitle": "TEST FIXTURE 45 (not a real trial): Drug Alpha in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2000-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 53
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0046",
+     "briefTitle": "TEST FIXTURE 46 (not a real trial): Drug Alpha in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2024-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 132
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0047",
+     "briefTitle": "TEST FIXTURE 47 (not a real trial): Drug Delta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2020-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 142
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0048",
+     "briefTitle": "TEST FIXTURE 48 (not a real trial): Drug Alpha in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2018-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 42
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0049",
+     "briefTitle": "TEST FIXTURE 49 (not a real trial): Drug Epsilon in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2008-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 137
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0050",
+     "briefTitle": "TEST FIXTURE 50 (not a real trial): Drug Epsilon in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2003-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 92
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0051",
+     "briefTitle": "TEST FIXTURE 51 (not a real trial): Drug Beta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2012-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 91
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0052",
+     "briefTitle": "TEST FIXTURE 52 (not a real trial): Drug Gamma in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "1998-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 97
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0053",
+     "briefTitle": "TEST FIXTURE 53 (not a real trial): Drug Epsilon in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2024-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 253
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0054",
+     "briefTitle": "TEST FIXTURE 54 (not a real trial): Drug Epsilon in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2005-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 361
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0055",
+     "briefTitle": "TEST FIXTURE 55 (not a real trial): Drug Beta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2000-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 83
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0056",
+     "briefTitle": "TEST FIXTURE 56 (not a real trial): Drug Alpha in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2007-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 150
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0057",
+     "briefTitle": "TEST FIXTURE 57 (not a real trial): Drug Alpha in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2006-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 280
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0058",
+     "briefTitle": "TEST FIXTURE 58 (not a real trial): Drug Gamma in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "2003-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 195
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0059",
+     "briefTitle": "TEST FIXTURE 59 (not a real trial): Drug Alpha in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2014-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 135
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0060",
+     "briefTitle": "TEST FIXTURE 60 (not a real trial): Drug Alpha in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2007-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 119
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0061",
+     "briefTitle": "TEST FIXTURE 61 (not a real trial): Drug Alpha in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2023-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 368
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0062",
+     "briefTitle": "TEST FIXTURE 62 (not a real trial): Drug Delta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "1999-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 219
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0063",
+     "briefTitle": "TEST FIXTURE 63 (not a real trial): Drug Epsilon in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2024-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 15
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0064",
+     "briefTitle": "TEST FIXTURE 64 (not a real trial): Drug Alpha in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2015-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 9
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0065",
+     "briefTitle": "TEST FIXTURE 65 (not a real trial): Drug Epsilon in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2021-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 47
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0066",
+     "briefTitle": "TEST FIXTURE 66 (not a real trial): Drug Epsilon in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2025-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 373
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0067",
+     "briefTitle": "TEST FIXTURE 67 (not a real trial): Drug Beta in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Sponsor business decision",
+     "startDateStruct": {
+      "date": "2000-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 147
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0068",
+     "briefTitle": "TEST FIXTURE 68 (not a real trial): Drug Alpha in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2002-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 333
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0069",
+     "briefTitle": "TEST FIXTURE 69 (not a real trial): Drug Gamma in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2019-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 111
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0070",
+     "briefTitle": "TEST FIXTURE 70 (not a real trial): Drug Delta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2012-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 102
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0071",
+     "briefTitle": "TEST FIXTURE 71 (not a real trial): Drug Gamma in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2000-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 137
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0072",
+     "briefTitle": "TEST FIXTURE 72 (not a real trial): Drug Delta in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2000-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 268
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0073",
+     "briefTitle": "TEST FIXTURE 73 (not a real trial): Drug Gamma in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2001-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 254
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0074",
+     "briefTitle": "TEST FIXTURE 74 (not a real trial): Drug Delta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2012-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 372
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0075",
+     "briefTitle": "TEST FIXTURE 75 (not a real trial): Drug Beta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "1998-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 203
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0076",
+     "briefTitle": "TEST FIXTURE 76 (not a real trial): Drug Alpha in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2009-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 199
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0077",
+     "briefTitle": "TEST FIXTURE 77 (not a real trial): Drug Epsilon in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2006-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 338
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0078",
+     "briefTitle": "TEST FIXTURE 78 (not a real trial): Drug Gamma in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2008-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 219
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0079",
+     "briefTitle": "TEST FIXTURE 79 (not a real trial): Drug Alpha in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2021-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 374
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0080",
+     "briefTitle": "TEST FIXTURE 80 (not a real trial): Drug Delta in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2013-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 65
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0081",
+     "briefTitle": "TEST FIXTURE 81 (not a real trial): Drug Beta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2021-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 335
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0082",
+     "briefTitle": "TEST FIXTURE 82 (not a real trial): Drug Beta in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2003-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 106
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0083",
+     "briefTitle": "TEST FIXTURE 83 (not a real trial): Drug Epsilon in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2011-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 98
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0084",
+     "briefTitle": "TEST FIXTURE 84 (not a real trial): Drug Beta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "2005-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 291
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0085",
+     "briefTitle": "TEST FIXTURE 85 (not a real trial): Drug Beta in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Sponsor business decision",
+     "startDateStruct": {
+      "date": "2021-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 192
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0086",
+     "briefTitle": "TEST FIXTURE 86 (not a real trial): Drug Gamma in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2009-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 257
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0087",
+     "briefTitle": "TEST FIXTURE 87 (not a real trial): Drug Epsilon in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Sponsor business decision",
+     "startDateStruct": {
+      "date": "2018-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 159
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0088",
+     "briefTitle": "TEST FIXTURE 88 (not a real trial): Drug Alpha in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2013-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 200
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0089",
+     "briefTitle": "TEST FIXTURE 89 (not a real trial): Drug Epsilon in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2002-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 349
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0090",
+     "briefTitle": "TEST FIXTURE 90 (not a real trial): Drug Alpha in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2022-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 400
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0091",
+     "briefTitle": "TEST FIXTURE 91 (not a real trial): Drug Beta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2007-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 128
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0092",
+     "briefTitle": "TEST FIXTURE 92 (not a real trial): Drug Epsilon in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2007-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 98
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0093",
+     "briefTitle": "TEST FIXTURE 93 (not a real trial): Drug Delta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2015-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 142
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0094",
+     "briefTitle": "TEST FIXTURE 94 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "1998-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 332
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0095",
+     "briefTitle": "TEST FIXTURE 95 (not a real trial): Drug Gamma in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2011-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 116
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0096",
+     "briefTitle": "TEST FIXTURE 96 (not a real trial): Drug Delta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "2020-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 349
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0097",
+     "briefTitle": "TEST FIXTURE 97 (not a real trial): Drug Delta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2000-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 102
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0098",
+     "briefTitle": "TEST FIXTURE 98 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2001-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 95
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0099",
+     "briefTitle": "TEST FIXTURE 99 (not a real trial): Drug Beta in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2002-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 109
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0100",
+     "briefTitle": "TEST FIXTURE 100 (not a real trial): Drug Alpha in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2003-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 364
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0101",
+     "briefTitle": "TEST FIXTURE 101 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2003-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 239
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0102",
+     "briefTitle": "TEST FIXTURE 102 (not a real trial): Drug Alpha in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "2012-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 1
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0103",
+     "briefTitle": "TEST FIXTURE 103 (not a real trial): Drug Alpha in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2022-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 182
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0104",
+     "briefTitle": "TEST FIXTURE 104 (not a real trial): Drug Gamma in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2009-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 98
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0105",
+     "briefTitle": "TEST FIXTURE 105 (not a real trial): Drug Gamma in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2011-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 392
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0106",
+     "briefTitle": "TEST FIXTURE 106 (not a real trial): Drug Delta in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2006-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 32
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0107",
+     "briefTitle": "TEST FIXTURE 107 (not a real trial): Drug Epsilon in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2006-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 152
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0108",
+     "briefTitle": "TEST FIXTURE 108 (not a real trial): Drug Alpha in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2024-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 243
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0109",
+     "briefTitle": "TEST FIXTURE 109 (not a real trial): Drug Delta in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2013-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 378
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0110",
+     "briefTitle": "TEST FIXTURE 110 (not a real trial): Drug Gamma in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2009-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 101
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0111",
+     "briefTitle": "TEST FIXTURE 111 (not a real trial): Drug Delta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2013-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 166
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0112",
+     "briefTitle": "TEST FIXTURE 112 (not a real trial): Drug Beta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2000-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 215
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0113",
+     "briefTitle": "TEST FIXTURE 113 (not a real trial): Drug Delta in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2017-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 275
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0114",
+     "briefTitle": "TEST FIXTURE 114 (not a real trial): Drug Alpha in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "2006-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 224
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0115",
+     "briefTitle": "TEST FIXTURE 115 (not a real trial): Drug Beta in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2004-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 202
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0116",
+     "briefTitle": "TEST FIXTURE 116 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2018-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 52
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0117",
+     "briefTitle": "TEST FIXTURE 117 (not a real trial): Drug Alpha in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "1999-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 61
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0118",
+     "briefTitle": "TEST FIXTURE 118 (not a real trial): Drug Alpha in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2009-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 229
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0119",
+     "briefTitle": "TEST FIXTURE 119 (not a real trial): Drug Epsilon in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2018-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 19
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0120",
+     "briefTitle": "TEST FIXTURE 120 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2017-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 167
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0121",
+     "briefTitle": "TEST FIXTURE 121 (not a real trial): Drug Delta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "1999-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 247
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0122",
+     "briefTitle": "TEST FIXTURE 122 (not a real trial): Drug Alpha in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2002-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 334
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0123",
+     "briefTitle": "TEST FIXTURE 123 (not a real trial): Drug Beta in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2007-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 159
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0124",
+     "briefTitle": "TEST FIXTURE 124 (not a real trial): Drug Epsilon in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2004-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 207
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0125",
+     "briefTitle": "TEST FIXTURE 125 (not a real trial): Drug Beta in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2024-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 295
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0126",
+     "briefTitle": "TEST FIXTURE 126 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2015-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 203
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0127",
+     "briefTitle": "TEST FIXTURE 127 (not a real trial): Drug Alpha in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2003-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 145
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0128",
+     "briefTitle": "TEST FIXTURE 128 (not a real trial): Drug Beta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Sponsor business decision",
+     "startDateStruct": {
+      "date": "2013-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 64
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Betamab",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0129",
+     "briefTitle": "TEST FIXTURE 129 (not a real trial): Drug Alpha in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Sponsor business decision",
+     "startDateStruct": {
+      "date": "2000-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 113
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0130",
+     "briefTitle": "TEST FIXTURE 130 (not a real trial): Drug Epsilon in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2016-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 204
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0131",
+     "briefTitle": "TEST FIXTURE 131 (not a real trial): Drug Epsilon in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2021-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 287
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0132",
+     "briefTitle": "TEST FIXTURE 132 (not a real trial): Drug Alpha in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2012-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 398
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0133",
+     "briefTitle": "TEST FIXTURE 133 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Sponsor business decision",
+     "startDateStruct": {
+      "date": "2019-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 257
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0134",
+     "briefTitle": "TEST FIXTURE 134 (not a real trial): Drug Delta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2005-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 399
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0135",
+     "briefTitle": "TEST FIXTURE 135 (not a real trial): Drug Delta in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2002-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 187
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0136",
+     "briefTitle": "TEST FIXTURE 136 (not a real trial): Drug Alpha in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2018-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 375
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0137",
+     "briefTitle": "TEST FIXTURE 137 (not a real trial): Drug Gamma in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2023-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 33
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0138",
+     "briefTitle": "TEST FIXTURE 138 (not a real trial): Drug Epsilon in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2019-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 179
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0139",
+     "briefTitle": "TEST FIXTURE 139 (not a real trial): Drug Epsilon in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2002-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 245
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0140",
+     "briefTitle": "TEST FIXTURE 140 (not a real trial): Drug Beta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "2009-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 93
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Betamab",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0141",
+     "briefTitle": "TEST FIXTURE 141 (not a real trial): Drug Delta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Poor enrollment",
+     "startDateStruct": {
+      "date": "2010-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 58
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0142",
+     "briefTitle": "TEST FIXTURE 142 (not a real trial): Drug Epsilon in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2014-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 274
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0143",
+     "briefTitle": "TEST FIXTURE 143 (not a real trial): Drug Delta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2009-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 226
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0144",
+     "briefTitle": "TEST FIXTURE 144 (not a real trial): Drug Beta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2006-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 299
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0145",
+     "briefTitle": "TEST FIXTURE 145 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2017-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 262
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0146",
+     "briefTitle": "TEST FIXTURE 146 (not a real trial): Drug Gamma in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "1999-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 1
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0147",
+     "briefTitle": "TEST FIXTURE 147 (not a real trial): Drug Epsilon in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2005-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 154
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0148",
+     "briefTitle": "TEST FIXTURE 148 (not a real trial): Drug Epsilon in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2002-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 362
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0149",
+     "briefTitle": "TEST FIXTURE 149 (not a real trial): Drug Beta in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2023-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 135
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0150",
+     "briefTitle": "TEST FIXTURE 150 (not a real trial): Drug Alpha in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2018-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 265
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0151",
+     "briefTitle": "TEST FIXTURE 151 (not a real trial): Drug Delta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2015-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 95
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": [
+        "DL-4410"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0152",
+     "briefTitle": "TEST FIXTURE 152 (not a real trial): Drug Beta in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2015-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 211
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Beta",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0153",
+     "briefTitle": "TEST FIXTURE 153 (not a real trial): Drug Beta in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2011-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 158
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Betamab",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0154",
+     "briefTitle": "TEST FIXTURE 154 (not a real trial): Drug Alpha in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2015-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 223
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0155",
+     "briefTitle": "TEST FIXTURE 155 (not a real trial): Drug Delta in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2001-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 329
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0156",
+     "briefTitle": "TEST FIXTURE 156 (not a real trial): Drug Alpha in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2020-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 325
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0157",
+     "briefTitle": "TEST FIXTURE 157 (not a real trial): Drug Epsilon in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2018-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 259
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0158",
+     "briefTitle": "TEST FIXTURE 158 (not a real trial): Drug Alpha in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2003-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 199
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0159",
+     "briefTitle": "TEST FIXTURE 159 (not a real trial): Drug Gamma in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2024-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 241
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0160",
+     "briefTitle": "TEST FIXTURE 160 (not a real trial): Drug Epsilon in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2016-05"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 200
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0161",
+     "briefTitle": "TEST FIXTURE 161 (not a real trial): Drug Epsilon in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "1998-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 318
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0162",
+     "briefTitle": "TEST FIXTURE 162 (not a real trial): Drug Beta in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "1999-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 329
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0163",
+     "briefTitle": "TEST FIXTURE 163 (not a real trial): Drug Alpha in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2022-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 273
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0164",
+     "briefTitle": "TEST FIXTURE 164 (not a real trial): Drug Alpha in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2004-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 17
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0165",
+     "briefTitle": "TEST FIXTURE 165 (not a real trial): Drug Alpha in breast cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2001-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 163
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "breast cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0166",
+     "briefTitle": "TEST FIXTURE 166 (not a real trial): Drug Gamma in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "1999-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 393
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0167",
+     "briefTitle": "TEST FIXTURE 167 (not a real trial): Drug Epsilon in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "Futility at planned interim analysis",
+     "startDateStruct": {
+      "date": "2023-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 223
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0168",
+     "briefTitle": "TEST FIXTURE 168 (not a real trial): Drug Epsilon in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Drug supply issues",
+     "startDateStruct": {
+      "date": "2016-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 46
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0169",
+     "briefTitle": "TEST FIXTURE 169 (not a real trial): Drug Epsilon in KRAS-mutant lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Safety concerns",
+     "startDateStruct": {
+      "date": "2007-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 178
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "KRAS-mutant lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0170",
+     "briefTitle": "TEST FIXTURE 170 (not a real trial): Drug Delta in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2009-09"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 295
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Delta",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0171",
+     "briefTitle": "TEST FIXTURE 171 (not a real trial): Drug Beta in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Funding ended",
+     "startDateStruct": {
+      "date": "2003-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 392
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "BX-77",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0172",
+     "briefTitle": "TEST FIXTURE 172 (not a real trial): Drug Alpha in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Lack of efficacy",
+     "startDateStruct": {
+      "date": "2018-06"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 48
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "AB-123",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0173",
+     "briefTitle": "TEST FIXTURE 173 (not a real trial): Drug Delta in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Sponsor business decision",
+     "startDateStruct": {
+      "date": "2018-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 105
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "DL-4410",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0174",
+     "briefTitle": "TEST FIXTURE 174 (not a real trial): Drug Gamma in melanoma cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2010-04"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 64
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "melanoma cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0175",
+     "briefTitle": "TEST FIXTURE 175 (not a real trial): Drug Epsilon in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Unacceptable toxicity",
+     "startDateStruct": {
+      "date": "2025-08"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 283
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Epsilon",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0176",
+     "briefTitle": "TEST FIXTURE 176 (not a real trial): Drug Gamma in colorectal cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2005-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 236
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "colorectal cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Gamma",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0177",
+     "briefTitle": "TEST FIXTURE 177 (not a real trial): Drug Beta in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "SUSPENDED",
+     "whyStopped": "PI left the institution",
+     "startDateStruct": {
+      "date": "2002-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 370
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Betamab",
+       "otherNames": [
+        "BX-77",
+        "Betamab"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0178",
+     "briefTitle": "TEST FIXTURE 178 (not a real trial): Drug Gamma in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2021-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 336
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "GM-9",
+       "otherNames": [
+        "GM-9"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0179",
+     "briefTitle": "TEST FIXTURE 179 (not a real trial): Drug Alpha in EGFR-positive lung cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "",
+     "startDateStruct": {
+      "date": "2007-07"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 100
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "EGFR-positive lung cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Drug Alpha",
+       "otherNames": [
+        "AB-123",
+        "Alphatrade"
+       ]
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "TEST0180",
+     "briefTitle": "TEST FIXTURE 180 (not a real trial): Drug Alpha in pancreatic cancer"
+    },
+    "statusModule": {
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Sponsor business decision",
+     "startDateStruct": {
+      "date": "2012-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 204
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "pancreatic cancer"
+     ],
+     "keywords": []
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Alphatrade",
+       "otherNames": []
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Test Sponsor"
+     }
+    }
+   }
+  }
+ ]
+}
