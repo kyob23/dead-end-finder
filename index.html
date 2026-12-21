@@ -1444,18 +1444,32 @@ function pageLog() {
    <label>Why you think it failed<textarea name="why" maxlength="800" placeholder="Optional. Resistance, wrong model, delivery, a hunch"></textarea></label>
    <div class="f2"><label>Your role<select name="role">${optList(ROLES, 0)}</select></label><span></span></div>
    <label class="ck"><input type="checkbox" name="ok" required> I'm allowed to share this, and it contains no patient information or anything that identifies a person.</label>
-   <div class="row"><button type="submit" class="btn primary" ${can ? "" : "disabled"}>Send for review</button><button type="button" class="btn" id="lf-copy">Copy as text</button><span class="hint" id="lf-msg">${can ? "" : "Sending needs a signed-in account with access to this page. You can copy the report as text and send it to the page's owner instead."}</span></div>
+   <div class="row"><button type="submit" class="btn primary">${can ? "Send for review" : "Open a GitHub issue"}</button><button type="button" class="btn" id="lf-copy">Copy as text</button><span class="hint" id="lf-msg">${can ? "" : "This opens GitHub with your report filled in. You post it there."}</span></div>
   </form>
  </div></section>
  <section class="panel"><div class="panel-h"><div><h2>How your identity is handled</h2><p>Plain terms</p></div></div><div class="panel-b prose" style="font-size:14px">
-  <p><b>Published reports carry no name.</b> They show the drug, model, result and your role, such as "anonymous postdoc".</p>
+  ${can ? `<p><b>Published reports carry no name.</b> They show the drug, model, result and your role, such as "anonymous postdoc".</p>
   <p><b>Who you are is checked by your sign-in.</b> Only people signed in with access to this page can send a report, so each report is tied to a real account. The reviewer sees an account code, not your name or email.</p>
-  <p><b>Every report is read before it's published.</b> The reviewer can turn down anything that looks wrong or identifies a patient.</p>
+  <p><b>Every report is read before it's published.</b> The reviewer can turn down anything that looks wrong or identifies a patient.</p>` : `<p><b>On this site, sending is not anonymous.</b> There is no private inbox here, so the button opens a GitHub issue. The issue is public the moment you post it, and it carries your GitHub username. Read it over before you post.</p>
+  <p><b>If you need to stay anonymous</b>, use <b>Copy as text</b> instead and send the report by whatever route you trust. Nothing you type on this page is transmitted anywhere until you click a button.</p>
+  <p><b>Every report is read before it's added</b> to Lab reports, and anything that looks wrong or identifies a patient is turned down.</p>`}
   <p><b>Leave out anything you can't share</b>: unpublished data your lab or company hasn't cleared, patient details, or collaborator names.</p>
  </div><div id="lf-mine"></div></section>
  </div>
  ${SV.admin ? `<section class="panel" style="margin-top:12px"><div class="panel-h"><div><h2>Reports waiting for review</h2><p>Only you and the page's editors see this</p></div></div><div id="rv"></div></section>` : ""}` };
 }
+const GH_NEW = "https://github.com/kyob23/dead-end-finder/issues/new";
+// On GitHub Pages there is no database to write to, so the form submits as a pre-filled issue.
+// That route is PUBLIC and carries the sender's GitHub username, which is the opposite of the
+// anonymity the artifact version offers, so the page says so rather than letting someone find out
+// after posting unpublished data.
+function ghIssueUrl(r) {
+  const title = "Lab report: " + (r.drug || "untitled").slice(0, 80);
+  const body = reportText(r) + "\n\n---\nSent from " + location.origin + location.pathname;
+  const u = GH_NEW + "?labels=lab-report&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+  return u.length > 7500 ? null : u;     // GitHub drops over-long prefill URLs; copy instead
+}
+
 function formData(f) {
  const g = n => (f.elements[n]?.value || "").trim();
  return { drug: g("drug"), target: g("target"), cancer: g("cancer"), stage: +g("stage") || 0, outcome: +g("outcome") || 0, year: /^\d{4}$/.test(g("year")) ? g("year") : "", tried: g("tried"), happened: g("happened"), why: g("why"), role: +g("role") || 0 };
@@ -1471,7 +1485,18 @@ function mountLog() {
   const r = formData(f);
   if (!r.drug || !r.tried || !r.happened) { msg.textContent = "Fill in the drug, what you tried and what happened."; return; }
   if (!f.elements.ok.checked) { msg.textContent = "Tick the box to confirm you can share this."; return; }
-  if (!inbox) return;
+  if (!inbox) {                       // no database here: hand the report to GitHub, filled in
+   const u = ghIssueUrl(r);
+   if (!u) {
+    try { await navigator.clipboard.writeText(reportText(r));
+     msg.textContent = "Too long to pre-fill. Copied instead — open an issue and paste it."; }
+    catch (e) { msg.textContent = "Too long to pre-fill. Use Copy as text, then open an issue."; }
+    return;
+   }
+   window.open(u, "_blank", "noopener");
+   msg.textContent = "GitHub opened in a new tab. Check it over, then post it there.";
+   return;
+  }
   const btn = f.querySelector("[type=submit]"); btn.disabled = true; msg.textContent = "Sending…";
   try {
    const s = await inbox.get(); const items = s.exists && Array.isArray(s.data().items) ? [...s.data().items] : [];
