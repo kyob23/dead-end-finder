@@ -520,14 +520,21 @@ const FORMATS = {
   md: { name: "md", mime: "text/markdown", make: asMarkdown, label: "Markdown table" },
 };
 
-// The artifact viewer refuses downloads a page starts, so there the text goes to the clipboard
-// instead. On the public site the file downloads normally.
+// This page runs in two places. On the public site an ordinary download link works. Inside the
+// artifact viewer a page cannot start its own download, so the save goes through the downloads
+// capability, and if the viewer declines that, the text goes to the clipboard instead. All three
+// paths end with the person holding the file, which is the point.
 async function exportRecords(list, kind) {
   const f = FORMATS[kind];
   if (!f || !list.length) return "Nothing to export";
   const text = f.make(list);
   const file = "dead-ends-" + new Date().toISOString().slice(0, 10) + "." + f.name;
-  if (!window.claude) {
+  if (window.claude && typeof window.claude.use === "function") {
+    try {
+      const dl = await window.claude.use("downloads");
+      if (dl) { await dl.save({ filename: file, data: text }); return "Saved " + file; }
+    } catch (e) { /* declined or unavailable: copy instead */ }
+  } else {
     try {
       const url = URL.createObjectURL(new Blob([text], { type: f.mime + ";charset=utf-8" }));
       const a = document.createElement("a");
@@ -540,7 +547,7 @@ async function exportRecords(list, kind) {
     await navigator.clipboard.writeText(text);
     return plural(list.length, "record") + " copied as " + f.name.toUpperCase();
   } catch (e) {
-    return "Couldn't copy — your browser blocked it";
+    return "Couldn't save — copy the table instead";
   }
 }
 
