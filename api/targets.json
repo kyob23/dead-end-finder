@@ -1,0 +1,1492 @@
+{
+ "generated": "2026-12-20",
+ "count": 83,
+ "targets": [
+  {
+   "target": "EGFR",
+   "kind": "receptor",
+   "records": 191,
+   "by_reason": {
+    "business": 50,
+    "enrollment": 57,
+    "unknown": 21,
+    "efficacy": 29,
+    "safety": 8,
+    "other": 18,
+    "supply": 3,
+    "logistics": 5
+   },
+   "family": [
+    {
+     "gene": "EGFR",
+     "uniprot": "P00533",
+     "uniprot_id": "EGFR_HUMAN",
+     "protein": "Epidermal growth factor receptor"
+    }
+   ],
+   "uniprot": [
+    "P00533"
+   ]
+  },
+  {
+   "target": "HER2",
+   "kind": "receptor",
+   "records": 495,
+   "by_reason": {
+    "other": 69,
+    "business": 109,
+    "enrollment": 160,
+    "unknown": 43,
+    "safety": 20,
+    "efficacy": 65,
+    "logistics": 25,
+    "supply": 4
+   },
+   "family": [
+    {
+     "gene": "ERBB2",
+     "uniprot": "P04626",
+     "uniprot_id": "ERBB2_HUMAN",
+     "protein": "Receptor tyrosine-protein kinase erbB-2"
+    }
+   ],
+   "uniprot": [
+    "P04626"
+   ]
+  },
+  {
+   "target": "HER3",
+   "kind": "receptor",
+   "records": 6,
+   "by_reason": {
+    "safety": 1,
+    "enrollment": 2,
+    "business": 1,
+    "other": 1,
+    "efficacy": 1
+   },
+   "family": [
+    {
+     "gene": "ERBB3",
+     "uniprot": "P21860",
+     "uniprot_id": "ERBB3_HUMAN",
+     "protein": "Receptor tyrosine-protein kinase erbB-3"
+    }
+   ],
+   "uniprot": [
+    "P21860"
+   ]
+  },
+  {
+   "target": "KRAS",
+   "kind": "oncogene",
+   "records": 103,
+   "by_reason": {
+    "business": 34,
+    "logistics": 4,
+    "enrollment": 27,
+    "other": 10,
+    "efficacy": 18,
+    "unknown": 5,
+    "safety": 5
+   },
+   "uniprot": "P01116",
+   "uniprot_id": "RASK_HUMAN",
+   "protein": "GTPase KRas"
+  },
+  {
+   "target": "NRAS",
+   "kind": "oncogene",
+   "records": 19,
+   "by_reason": {
+    "business": 11,
+    "logistics": 1,
+    "other": 1,
+    "enrollment": 3,
+    "efficacy": 3
+   },
+   "uniprot": "P01111",
+   "uniprot_id": "RASN_HUMAN",
+   "protein": "GTPase NRas"
+  },
+  {
+   "target": "BRAF",
+   "kind": "kinase",
+   "records": 86,
+   "by_reason": {
+    "business": 27,
+    "other": 16,
+    "enrollment": 26,
+    "unknown": 4,
+    "safety": 4,
+    "efficacy": 6,
+    "logistics": 2,
+    "supply": 1
+   },
+   "uniprot": "P15056",
+   "uniprot_id": "BRAF_HUMAN",
+   "protein": "Serine/threonine-protein kinase B-raf"
+  },
+  {
+   "target": "MEK",
+   "kind": "kinase",
+   "records": 69,
+   "by_reason": {
+    "business": 15,
+    "other": 10,
+    "efficacy": 8,
+    "enrollment": 27,
+    "unknown": 3,
+    "safety": 2,
+    "logistics": 4
+   },
+   "family": [
+    {
+     "gene": "MAP2K1",
+     "uniprot": "Q02750",
+     "uniprot_id": "MP2K1_HUMAN",
+     "protein": "Dual specificity mitogen-activated protein kinase kinase 1"
+    },
+    {
+     "gene": "MAP2K2",
+     "uniprot": "P36507",
+     "uniprot_id": "MP2K2_HUMAN",
+     "protein": "Dual specificity mitogen-activated protein kinase kinase 2"
+    }
+   ],
+   "uniprot": [
+    "Q02750",
+    "P36507"
+   ]
+  },
+  {
+   "target": "ERK",
+   "kind": "kinase",
+   "records": 19,
+   "by_reason": {
+    "other": 1,
+    "business": 12,
+    "efficacy": 3,
+    "logistics": 2,
+    "unknown": 1
+   },
+   "family": [
+    {
+     "gene": "MAPK1",
+     "uniprot": "P28482",
+     "uniprot_id": "MK01_HUMAN",
+     "protein": "Mitogen-activated protein kinase 1"
+    },
+    {
+     "gene": "MAPK3",
+     "uniprot": "P27361",
+     "uniprot_id": "MK03_HUMAN",
+     "protein": "Mitogen-activated protein kinase 3"
+    }
+   ],
+   "uniprot": [
+    "P28482",
+    "P27361"
+   ]
+  },
+  {
+   "target": "ALK",
+   "kind": "kinase",
+   "records": 47,
+   "by_reason": {
+    "other": 7,
+    "enrollment": 15,
+    "business": 8,
+    "logistics": 2,
+    "efficacy": 8,
+    "unknown": 3,
+    "safety": 3,
+    "supply": 1
+   },
+   "uniprot": "Q9UM73",
+   "uniprot_id": "ALK_HUMAN",
+   "protein": "ALK tyrosine kinase receptor"
+  },
+  {
+   "target": "ROS1",
+   "kind": "kinase",
+   "records": 12,
+   "by_reason": {
+    "enrollment": 3,
+    "other": 3,
+    "logistics": 1,
+    "business": 4,
+    "efficacy": 1
+   },
+   "uniprot": "P08922",
+   "uniprot_id": "ROS1_HUMAN",
+   "protein": "Proto-oncogene tyrosine-protein kinase ROS"
+  },
+  {
+   "target": "RET",
+   "kind": "kinase",
+   "records": 4,
+   "by_reason": {
+    "enrollment": 1,
+    "business": 1,
+    "efficacy": 2
+   },
+   "uniprot": "P07949",
+   "uniprot_id": "RET_HUMAN",
+   "protein": "Proto-oncogene tyrosine-protein kinase receptor Ret"
+  },
+  {
+   "target": "MET",
+   "kind": "kinase",
+   "records": 28,
+   "by_reason": {
+    "enrollment": 10,
+    "business": 9,
+    "efficacy": 3,
+    "unknown": 3,
+    "other": 1,
+    "safety": 2
+   },
+   "uniprot": "P08581",
+   "uniprot_id": "MET_HUMAN",
+   "protein": "Hepatocyte growth factor receptor"
+  },
+  {
+   "target": "NTRK",
+   "kind": "kinase",
+   "records": 11,
+   "by_reason": {
+    "business": 6,
+    "other": 2,
+    "efficacy": 1,
+    "logistics": 1,
+    "unknown": 1
+   },
+   "family": [
+    {
+     "gene": "NTRK1",
+     "uniprot": "P04629",
+     "uniprot_id": "NTRK1_HUMAN",
+     "protein": "High affinity nerve growth factor receptor"
+    },
+    {
+     "gene": "NTRK2",
+     "uniprot": "Q16620",
+     "uniprot_id": "NTRK2_HUMAN",
+     "protein": "BDNF/NT-3 growth factors receptor"
+    },
+    {
+     "gene": "NTRK3",
+     "uniprot": "Q16288",
+     "uniprot_id": "NTRK3_HUMAN",
+     "protein": "NT-3 growth factor receptor"
+    }
+   ],
+   "uniprot": [
+    "P04629",
+    "Q16620",
+    "Q16288"
+   ]
+  },
+  {
+   "target": "FGFR",
+   "kind": "receptor",
+   "records": 50,
+   "by_reason": {
+    "unknown": 6,
+    "enrollment": 11,
+    "supply": 4,
+    "business": 19,
+    "other": 3,
+    "logistics": 3,
+    "efficacy": 4
+   },
+   "family": [
+    {
+     "gene": "FGFR1",
+     "uniprot": "P11362",
+     "uniprot_id": "FGFR1_HUMAN",
+     "protein": "Fibroblast growth factor receptor 1"
+    },
+    {
+     "gene": "FGFR2",
+     "uniprot": "P21802",
+     "uniprot_id": "FGFR2_HUMAN",
+     "protein": "Fibroblast growth factor receptor 2"
+    },
+    {
+     "gene": "FGFR3",
+     "uniprot": "P22607",
+     "uniprot_id": "FGFR3_HUMAN",
+     "protein": "Fibroblast growth factor receptor 3"
+    },
+    {
+     "gene": "FGFR4",
+     "uniprot": "P22455",
+     "uniprot_id": "FGFR4_HUMAN",
+     "protein": "Fibroblast growth factor receptor 4"
+    }
+   ],
+   "uniprot": [
+    "P11362",
+    "P21802",
+    "P22607",
+    "P22455"
+   ]
+  },
+  {
+   "target": "VEGF / VEGFR",
+   "kind": "angiogenesis",
+   "records": 525,
+   "by_reason": {
+    "other": 78,
+    "enrollment": 155,
+    "business": 81,
+    "unknown": 43,
+    "logistics": 23,
+    "efficacy": 121,
+    "safety": 19,
+    "supply": 5
+   },
+   "family": [
+    {
+     "gene": "VEGFA",
+     "uniprot": "P15692",
+     "uniprot_id": "VEGFA_HUMAN",
+     "protein": "Vascular endothelial growth factor A, long form"
+    },
+    {
+     "gene": "KDR",
+     "uniprot": "P35968",
+     "uniprot_id": "VGFR2_HUMAN",
+     "protein": "Vascular endothelial growth factor receptor 2"
+    },
+    {
+     "gene": "FLT1",
+     "uniprot": "P17948",
+     "uniprot_id": "VGFR1_HUMAN",
+     "protein": "Vascular endothelial growth factor receptor 1"
+    },
+    {
+     "gene": "FLT4",
+     "uniprot": "P35916",
+     "uniprot_id": "VGFR3_HUMAN",
+     "protein": "Vascular endothelial growth factor receptor 3"
+    }
+   ],
+   "uniprot": [
+    "P15692",
+    "P35968",
+    "P17948",
+    "P35916"
+   ]
+  },
+  {
+   "target": "PDGFR",
+   "kind": "receptor",
+   "records": 8,
+   "by_reason": {
+    "unknown": 3,
+    "business": 2,
+    "supply": 1,
+    "logistics": 1,
+    "enrollment": 1
+   },
+   "family": [
+    {
+     "gene": "PDGFRA",
+     "uniprot": "P16234",
+     "uniprot_id": "PGFRA_HUMAN",
+     "protein": "Platelet-derived growth factor receptor alpha"
+    },
+    {
+     "gene": "PDGFRB",
+     "uniprot": "P09619",
+     "uniprot_id": "PGFRB_HUMAN",
+     "protein": "Platelet-derived growth factor receptor beta"
+    }
+   ],
+   "uniprot": [
+    "P16234",
+    "P09619"
+   ]
+  },
+  {
+   "target": "KIT",
+   "kind": "kinase",
+   "records": 6,
+   "by_reason": {
+    "other": 2,
+    "enrollment": 2,
+    "unknown": 1,
+    "safety": 1
+   },
+   "uniprot": "P10721",
+   "uniprot_id": "KIT_HUMAN",
+   "protein": "Mast/stem cell growth factor receptor Kit"
+  },
+  {
+   "target": "FLT3",
+   "kind": "kinase",
+   "records": 33,
+   "by_reason": {
+    "business": 6,
+    "unknown": 2,
+    "efficacy": 8,
+    "enrollment": 9,
+    "other": 5,
+    "safety": 2,
+    "logistics": 1
+   },
+   "uniprot": "P36888",
+   "uniprot_id": "FLT3_HUMAN",
+   "protein": "Receptor-type tyrosine-protein kinase FLT3"
+  },
+  {
+   "target": "JAK",
+   "kind": "kinase",
+   "records": 20,
+   "by_reason": {
+    "business": 6,
+    "logistics": 2,
+    "unknown": 1,
+    "enrollment": 6,
+    "safety": 3,
+    "other": 1,
+    "efficacy": 1
+   },
+   "family": [
+    {
+     "gene": "JAK1",
+     "uniprot": "P23458",
+     "uniprot_id": "JAK1_HUMAN",
+     "protein": "Tyrosine-protein kinase JAK1"
+    },
+    {
+     "gene": "JAK2",
+     "uniprot": "O60674",
+     "uniprot_id": "JAK2_HUMAN",
+     "protein": "Tyrosine-protein kinase JAK2"
+    },
+    {
+     "gene": "JAK3",
+     "uniprot": "P52333",
+     "uniprot_id": "JAK3_HUMAN",
+     "protein": "Tyrosine-protein kinase JAK3"
+    },
+    {
+     "gene": "TYK2",
+     "uniprot": "P29597",
+     "uniprot_id": "TYK2_HUMAN",
+     "protein": "Non-receptor tyrosine-protein kinase TYK2"
+    }
+   ],
+   "uniprot": [
+    "P23458",
+    "O60674",
+    "P52333",
+    "P29597"
+   ]
+  },
+  {
+   "target": "BTK",
+   "kind": "kinase",
+   "records": 11,
+   "by_reason": {
+    "enrollment": 3,
+    "logistics": 1,
+    "business": 3,
+    "other": 2,
+    "safety": 2
+   },
+   "uniprot": "Q06187",
+   "uniprot_id": "BTK_HUMAN",
+   "protein": "Tyrosine-protein kinase BTK"
+  },
+  {
+   "target": "PI3K",
+   "kind": "kinase",
+   "records": 68,
+   "by_reason": {
+    "other": 12,
+    "enrollment": 17,
+    "unknown": 10,
+    "business": 15,
+    "safety": 3,
+    "supply": 1,
+    "efficacy": 10
+   },
+   "family": [
+    {
+     "gene": "PIK3CA",
+     "uniprot": "P42336",
+     "uniprot_id": "PK3CA_HUMAN",
+     "protein": "Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha isoform"
+    },
+    {
+     "gene": "PIK3CB",
+     "uniprot": "P42338",
+     "uniprot_id": "PK3CB_HUMAN",
+     "protein": "Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit beta isoform"
+    },
+    {
+     "gene": "PIK3CD",
+     "uniprot": "O00329",
+     "uniprot_id": "PK3CD_HUMAN",
+     "protein": "Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit delta isoform"
+    },
+    {
+     "gene": "PIK3CG",
+     "uniprot": "P48736",
+     "uniprot_id": "PK3CG_HUMAN",
+     "protein": "Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit gamma isoform"
+    }
+   ],
+   "uniprot": [
+    "P42336",
+    "P42338",
+    "O00329",
+    "P48736"
+   ]
+  },
+  {
+   "target": "AKT",
+   "kind": "kinase",
+   "records": 14,
+   "by_reason": {
+    "other": 1,
+    "enrollment": 4,
+    "unknown": 2,
+    "business": 3,
+    "safety": 1,
+    "efficacy": 3
+   },
+   "family": [
+    {
+     "gene": "AKT1",
+     "uniprot": "P31749",
+     "uniprot_id": "AKT1_HUMAN",
+     "protein": "RAC-alpha serine/threonine-protein kinase"
+    },
+    {
+     "gene": "AKT2",
+     "uniprot": "P31751",
+     "uniprot_id": "AKT2_HUMAN",
+     "protein": "RAC-beta serine/threonine-protein kinase"
+    },
+    {
+     "gene": "AKT3",
+     "uniprot": "Q9Y243",
+     "uniprot_id": "AKT3_HUMAN",
+     "protein": "RAC-gamma serine/threonine-protein kinase"
+    }
+   ],
+   "uniprot": [
+    "P31749",
+    "P31751",
+    "Q9Y243"
+   ]
+  },
+  {
+   "target": "mTOR",
+   "kind": "kinase",
+   "records": 28,
+   "by_reason": {
+    "enrollment": 10,
+    "unknown": 6,
+    "logistics": 3,
+    "business": 4,
+    "efficacy": 1,
+    "other": 4
+   },
+   "uniprot": "P42345",
+   "uniprot_id": "MTOR_HUMAN",
+   "protein": "Serine/threonine-protein kinase mTOR"
+  },
+  {
+   "target": "CDK4/6",
+   "kind": "cell cycle",
+   "records": 27,
+   "by_reason": {
+    "business": 12,
+    "safety": 2,
+    "efficacy": 4,
+    "other": 5,
+    "enrollment": 3,
+    "logistics": 1
+   },
+   "family": [
+    {
+     "gene": "CDK4",
+     "uniprot": "P11802",
+     "uniprot_id": "CDK4_HUMAN",
+     "protein": "Cyclin-dependent kinase 4"
+    },
+    {
+     "gene": "CDK6",
+     "uniprot": "Q00534",
+     "uniprot_id": "CDK6_HUMAN",
+     "protein": "Cyclin-dependent kinase 6"
+    }
+   ],
+   "uniprot": [
+    "P11802",
+    "Q00534"
+   ]
+  },
+  {
+   "target": "CDK7/9",
+   "kind": "cell cycle",
+   "records": 2,
+   "by_reason": {
+    "efficacy": 1,
+    "enrollment": 1
+   }
+  },
+  {
+   "target": "PLK1",
+   "kind": "cell cycle",
+   "records": 3,
+   "by_reason": {
+    "other": 1,
+    "efficacy": 2
+   },
+   "uniprot": "P53350",
+   "uniprot_id": "PLK1_HUMAN",
+   "protein": "Serine/threonine-protein kinase PLK1"
+  },
+  {
+   "target": "WEE1",
+   "kind": "DNA damage",
+   "records": 5,
+   "by_reason": {
+    "other": 1,
+    "business": 3,
+    "enrollment": 1
+   },
+   "uniprot": "P30291",
+   "uniprot_id": "WEE1_HUMAN",
+   "protein": "Wee1-like protein kinase"
+  },
+  {
+   "target": "ATR",
+   "kind": "DNA damage",
+   "records": 2,
+   "by_reason": {
+    "business": 1,
+    "other": 1
+   },
+   "uniprot": "Q13535",
+   "uniprot_id": "ATR_HUMAN",
+   "protein": "Serine/threonine-protein kinase ATR"
+  },
+  {
+   "target": "CHK1",
+   "kind": "DNA damage",
+   "records": 2,
+   "by_reason": {
+    "business": 1,
+    "other": 1
+   },
+   "uniprot": "O14757",
+   "uniprot_id": "CHK1_HUMAN",
+   "protein": "Serine/threonine-protein kinase Chk1"
+  },
+  {
+   "target": "PARP",
+   "kind": "DNA damage",
+   "records": 53,
+   "by_reason": {
+    "enrollment": 11,
+    "logistics": 2,
+    "other": 7,
+    "business": 18,
+    "efficacy": 9,
+    "unknown": 3,
+    "safety": 1,
+    "supply": 2
+   },
+   "family": [
+    {
+     "gene": "PARP1",
+     "uniprot": "P09874",
+     "uniprot_id": "PARP1_HUMAN",
+     "protein": "Poly [ADP-ribose] polymerase 1"
+    },
+    {
+     "gene": "PARP2",
+     "uniprot": "Q9UGN5",
+     "uniprot_id": "PARP2_HUMAN",
+     "protein": "Poly [ADP-ribose] polymerase 2"
+    }
+   ],
+   "uniprot": [
+    "P09874",
+    "Q9UGN5"
+   ]
+  },
+  {
+   "target": "BRCA1/2",
+   "kind": "DNA damage",
+   "records": 58,
+   "by_reason": {
+    "business": 16,
+    "other": 11,
+    "efficacy": 6,
+    "enrollment": 18,
+    "supply": 1,
+    "unknown": 3,
+    "safety": 2,
+    "logistics": 1
+   }
+  },
+  {
+   "target": "TP53",
+   "kind": "tumour suppressor",
+   "records": 39,
+   "by_reason": {
+    "other": 4,
+    "business": 14,
+    "enrollment": 7,
+    "efficacy": 6,
+    "unknown": 4,
+    "logistics": 3,
+    "supply": 1
+   },
+   "uniprot": "P04637",
+   "uniprot_id": "P53_HUMAN",
+   "protein": "Cellular tumor antigen p53"
+  },
+  {
+   "target": "MDM2",
+   "kind": "tumour suppressor",
+   "records": 5,
+   "by_reason": {
+    "business": 4,
+    "other": 1
+   },
+   "uniprot": "Q00987",
+   "uniprot_id": "MDM2_HUMAN",
+   "protein": "E3 ubiquitin-protein ligase Mdm2"
+  },
+  {
+   "target": "PTEN",
+   "kind": "tumour suppressor",
+   "records": 17,
+   "by_reason": {
+    "other": 2,
+    "enrollment": 4,
+    "unknown": 2,
+    "business": 3,
+    "efficacy": 4,
+    "safety": 1,
+    "logistics": 1
+   },
+   "uniprot": "P60484",
+   "uniprot_id": "PTEN_HUMAN",
+   "protein": "Phosphatidylinositol 3,4,5-trisphosphate 3-phosphatase and dual-specificity protein phosphatase PTEN"
+  },
+  {
+   "target": "MYC",
+   "kind": "transcription",
+   "records": 2,
+   "by_reason": {
+    "efficacy": 1,
+    "business": 1
+   },
+   "uniprot": "P01106",
+   "uniprot_id": "MYC_HUMAN",
+   "protein": "Myc proto-oncogene protein"
+  },
+  {
+   "target": "BCL-2",
+   "kind": "apoptosis",
+   "records": 10,
+   "by_reason": {
+    "business": 3,
+    "efficacy": 2,
+    "enrollment": 5
+   },
+   "family": [
+    {
+     "gene": "BCL2",
+     "uniprot": "P10415",
+     "uniprot_id": "BCL2_HUMAN",
+     "protein": "Apoptosis regulator Bcl-2"
+    },
+    {
+     "gene": "BCL2L1",
+     "uniprot": "Q07817",
+     "uniprot_id": "B2CL1_HUMAN",
+     "protein": "Bcl-2-like protein 1"
+    }
+   ],
+   "uniprot": [
+    "P10415",
+    "Q07817"
+   ]
+  },
+  {
+   "target": "MCL-1",
+   "kind": "apoptosis",
+   "records": 3,
+   "by_reason": {
+    "business": 3
+   }
+  },
+  {
+   "target": "XPO1",
+   "kind": "transport",
+   "records": 35,
+   "by_reason": {
+    "business": 13,
+    "enrollment": 10,
+    "efficacy": 2,
+    "other": 5,
+    "unknown": 3,
+    "logistics": 2
+   },
+   "uniprot": "O14980",
+   "uniprot_id": "XPO1_HUMAN",
+   "protein": "Exportin-1"
+  },
+  {
+   "target": "BCR-ABL",
+   "kind": "fusion",
+   "records": 21,
+   "by_reason": {
+    "enrollment": 8,
+    "business": 2,
+    "other": 5,
+    "unknown": 1,
+    "logistics": 1,
+    "efficacy": 3,
+    "safety": 1
+   }
+  },
+  {
+   "target": "IDH1/2",
+   "kind": "metabolism",
+   "records": 20,
+   "by_reason": {
+    "business": 7,
+    "enrollment": 6,
+    "other": 3,
+    "logistics": 1,
+    "unknown": 1,
+    "efficacy": 2
+   }
+  },
+  {
+   "target": "PD-1",
+   "kind": "immune checkpoint",
+   "records": 301,
+   "by_reason": {
+    "business": 119,
+    "enrollment": 63,
+    "efficacy": 54,
+    "other": 37,
+    "logistics": 11,
+    "unknown": 8,
+    "safety": 4,
+    "supply": 5
+   }
+  },
+  {
+   "target": "PD-L1",
+   "kind": "immune checkpoint",
+   "records": 329,
+   "by_reason": {
+    "business": 97,
+    "enrollment": 81,
+    "other": 44,
+    "efficacy": 72,
+    "logistics": 19,
+    "unknown": 5,
+    "safety": 10,
+    "supply": 1
+   }
+  },
+  {
+   "target": "CTLA-4",
+   "kind": "immune checkpoint",
+   "records": 196,
+   "by_reason": {
+    "business": 51,
+    "other": 24,
+    "enrollment": 61,
+    "unknown": 9,
+    "supply": 2,
+    "logistics": 11,
+    "efficacy": 31,
+    "safety": 7
+   }
+  },
+  {
+   "target": "LAG-3",
+   "kind": "immune checkpoint",
+   "records": 21,
+   "by_reason": {
+    "other": 2,
+    "business": 11,
+    "enrollment": 2,
+    "supply": 1,
+    "efficacy": 5
+   }
+  },
+  {
+   "target": "TIGIT",
+   "kind": "immune checkpoint",
+   "records": 8,
+   "by_reason": {
+    "other": 2,
+    "efficacy": 3,
+    "business": 3
+   },
+   "uniprot": "Q495A1",
+   "uniprot_id": "TIGIT_HUMAN",
+   "protein": "T-cell immunoreceptor with Ig and ITIM domains"
+  },
+  {
+   "target": "TIM-3",
+   "kind": "immune checkpoint",
+   "records": 12,
+   "by_reason": {
+    "business": 6,
+    "other": 4,
+    "efficacy": 2
+   }
+  },
+  {
+   "target": "OX40",
+   "kind": "immune agonist",
+   "records": 8,
+   "by_reason": {
+    "supply": 1,
+    "business": 3,
+    "enrollment": 1,
+    "efficacy": 1,
+    "other": 1,
+    "unknown": 1
+   }
+  },
+  {
+   "target": "4-1BB",
+   "kind": "immune agonist",
+   "records": 20,
+   "by_reason": {
+    "efficacy": 1,
+    "unknown": 5,
+    "business": 8,
+    "enrollment": 5,
+    "other": 1
+   }
+  },
+  {
+   "target": "CD47 / SIRPa",
+   "kind": "immune checkpoint",
+   "records": 16,
+   "by_reason": {
+    "business": 7,
+    "other": 4,
+    "safety": 2,
+    "unknown": 1,
+    "enrollment": 1,
+    "efficacy": 1
+   }
+  },
+  {
+   "target": "STING",
+   "kind": "innate immune",
+   "records": 5,
+   "by_reason": {
+    "business": 3,
+    "logistics": 1,
+    "enrollment": 1
+   },
+   "uniprot": "Q86WV6",
+   "uniprot_id": "STING_HUMAN",
+   "protein": "Stimulator of interferon genes protein"
+  },
+  {
+   "target": "TLR",
+   "kind": "innate immune",
+   "records": 26,
+   "by_reason": {
+    "business": 10,
+    "enrollment": 7,
+    "supply": 2,
+    "safety": 1,
+    "efficacy": 2,
+    "unknown": 2,
+    "other": 2
+   }
+  },
+  {
+   "target": "IDO1",
+   "kind": "immune metabolism",
+   "records": 8,
+   "by_reason": {
+    "business": 2,
+    "unknown": 1,
+    "enrollment": 1,
+    "other": 2,
+    "efficacy": 2
+   },
+   "uniprot": "P14902",
+   "uniprot_id": "I23O1_HUMAN",
+   "protein": "Indoleamine 2,3-dioxygenase 1"
+  },
+  {
+   "target": "CD19",
+   "kind": "surface antigen",
+   "records": 99,
+   "by_reason": {
+    "other": 24,
+    "logistics": 11,
+    "business": 26,
+    "efficacy": 6,
+    "enrollment": 22,
+    "supply": 2,
+    "unknown": 8
+   },
+   "uniprot": "P15391",
+   "uniprot_id": "CD19_HUMAN",
+   "protein": "B-lymphocyte antigen CD19"
+  },
+  {
+   "target": "CD20",
+   "kind": "surface antigen",
+   "records": 114,
+   "by_reason": {
+    "logistics": 2,
+    "enrollment": 28,
+    "business": 40,
+    "other": 19,
+    "efficacy": 11,
+    "unknown": 10,
+    "safety": 4
+   },
+   "uniprot": "P11836",
+   "uniprot_id": "CD20_HUMAN",
+   "protein": "B-lymphocyte antigen CD20"
+  },
+  {
+   "target": "CD22",
+   "kind": "surface antigen",
+   "records": 26,
+   "by_reason": {
+    "business": 6,
+    "enrollment": 8,
+    "other": 6,
+    "unknown": 4,
+    "efficacy": 2
+   },
+   "uniprot": "P20273",
+   "uniprot_id": "CD22_HUMAN",
+   "protein": "B-cell receptor CD22"
+  },
+  {
+   "target": "CD30",
+   "kind": "surface antigen",
+   "records": 39,
+   "by_reason": {
+    "business": 13,
+    "enrollment": 15,
+    "other": 4,
+    "unknown": 3,
+    "logistics": 2,
+    "efficacy": 2
+   },
+   "uniprot": "P28908",
+   "uniprot_id": "TNR8_HUMAN",
+   "protein": "Tumor necrosis factor receptor superfamily member 8"
+  },
+  {
+   "target": "CD33",
+   "kind": "surface antigen",
+   "records": 14,
+   "by_reason": {
+    "other": 3,
+    "business": 6,
+    "logistics": 2,
+    "enrollment": 1,
+    "unknown": 1,
+    "safety": 1
+   },
+   "uniprot": "P20138",
+   "uniprot_id": "CD33_HUMAN",
+   "protein": "Myeloid cell surface antigen CD33"
+  },
+  {
+   "target": "CD38",
+   "kind": "surface antigen",
+   "records": 68,
+   "by_reason": {
+    "enrollment": 21,
+    "other": 10,
+    "safety": 2,
+    "business": 21,
+    "efficacy": 6,
+    "supply": 1,
+    "logistics": 5,
+    "unknown": 2
+   },
+   "uniprot": "P28907",
+   "uniprot_id": "CD38_HUMAN",
+   "protein": "ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1"
+  },
+  {
+   "target": "BCMA",
+   "kind": "surface antigen",
+   "records": 36,
+   "by_reason": {
+    "logistics": 2,
+    "enrollment": 7,
+    "business": 13,
+    "other": 12,
+    "efficacy": 2
+   },
+   "uniprot": "Q02223",
+   "uniprot_id": "TNR17_HUMAN",
+   "protein": "Tumor necrosis factor receptor superfamily member 17"
+  },
+  {
+   "target": "GD2",
+   "kind": "surface antigen",
+   "records": 2,
+   "by_reason": {
+    "business": 1,
+    "other": 1
+   }
+  },
+  {
+   "target": "Mesothelin",
+   "kind": "surface antigen",
+   "records": 25,
+   "by_reason": {
+    "logistics": 2,
+    "business": 5,
+    "enrollment": 8,
+    "unknown": 3,
+    "other": 6,
+    "safety": 1
+   }
+  },
+  {
+   "target": "TROP2",
+   "kind": "surface antigen",
+   "records": 2,
+   "by_reason": {
+    "logistics": 1,
+    "enrollment": 1
+   },
+   "uniprot": "P09758",
+   "uniprot_id": "TACD2_HUMAN",
+   "protein": "Tumor-associated calcium signal transducer 2"
+  },
+  {
+   "target": "Claudin 18.2",
+   "kind": "surface antigen",
+   "records": 3,
+   "by_reason": {
+    "business": 3
+   }
+  },
+  {
+   "target": "PSMA",
+   "kind": "surface antigen",
+   "records": 65,
+   "by_reason": {
+    "enrollment": 18,
+    "other": 14,
+    "business": 21,
+    "logistics": 6,
+    "efficacy": 2,
+    "safety": 1,
+    "supply": 1,
+    "unknown": 2
+   },
+   "uniprot": "Q04609",
+   "uniprot_id": "FOLH1_HUMAN",
+   "protein": "Glutamate carboxypeptidase 2"
+  },
+  {
+   "target": "Androgen receptor",
+   "kind": "hormone",
+   "records": 68,
+   "by_reason": {
+    "enrollment": 17,
+    "business": 13,
+    "efficacy": 22,
+    "other": 8,
+    "safety": 3,
+    "logistics": 2,
+    "unknown": 3
+   }
+  },
+  {
+   "target": "Oestrogen receptor",
+   "kind": "hormone",
+   "records": 66,
+   "by_reason": {
+    "other": 10,
+    "enrollment": 16,
+    "business": 28,
+    "logistics": 2,
+    "unknown": 2,
+    "efficacy": 8
+   }
+  },
+  {
+   "target": "HDAC",
+   "kind": "epigenetic",
+   "records": 27,
+   "by_reason": {
+    "unknown": 3,
+    "enrollment": 6,
+    "supply": 2,
+    "efficacy": 4,
+    "other": 5,
+    "business": 3,
+    "logistics": 4
+   },
+   "family": [
+    {
+     "gene": "HDAC1",
+     "uniprot": "Q13547",
+     "uniprot_id": "HDAC1_HUMAN",
+     "protein": "Histone deacetylase 1"
+    },
+    {
+     "gene": "HDAC2",
+     "uniprot": "Q92769",
+     "uniprot_id": "HDAC2_HUMAN",
+     "protein": "Histone deacetylase 2"
+    },
+    {
+     "gene": "HDAC3",
+     "uniprot": "O15379",
+     "uniprot_id": "HDAC3_HUMAN",
+     "protein": "Histone deacetylase 3"
+    },
+    {
+     "gene": "HDAC6",
+     "uniprot": "Q9UBN7",
+     "uniprot_id": "HDAC6_HUMAN",
+     "protein": "Protein deacetylase HDAC6"
+    }
+   ],
+   "uniprot": [
+    "Q13547",
+    "Q92769",
+    "O15379",
+    "Q9UBN7"
+   ]
+  },
+  {
+   "target": "EZH2",
+   "kind": "epigenetic",
+   "records": 5,
+   "by_reason": {
+    "other": 2,
+    "business": 2,
+    "enrollment": 1
+   },
+   "uniprot": "Q15910",
+   "uniprot_id": "EZH2_HUMAN",
+   "protein": "Histone-lysine N-methyltransferase EZH2"
+  },
+  {
+   "target": "DNMT",
+   "kind": "epigenetic",
+   "records": 4,
+   "by_reason": {
+    "enrollment": 1,
+    "business": 3
+   },
+   "uniprot": "P26358",
+   "uniprot_id": "DNMT1_HUMAN",
+   "protein": "DNA (cytosine-5)-methyltransferase 1"
+  },
+  {
+   "target": "BET / BRD4",
+   "kind": "epigenetic",
+   "records": 8,
+   "by_reason": {
+    "business": 5,
+    "efficacy": 1,
+    "logistics": 1,
+    "other": 1
+   }
+  },
+  {
+   "target": "Menin",
+   "kind": "epigenetic",
+   "records": 5,
+   "by_reason": {
+    "other": 3,
+    "efficacy": 1,
+    "enrollment": 1
+   }
+  },
+  {
+   "target": "PRMT5",
+   "kind": "epigenetic",
+   "records": 1,
+   "by_reason": {
+    "business": 1
+   },
+   "uniprot": "O14744",
+   "uniprot_id": "ANM5_HUMAN",
+   "protein": "Protein arginine N-methyltransferase 5"
+  },
+  {
+   "target": "LSD1",
+   "kind": "epigenetic",
+   "records": 5,
+   "by_reason": {
+    "business": 3,
+    "safety": 2
+   },
+   "uniprot": "O60341",
+   "uniprot_id": "KDM1A_HUMAN",
+   "protein": "Lysine-specific histone demethylase 1A"
+  },
+  {
+   "target": "SHP2",
+   "kind": "signalling",
+   "records": 7,
+   "by_reason": {
+    "efficacy": 1,
+    "business": 6
+   }
+  },
+  {
+   "target": "Hedgehog / SMO",
+   "kind": "signalling",
+   "records": 5,
+   "by_reason": {
+    "other": 1,
+    "efficacy": 3,
+    "unknown": 1
+   }
+  },
+  {
+   "target": "Notch",
+   "kind": "signalling",
+   "records": 4,
+   "by_reason": {
+    "supply": 1,
+    "business": 2,
+    "unknown": 1
+   }
+  },
+  {
+   "target": "Wnt",
+   "kind": "signalling",
+   "records": 2,
+   "by_reason": {
+    "unknown": 1,
+    "supply": 1
+   }
+  },
+  {
+   "target": "TGF-beta",
+   "kind": "signalling",
+   "records": 17,
+   "by_reason": {
+    "business": 4,
+    "safety": 4,
+    "supply": 1,
+    "enrollment": 2,
+    "other": 1,
+    "logistics": 1,
+    "efficacy": 4
+   },
+   "family": [
+    {
+     "gene": "TGFB1",
+     "uniprot": "P01137",
+     "uniprot_id": "TGFB1_HUMAN",
+     "protein": "Transforming growth factor beta-1 proprotein"
+    },
+    {
+     "gene": "TGFBR1",
+     "uniprot": "P36897",
+     "uniprot_id": "TGFR1_HUMAN",
+     "protein": "TGF-beta receptor type-1"
+    },
+    {
+     "gene": "TGFBR2",
+     "uniprot": "P37173",
+     "uniprot_id": "TGFR2_HUMAN",
+     "protein": "TGF-beta receptor type-2"
+    }
+   ],
+   "uniprot": [
+    "P01137",
+    "P36897",
+    "P37173"
+   ]
+  },
+  {
+   "target": "Proteasome",
+   "kind": "degradation",
+   "records": 17,
+   "by_reason": {
+    "enrollment": 6,
+    "safety": 1,
+    "other": 1,
+    "unknown": 3,
+    "business": 3,
+    "logistics": 2,
+    "efficacy": 1
+   }
+  },
+  {
+   "target": "HSP90",
+   "kind": "chaperone",
+   "records": 10,
+   "by_reason": {
+    "unknown": 3,
+    "business": 2,
+    "other": 5
+   }
+  },
+  {
+   "target": "Topoisomerase",
+   "kind": "DNA",
+   "records": 4,
+   "by_reason": {
+    "enrollment": 2,
+    "business": 1,
+    "logistics": 1
+   }
+  },
+  {
+   "target": "Microtubule",
+   "kind": "cytoskeleton",
+   "records": 5,
+   "by_reason": {
+    "supply": 1,
+    "efficacy": 1,
+    "other": 2,
+    "business": 1
+   }
+  },
+  {
+   "target": "Angiogenesis",
+   "kind": "angiogenesis",
+   "records": 67,
+   "by_reason": {
+    "business": 7,
+    "other": 11,
+    "safety": 5,
+    "enrollment": 19,
+    "unknown": 15,
+    "efficacy": 10
+   }
+  }
+ ]
+}
