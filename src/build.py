@@ -613,6 +613,7 @@ PM_N = [0]  # how many drugs PubMed was searched for
 
 
 def tag_targets(records, groups):
+    sys.path.insert(0, HERE)  # python -I drops the script's own directory
     """Label every record with the drug targets it mentions, so a researcher can search the
     way they think: by target, not only by drug name."""
     import targets as TG
@@ -692,6 +693,8 @@ def main():
     ap.add_argument("--pubmed-drugs", type=int, default=300, help="how many of the most-tested drugs to look up (default 300)")
     ap.add_argument("--pubmed-per-drug", type=int, default=25, help="papers to check per drug (default 25)")
     ap.add_argument("--pubmed-fixture", help="use a saved PubMed XML file instead of downloading (testing)")
+    ap.add_argument("--papers", help="reload papers a previous run classified, instead of searching PubMed")
+    ap.add_argument("--save-papers", help="write the classified papers out for --papers to reload")
     ap.add_argument("--pubmed-cache", action="append", help="use saved PubMed results ({ids: {drug: [pmid]}, xml: [...]}) instead of downloading; repeat to merge several")
     ap.add_argument("--fetch-results", action="store_true", help="also download posted results for stopped trials (a few minutes)")
     ap.add_argument("--completed", help="completed trials that missed their endpoint, as saved by the completed step")
@@ -718,7 +721,23 @@ def main():
     rows, groups = clean(studies, completed)
 
     papers = []
-    if not a.no_pubmed:
+    # A weekly refresh re-reads ClinicalTrials.gov, which is where new stopped trials appear,
+    # but re-running the PubMed sweep every time would take hours and hit NCBI's rate limit.
+    # --papers reloads papers classified by an earlier run. They are stored against drug NAMES
+    # rather than group indexes, because the grouping shifts whenever the drug list changes.
+    if a.papers:
+        with open(a.papers, encoding="utf-8") as f:
+            stored = json.load(f)
+        where = {}
+        for i, names in enumerate(groups):
+            for n in (names or ()):
+                where.setdefault(n.lower(), i)
+        for rec in stored.get("papers", ()):
+            rec["d"] = sorted({where[n.lower()] for n in rec.pop("dn", ()) if n.lower() in where})
+            if rec["d"]:
+                papers.append(rec)
+        print(f"Loaded {len(papers):,} papers classified earlier, from {a.papers}")
+    elif not a.no_pubmed:
         sys.path.insert(0, HERE)
         import pubmed
         if a.pubmed_fixture:
@@ -750,6 +769,16 @@ def main():
     os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
     with open(os.path.join(HERE, "data", "trials.json"), "w", encoding="utf-8") as f:
         json.dump({"trials": rows, "papers": papers, "drugs": groups}, f, ensure_ascii=False)
+    # the same papers keyed by drug name, so a later run can reload them without PubMed
+    if a.save_papers:
+        keep = []
+        for rec in papers:
+            out = {k: v for k, v in rec.items() if k != "d"}
+            out["dn"] = [groups[i][0] for i in rec.get("d", ()) if i < len(groups)]
+            keep.append(out)
+        with open(a.save_papers, "w", encoding="utf-8") as f:
+            json.dump({"papers": keep, "count": len(keep)}, f, ensure_ascii=False)
+        print(f"Saved {len(keep):,} classified papers to {a.save_papers}")
     # posted results for trials that have them
     res = None
     if a.results:

@@ -324,6 +324,14 @@ dl.facts{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 14px;ma
          font-weight:600; letter-spacing:.01em; vertical-align:2px; cursor:help;
          background:light-dark(#fdf2d8,#3a2f12); color:light-dark(#7a5a00,#e8c76a);
          border:1px solid light-dark(#e8d08a,#5c4a1c); }
+.xp { position:relative; display:inline-flex; align-items:center; gap:8px; }
+.xpm { position:absolute; bottom:calc(100% + 6px); left:0; z-index:30; min-width:200px; padding:4px;
+       background:var(--panel); border:1px solid var(--border); border-radius:10px;
+       box-shadow:var(--shadow); display:flex; flex-direction:column; }
+.xpm button { text-align:left; padding:7px 10px; border:0; border-radius:7px; background:none;
+              font:inherit; font-size:13px; color:var(--text); cursor:pointer; }
+.xpm button:hover, .xpm button:focus-visible { background:var(--sunk); }
+.xpn { font-size:12px; color:var(--muted); }
 /* tried again */
 .tbl.rep td{vertical-align:top}
 .tbl.rep .c-tl{min-width:210px;width:38%}
@@ -453,6 +461,89 @@ function runSearch(q) {
 const dot = k => `<i style="background:var(--${k})"></i>`;
 const rsn = k => `<span class="rsn">${dot(k)}<span>${RN[k]}</span></span>`;
 const status = t => t.s === "p" ? "Paper" : t.s === "r" ? "Lab report" : t.s === "c" ? "Completed, missed endpoint" : t.st.charAt(0) + t.st.slice(1).toLowerCase();
+// Exporting the records someone has filtered down to. A protocol background, an IRB
+// justification or a grant application needs citations, not a browsing session, and retyping
+// forty NCT numbers by hand is exactly the kind of work this archive should be removing.
+const csvCell = v => {
+  const t = v == null ? "" : String(v);
+  return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+};
+const drugsOf = t => (t.d || []).map(g => D[g][0]).join("; ");
+const condsOf = t => (t.c || []).map(condName).join("; ");
+const SRCNAME = { t: "Stopped trial", c: "Missed endpoint", p: "Paper", r: "Lab report" };
+
+function asCSV(list) {
+  const head = ["record_id", "record_type", "title", "reason", "reason_given", "phase", "year",
+                "sponsor_or_journal", "enrolled", "drugs", "conditions", "url"];
+  return [head.join(",")].concat(list.map(t => [
+    t.id, SRCNAME[t.s] || t.s, t.t, (RN[t.r] || t.r), t.why || "", (t.ph || []).join("; "),
+    t.yr || "", t.sp || "", t.n == null ? "" : t.n, drugsOf(t), condsOf(t), recUrl(t),
+  ].map(csvCell).join(","))).join("\r\n");
+}
+
+// RIS: papers as journal articles, trials as datasets, which is how reference managers file them
+function asRIS(list) {
+  return list.map(t => {
+    const L = [["TY", t.s === "p" ? "JOUR" : "DATA"], ["TI", t.t]];
+    if (t.yr) L.push(["PY", t.yr]);
+    if (t.sp) L.push([t.s === "p" ? "JO" : "PB", t.sp]);
+    L.push(["AN", t.id], ["DB", t.s === "p" ? "PubMed" : "ClinicalTrials.gov"]);
+    const u = recUrl(t); if (u) L.push(["UR", u]);
+    const note = [(RN[t.r] || t.r), t.why].filter(Boolean).join(": ");
+    if (note) L.push(["N1", note]);
+    (t.d || []).forEach(g => L.push(["KW", D[g][0]]));
+    return L.map(([k, v]) => k + "  - " + String(v).replace(/\s+/g, " ")).join("\r\n") + "\r\nER  - \r\n";
+  }).join("\r\n");
+}
+
+function asBibTeX(list) {
+  return list.map(t => {
+    const key = (t.s === "p" ? "pmid" : "nct") + String(t.id).replace(/\W/g, "");
+    const f = [["title", t.t], ["year", t.yr], [t.s === "p" ? "journal" : "institution", t.sp],
+               ["note", [(RN[t.r] || t.r), t.why].filter(Boolean).join(": ")], ["url", recUrl(t)]];
+    const body = f.filter(([, v]) => v).map(([k, v]) =>
+      `  ${k} = {${String(v).replace(/[{}]/g, "").replace(/\s+/g, " ")}}`).join(",\n");
+    return `@${t.s === "p" ? "article" : "misc"}{${key},\n${body}\n}`;
+  }).join("\n\n");
+}
+
+function asMarkdown(list) {
+  const rows = list.map(t => `| ${t.id} | ${(t.t || "").replace(/\|/g, "/")} | ${RN[t.r] || t.r} | ${t.yr || ""} | ${(t.why || "").replace(/\|/g, "/").replace(/\s+/g, " ")} |`);
+  return ["| Record | Study | Reason | Year | What they said |",
+          "| --- | --- | --- | --- | --- |"].concat(rows).join("\n");
+}
+
+const FORMATS = {
+  csv: { name: "csv", mime: "text/csv", make: asCSV, label: "CSV (spreadsheet)" },
+  ris: { name: "ris", mime: "application/x-research-info-systems", make: asRIS, label: "RIS (Zotero, EndNote)" },
+  bib: { name: "bib", mime: "application/x-bibtex", make: asBibTeX, label: "BibTeX" },
+  md: { name: "md", mime: "text/markdown", make: asMarkdown, label: "Markdown table" },
+};
+
+// The artifact viewer refuses downloads a page starts, so there the text goes to the clipboard
+// instead. On the public site the file downloads normally.
+async function exportRecords(list, kind) {
+  const f = FORMATS[kind];
+  if (!f || !list.length) return "Nothing to export";
+  const text = f.make(list);
+  const file = "dead-ends-" + new Date().toISOString().slice(0, 10) + "." + f.name;
+  if (!window.claude) {
+    try {
+      const url = URL.createObjectURL(new Blob([text], { type: f.mime + ";charset=utf-8" }));
+      const a = document.createElement("a");
+      a.href = url; a.download = file; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      return "Downloading " + file;
+    } catch (e) { /* fall through to the clipboard */ }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    return plural(list.length, "record") + " copied as " + f.name.toUpperCase();
+  } catch (e) {
+    return "Couldn't copy — your browser blocked it";
+  }
+}
+
 const recUrl = t => t.s === "r" ? "" : t.s === "p" ? "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(t.id) + "/" : "https://clinicaltrials.gov/study/" + encodeURIComponent(t.id);
 
 function kpis(s) {
@@ -574,7 +665,11 @@ function mountTable(el) {
   <div class="tscroll"><table class="tbl rec"><thead><tr>
    <th data-s="r" class="c-r"><button type="button">Reason</button></th><th class="c-t">Study</th><th data-s="ph" class="c-p"><button type="button">Phase</button></th><th data-s="y" class="c-y"><button type="button">Year</button></th><th class="c-id">Record</th><th class="c-sv"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Save</span></th>
   </tr></thead><tbody></tbody></table></div>
-  <div class="tfoot"><span class="tcount"></span><div class="pager"><button type="button" class="btn" data-p="-1">Previous</button><button type="button" class="btn" data-p="1">Next</button></div></div>`;
+  <div class="tfoot"><span class="tcount"></span>
+   <div class="xp"><button type="button" class="btn" data-xp="open" aria-expanded="false">Export</button>
+    <div class="xpm" hidden>${Object.entries(FORMATS).map(([k, f]) => `<button type="button" data-xp="${k}">${esc(f.label)}</button>`).join("")}</div>
+    <span class="xpn" role="status"></span></div>
+   <div class="pager"><button type="button" class="btn" data-p="-1">Previous</button><button type="button" class="btn" data-p="1">Next</button></div></div>`;
  const tbody = el.querySelector("tbody");
  const phaseRank = p => p.length ? parseInt((p[0].match(/\d/) || [9])[0]) : 9;
  function draw() {
@@ -582,6 +677,7 @@ function mountTable(el) {
   let list = st.recs.filter(r => (!st.src || r.s === st.src) && (!st.reason || (st.reason === "notfail" ? r.s === "t" && UNF.has(r.r) : r.r === st.reason)) && (!st.phase || r.ph.includes(st.phase)) && (!q || r.txt.includes(q) || nm(r.why).includes(q) || nm(r.sp).includes(q) || nm(r.id).includes(q)));
   const by = { r: (a, b) => RANK[a.r] - RANK[b.r] || b.y - a.y, y: (a, b) => (a.y || 0) - (b.y || 0), ph: (a, b) => phaseRank(a.ph) - phaseRank(b.ph) };
   list.sort((a, b) => by[st.sort](a, b) * st.dir);
+  st.list = list;   // the export takes every record the filters leave, not just this page
   const pages = Math.max(1, Math.ceil(list.length / st.per)); st.page = Math.min(st.page, pages - 1);
   const slice = list.slice(st.page * st.per, st.page * st.per + st.per);
   tbody.innerHTML = slice.length ? slice.map(t => `<tr data-rec="${t.i}" tabindex="0">
@@ -598,6 +694,18 @@ function mountTable(el) {
  }
  el.addEventListener("click", e => {
   const s = e.target.closest("[data-src]"); if (s) { st.src = s.dataset.src; st.page = 0; el.querySelectorAll("[data-src]").forEach(b => b.setAttribute("aria-pressed", b === s)); draw(); return; }
+  const x = e.target.closest("[data-xp]");
+  if (x) {
+   const menu = el.querySelector(".xpm"), open = el.querySelector('[data-xp="open"]'), note = el.querySelector(".xpn");
+   if (x.dataset.xp === "open") {
+    const show = menu.hidden; menu.hidden = !show; open.setAttribute("aria-expanded", show); note.textContent = "";
+   } else {
+    menu.hidden = true; open.setAttribute("aria-expanded", "false");
+    note.textContent = "Preparing…";
+    exportRecords(st.list || [], x.dataset.xp).then(m => { note.textContent = m; setTimeout(() => { if (note.textContent === m) note.textContent = ""; }, 6000); });
+   }
+   return;
+  }
   const p = e.target.closest("[data-p]"); if (p) { st.page += +p.dataset.p; draw(); el.scrollIntoView({ block: "start", behavior: "auto" }); return; }
   const th = e.target.closest("th[data-s] button"); if (th) { const k = th.parentElement.dataset.s; if (st.sort === k) st.dir *= -1; else { st.sort = k; st.dir = k === "y" ? -1 : 1; } st.page = 0; draw(); }
  });
