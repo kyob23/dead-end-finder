@@ -532,7 +532,7 @@ function asMarkdown(list) {
 // extra prose is that a model reading a bare table will treat every row as a failed drug, which is
 // the single worst misreading of this archive: most of these trials never tested the drug at all.
 // The caveats therefore travel WITH the data, not in a footnote the model can skip.
-const AI_CAP = 200;
+const AI_CAP = 100;   // ~55k characters: a comfortable paste. Filtered views are far smaller.
 
 function asPrompt(list) {
   const shown = list.slice(0, AI_CAP);
