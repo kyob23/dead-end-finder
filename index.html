@@ -1,8 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dead End Finder</title>
-<link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="A research dashboard of cancer research dead ends: stopped clinical trials with posted results, published papers reporting that a drug did not work or was not safe, and anonymous lab reports from researchers. Search a drug, lab code or gene, open a page per drug, check a candidate list, ask Claude to explain why a trial ended with a verified quote, watch drugs for new dead ends, save records with notes, and log a failed experiment for review. Looks like a modern SaaS analytics app with a sidebar and command search.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -366,6 +367,8 @@ ul.plain b { color:var(--text); font-weight:600; }
 .refs li{margin-bottom:8px}
 .refs i{font-style:italic}
 </style>
+</head>
+<body>
 <div class="app" id="app">
  <nav class="nav" aria-label="Main">
   <a class="brand" href="#overview" data-nav="overview">
@@ -1896,3 +1899,5 @@ go(parse(), false);
 initServices().then(() => { initStore(); initWatch(); initReports(); if ($("dr-ai")) $("dr-ai").innerHTML = aiBlock(BYKEY.get($("dr-ai").dataset.key)); if (route && route.v === "log") render(); });
 })();
 </script>
+</body>
+</html>
