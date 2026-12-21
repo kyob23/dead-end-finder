@@ -324,6 +324,11 @@ dl.facts{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 14px;ma
          font-weight:600; letter-spacing:.01em; vertical-align:2px; cursor:help;
          background:light-dark(#fdf2d8,#3a2f12); color:light-dark(#7a5a00,#e8c76a);
          border:1px solid light-dark(#e8d08a,#5c4a1c); }
+.combo h4 { margin:16px 0 6px; font-size:13px; font-weight:600; color:var(--muted); }
+.combo p { margin:0 0 10px; }
+ul.plain { margin:10px 0 0; padding:0; list-style:none; font-size:13px; color:var(--muted); }
+ul.plain li { padding:3px 0; }
+ul.plain b { color:var(--text); font-weight:600; }
 .xp { position:relative; display:inline-flex; align-items:center; gap:8px; }
 .xpm { position:absolute; bottom:calc(100% + 6px); left:0; z-index:30; min-width:200px; padding:4px;
        background:var(--panel); border:1px solid var(--border); border-radius:10px;
@@ -807,16 +812,17 @@ function offsite(q) {
  const pm = "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(parts.map(t => `"${t}"`).join(" AND ") + " AND cancer");
  return `<a class="btn" href="${ct}" target="_blank" rel="noopener">All cancer trials on ClinicalTrials.gov ↗</a><a class="btn" href="${pm}" target="_blank" rel="noopener">Search PubMed ↗</a>`;
 }
-function entityPage({ title, sub, recs, aka, crumbs, self, act, searchTerms, extra }) {
+function entityPage({ title, sub, recs, aka, crumbs, self, act, searchTerms, extra, lead }) {
  const s = stats(recs);
  if (!recs.length) return { crumbs, html: `<div class="ph"><div><h1>${esc(title)}</h1>${sub}</div>${act || ""}</div><section class="panel"><div class="none none-l"><b>No failure on record — which is not the same as untested</b>
-  <p>This archive holds only trials that were <b>stopped</b> and papers reporting that a drug <b>didn't work</b>. Trials that finished, and trials still running, are not in here at all: ${fmt(14678)} stopped cancer trials, out of more than 100,000 cancer trials registered. So a blank result means nobody has failed at this <em>on record</em>. It does not mean nobody has tried it.</p>
+  <p>This archive holds only trials that were <b>stopped</b> and papers reporting that a drug <b>didn't work</b>. Trials that finished, and trials still running, are not in here at all: ${fmt(TR.length)} stopped cancer trials, out of more than 100,000 cancer trials registered. So a blank result means nobody has failed at this <em>on record</em>. It does not mean nobody has tried it.</p>
   <p>Check the spelling, try a brand name or lab code, or search one drug at a time. To find out whether it has been done at all, search the full registries:</p>
   <div class="row" style="justify-content:center">${offsite(searchTerms || title)}</div></div></section>` };
  return {
   crumbs,
   html: `<div class="ph"><div><h1>${esc(title)}</h1>${sub}${aka || ""}</div>${act || ""}</div>
   ${kpis(s)}
+  ${lead || ""}
   <div class="grid">${panel("Dead ends by year", "Trials by start year, papers by publication year", yearChart(recs), legend())}${panel("Why they stopped", plural(s.n, "record"), reasonBars(s) + unfNote(recs))}</div>
   <div class="grid even">${panel("Cancers it was tested in", "Most frequent", topList(topConditions(recs)))}${extra || panel("Most often paired with", "Drugs in the same stopped studies", topList(partners(recs, self || new Set()), true))}</div>
   ${recordTable(recs)}`
@@ -832,12 +838,55 @@ function pageDrug(g) {
  const names = AKA[g] || [];
  return entityPage({ title: D[g][0], sub: `<p>${names.length ? `Also known as ${plural(names.length, "other name")}. Searching any of them finds this drug.` : "Recorded under one name."}</p>`, recs: byDrug[g], aka: akaTags(names, "g" + g), crumbs: [["Drugs", "drugs"], [D[g][0]]], self: new Set([g]), act: watchBtn("d", D[g][0], D[g][0]), searchTerms: D[g][0] });
 }
+// Most oncology trials are combinations, so "has A + B been tried together, and what happened"
+// is the question a protocol gets designed around. The search already ANDs its terms, but
+// matching the text is not the same as the two drugs having been in the same regimen: a trial
+// comparing A *versus* B matches every word and tells you nothing about the combination. The
+// drug index on each record does distinguish them, so split the hits on it and say which is which.
+function comboView(info, hits) {
+  const drugTerms = info.filter(x => x.g.size);
+  if (drugTerms.length < 2) return null;
+  const together = hits.filter(t => drugTerms.every(x => t.d.some(d => x.g.has(d))));
+  const names = drugTerms.map(x => {
+    const g = [...x.g][0];
+    return D[g] ? D[g][0] : x.term;
+  });
+  const pretty = names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  const each = drugTerms.map((x, i) => {
+    const n = T.filter(t => t.d.some(d => x.g.has(d))).length;
+    return `<li><b>${esc(names[i])}</b> — ${plural(n, "record")} on its own</li>`;
+  }).join("");
+
+  if (!together.length) {
+    return panel("Given together", "This exact combination",
+      `<div class="none"><b>No trial here gave ${esc(pretty)} together</b>
+       <p>The ${fmt(hits.length)} record${hits.length === 1 ? " below mentions" : "s below mention"} all these terms, but in none of them were
+       the drugs part of the same regimen — they appear as separate arms, as comparators, or in the text.</p>
+       <ul class="plain">${each}</ul>
+       <p><b>That is not a green light.</b> This archive holds only stopped trials and negative
+       papers, so "no record" means no <i>failure</i> is on record here. The combination may be
+       untried, or tried and never reported, or tried and still running.</p></div>`);
+  }
+  const s2 = stats(together);
+  const hard = together.filter(t => t.r === "efficacy" || t.r === "safety" || t.s === "c");
+  return panel("Given together", `${plural(together.length, "record")} where both were in the same regimen`,
+    `<div class="combo">
+      <p>${esc(pretty)} were given together in <b>${plural(together.length, "record")}</b> here.
+      ${hard.length ? `<b>${fmt(hard.length)} of them</b> ended because the treatment didn't work, wasn't safe, or missed its endpoint — read those first.`
+                    : `None of them stopped because the treatment didn't work or wasn't safe, so this is not evidence the combination failed.`}</p>
+      ${reasonBars(s2)}
+      <h4>Cancers it was tried in</h4>${topList(topConditions(together, 6))}
+      <ul class="plain">${each}</ul>
+    </div>`);
+}
+
 function pageSearch(q) {
  const { info, hits } = runSearch(q);
  const self = new Set(info.flatMap(x => [...x.g]));
  const aka = info.map(x => { const n = [...new Set([...x.g].flatMap(g => D[g]))].filter(n => nm(n) !== x.term); return n.length ? `<p style="margin-top:10px"><b style="color:var(--text);font-weight:500">${esc(x.term)}</b> also matches ${n.slice(0, 8).map(esc).join(", ")}${n.length > 8 ? ` and ${n.length - 8} more` : ""}.</p>` : ""; }).join("");
  const sub = `<p>${info.length > 1 ? `Records that match all ${info.length} terms. ` : ""}Matched by drug names, lab codes, titles, conditions and keywords.</p>`;
- return entityPage({ title: `“${q}”`, sub: sub + aka, recs: hits, crumbs: [["Search"], [q]], self, act: watchBtn("q", q, `“${q}”`), searchTerms: q });
+ return entityPage({ title: `“${q}”`, sub: sub + aka, recs: hits, crumbs: [["Search"], [q]], self,
+                     act: watchBtn("q", q, `“${q}”`), searchTerms: q, lead: comboView(info, hits) });
 }
 function pageList(kind) {
  const recs = kind === "trials" ? TR : kind === "completed" ? CM : PA, s = stats(recs);
