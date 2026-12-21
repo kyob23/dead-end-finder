@@ -250,7 +250,7 @@ dl.facts{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 14px;ma
  .tbl.rec td{border:0;padding:0!important}
  .tbl.rec .c-r{grid-column:1}.tbl.rec .c-y{grid-column:2;grid-row:1;text-align:right}.tbl.rec .c-sv{grid-column:3;grid-row:1;width:auto}
  .tbl.rec .c-t{grid-column:1 / -1;margin-top:6px}
- .tbl.rec .c-p,.tbl.rec .c-id{display:none}
+ .tbl.rec .c-p,.tbl.rec .c-id,.tbl.rec .c-n{display:none}  /* the narrow layout keeps reason, title, year */
  .tbl.rec tbody tr:hover td{background:none}
  .tbl.drugs .h-sm{display:none}
  dl.facts{grid-template-columns:100px minmax(0,1fr)}
@@ -460,6 +460,10 @@ function runSearch(q) {
 // ---------------------------------------------------------------- small views
 const dot = k => `<i style="background:var(--${k})"></i>`;
 const rsn = k => `<span class="rsn">${dot(k)}<span>${RN[k]}</span></span>`;
+const ENR = [["", "Any enrolment"], ["0", "Nobody enrolled"], ["1", "1 or more"],
+             ["10", "10 or more"], ["50", "50 or more"]];
+const enrolOK = (t, v) => !v || (v === "0" ? t.n === 0 : (t.n || 0) >= +v);
+
 const status = t => t.s === "p" ? "Paper" : t.s === "r" ? "Lab report" : t.s === "c" ? "Completed, missed endpoint" : t.st.charAt(0) + t.st.slice(1).toLowerCase();
 // Exporting the records someone has filtered down to. A protocol background, an IRB
 // justification or a grant application needs citations, not a browsing session, and retyping
@@ -498,7 +502,8 @@ function asRIS(list) {
 
 function asBibTeX(list) {
   return list.map(t => {
-    const key = (t.s === "p" ? "pmid" : "nct") + String(t.id).replace(/\W/g, "");
+    const id = String(t.id).replace(/\W/g, "");
+    const key = t.s === "p" ? "pmid" + id : id;   // NCT ids already carry their own prefix
     const f = [["title", t.t], ["year", t.yr], [t.s === "p" ? "journal" : "institution", t.sp],
                ["note", [(RN[t.r] || t.r), t.why].filter(Boolean).join(": ")], ["url", recUrl(t)]];
     const body = f.filter(([, v]) => v).map(([k, v]) =>
@@ -524,6 +529,11 @@ const FORMATS = {
 // artifact viewer a page cannot start its own download, so the save goes through the downloads
 // capability, and if the viewer declines that, the text goes to the clipboard instead. All three
 // paths end with the person holding the file, which is the point.
+function closeExport(el) {
+  const m = el.querySelector(".xpm");
+  if (m && !m.hidden) { m.hidden = true; el.querySelector('[data-xp="open"]').setAttribute("aria-expanded", "false"); }
+}
+
 async function exportRecords(list, kind) {
   const f = FORMATS[kind];
   if (!f || !list.length) return "Nothing to export";
@@ -655,7 +665,10 @@ const ro = new ResizeObserver(es => es.forEach(e => drawChart(e.target)));
 // ---------------------------------------------------------------- records table
 function recordTable(recs, opt = {}) {
  const id = "t" + Math.random().toString(36).slice(2, 8);
- tables.set(id, { recs, src: opt.src || "", reason: "", phase: "", q: "", sort: "r", dir: 1, page: 0, per: 25, showSrc: !opt.src });
+ const st = { recs, src: opt.src || "", src0: opt.src || "", reason: "", phase: "", enr: "", q: "", sort: "r", dir: 1, page: 0, per: 25, showSrc: !opt.src };
+ if (route && route.f && !tables.size) { Object.assign(st, route.f); route.f = null; st.lead = true; }
+ else if (!tables.size) st.lead = true;
+ tables.set(id, st);
  return `<section class="panel" data-table="${id}"></section>`;
 }
 const tables = new Map();
@@ -667,22 +680,28 @@ function mountTable(el) {
    ${st.showSrc ? `<div class="segc" role="group" aria-label="Record type">${[["", "All"], ["t", "Stopped"], ...(cnt.c ? [["c", "Missed endpoint"]] : []), ["p", "Papers"], ...(cnt.r ? [["r", "Lab reports"]] : [])].map(([v, l]) => `<button type="button" data-src="${v}" aria-pressed="${st.src === v}">${l}<em>${fmt(cnt[v])}</em></button>`).join("")}</div>` : ""}
    <select data-f="reason" aria-label="Reason"><option value="">All reasons</option><option value="notfail">Stopped, not failed</option>${R.map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select>
    ${phases.length ? `<select data-f="phase" aria-label="Phase"><option value="">All phases</option>${phases.map(p => `<option>${esc(p)}</option>`).join("")}</select>` : ""}
+   ${st.recs.some(r => r.n != null) ? `<select data-f="enr" aria-label="How many were enrolled">${ENR.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>` : ""}
    <input data-f="q" type="search" placeholder="Filter by word or record ID" aria-label="Filter these records by word or record ID">
   </div>
   <div class="tscroll"><table class="tbl rec"><thead><tr>
-   <th data-s="r" class="c-r"><button type="button">Reason</button></th><th class="c-t">Study</th><th data-s="ph" class="c-p"><button type="button">Phase</button></th><th data-s="y" class="c-y"><button type="button">Year</button></th><th class="c-id">Record</th><th class="c-sv"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Save</span></th>
+   <th data-s="r" class="c-r"><button type="button">Reason</button></th><th class="c-t">Study</th><th data-s="ph" class="c-p"><button type="button">Phase</button></th><th data-s="n" class="c-n"><button type="button">Enrolled</button></th><th data-s="y" class="c-y"><button type="button">Year</button></th><th class="c-id">Record</th><th class="c-sv"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Save</span></th>
   </tr></thead><tbody></tbody></table></div>
   <div class="tfoot"><span class="tcount"></span>
    <div class="xp"><button type="button" class="btn" data-xp="open" aria-expanded="false">Export</button>
     <div class="xpm" hidden>${Object.entries(FORMATS).map(([k, f]) => `<button type="button" data-xp="${k}">${esc(f.label)}</button>`).join("")}</div>
     <span class="xpn" role="status"></span></div>
    <div class="pager"><button type="button" class="btn" data-p="-1">Previous</button><button type="button" class="btn" data-p="1">Next</button></div></div>`;
+ // filters that arrived on the URL have to show in the controls, not just take effect
+ el.querySelectorAll("[data-f]").forEach(c => { const v = st[c.dataset.f]; if (v !== undefined && v !== "") c.value = v; });
+ el.querySelectorAll("[data-src]").forEach(b => b.setAttribute("aria-pressed", b.dataset.src === st.src));
  const tbody = el.querySelector("tbody");
  const phaseRank = p => p.length ? parseInt((p[0].match(/\d/) || [9])[0]) : 9;
  function draw() {
   const q = nm(st.q);
-  let list = st.recs.filter(r => (!st.src || r.s === st.src) && (!st.reason || (st.reason === "notfail" ? r.s === "t" && UNF.has(r.r) : r.r === st.reason)) && (!st.phase || r.ph.includes(st.phase)) && (!q || r.txt.includes(q) || nm(r.why).includes(q) || nm(r.sp).includes(q) || nm(r.id).includes(q)));
-  const by = { r: (a, b) => RANK[a.r] - RANK[b.r] || b.y - a.y, y: (a, b) => (a.y || 0) - (b.y || 0), ph: (a, b) => phaseRank(a.ph) - phaseRank(b.ph) };
+  let list = st.recs.filter(r => (!st.src || r.s === st.src) && (!st.reason || (st.reason === "notfail" ? r.s === "t" && UNF.has(r.r) : r.r === st.reason)) && (!st.phase || r.ph.includes(st.phase)) && enrolOK(r, st.enr) && (!q || r.txt.includes(q) || nm(r.why).includes(q) || nm(r.sp).includes(q) || nm(r.id).includes(q)));
+  const by = { r: (a, b) => RANK[a.r] - RANK[b.r] || b.y - a.y, y: (a, b) => (a.y || 0) - (b.y || 0),
+               n: (a, b) => (a.n == null ? -1 : a.n) - (b.n == null ? -1 : b.n),
+               ph: (a, b) => phaseRank(a.ph) - phaseRank(b.ph) };
   list.sort((a, b) => by[st.sort](a, b) * st.dir);
   st.list = list;   // the export takes every record the filters leave, not just this page
   const pages = Math.max(1, Math.ceil(list.length / st.per)); st.page = Math.min(st.page, pages - 1);
@@ -691,10 +710,12 @@ function mountTable(el) {
    <td class="c-r">${rsn(t.r)}</td>
    <td class="c-t"><div class="tt">${esc(t.t)}</div><div class="tm">${esc(status(t))}${t.sp ? " · " + esc(t.sp) : ""}${t.d.length ? " · " + t.d.slice(0, 3).map(g => esc(D[g][0])).join(", ") : ""}</div></td>
    <td class="c-p dim">${t.ph.length ? esc(t.ph.join(", ")) : "—"}</td>
+   <td class="c-n dim mono">${t.n == null ? "—" : fmt(t.n)}</td>
    <td class="c-y dim mono">${t.yr ? esc(t.yr) : "—"}</td>
    <td class="c-id"><span class="idc">${t.s === "p" ? "PMID " : ""}${esc(t.id)}</span></td><td class="c-sv">${saveBtn(t)}</td></tr>`).join("")
-   : `<tr><td colspan="6"><div class="none"><b>Nothing matches these filters</b>Clear a filter to see more records.</div></td></tr>`;
+   : `<tr><td colspan="7"><div class="none"><b>Nothing matches these filters</b>Clear a filter to see more records.</div></td></tr>`;
   el.querySelector(".tcount").textContent = list.length ? `${fmt(st.page * st.per + 1)}–${fmt(st.page * st.per + slice.length)} of ${plural(list.length, "record")}` : "0 records";
+  if (st.lead) writeFilters(st);
   el.querySelector('[data-p="-1"]').disabled = st.page === 0;
   el.querySelector('[data-p="1"]').disabled = st.page >= pages - 1;
   el.querySelectorAll("th[data-s]").forEach(th => th.dataset.s === st.sort ? th.setAttribute("aria-sort", st.dir === 1 ? (st.sort === "r" ? "ascending" : st.sort === "y" ? "ascending" : "ascending") : "descending") : th.removeAttribute("aria-sort"));
@@ -702,6 +723,7 @@ function mountTable(el) {
  el.addEventListener("click", e => {
   const s = e.target.closest("[data-src]"); if (s) { st.src = s.dataset.src; st.page = 0; el.querySelectorAll("[data-src]").forEach(b => b.setAttribute("aria-pressed", b === s)); draw(); return; }
   const x = e.target.closest("[data-xp]");
+  if (!x) closeExport(el);
   if (x) {
    const menu = el.querySelector(".xpm"), open = el.querySelector('[data-xp="open"]'), note = el.querySelector(".xpn");
    if (x.dataset.xp === "open") {
@@ -717,6 +739,13 @@ function mountTable(el) {
   const th = e.target.closest("th[data-s] button"); if (th) { const k = th.parentElement.dataset.s; if (st.sort === k) st.dir *= -1; else { st.sort = k; st.dir = k === "y" ? -1 : 1; } st.page = 0; draw(); }
  });
  el.addEventListener("input", e => { const f = e.target.dataset.f; if (!f) return; st[f] = e.target.value; st.page = 0; draw(); });
+ // a menu that stays open while you browse is a menu that is in the way
+ document.addEventListener("click", e => { if (!e.target.closest(".xp")) closeExport(el); });
+ document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const m = el.querySelector(".xpm");
+  if (m && !m.hidden) { closeExport(el); el.querySelector('[data-xp="open"]').focus(); }
+ });
  draw();
 }
 
@@ -1568,11 +1597,34 @@ function pageAbout() {
 
 // ---------------------------------------------------------------- router
 let route = null, selfNav = false;
+// Filters live in the hash so a narrowed view can be sent to someone. "Stopped trials, phase 3,
+// safety, pancreatic" is a view worth sharing, and until now copying the URL lost all of it.
+// Note this works fully on the public site; the artifact viewer only carries a plain #name
+// between the page and its own address bar, so a link copied there keeps the page, not the
+// filters.
+const FKEYS = ["src", "reason", "phase", "enr", "q", "sort", "dir"];
+function readFilters(qs) {
+ const p = new URLSearchParams(qs), f = {};
+ FKEYS.forEach(k => { if (p.has(k)) f[k] = k === "dir" ? (+p.get(k) < 0 ? -1 : 1) : p.get(k); });
+ return Object.keys(f).length ? f : null;
+}
+function writeFilters(st) {
+ // the page's own starting point isn't a filter: #trials shouldn't carry src=t around
+ const base = { src: st.src0 || "", reason: "", phase: "", enr: "", q: "", sort: "r", dir: 1 };
+ const p = new URLSearchParams();
+ FKEYS.forEach(k => { if (st[k] !== undefined && String(st[k]) !== String(base[k])) p.set(k, st[k]); });
+ const qs = p.toString(), here = location.hash.slice(1).split("?")[0];
+ const next = "#" + here + (qs ? "?" + qs : "");
+ if (location.hash === next) return;
+ try { history.replaceState(null, "", next); } catch (e) { /* sandboxes may refuse; filters still work */ }
+}
+
 function parse() {
- const h = location.hash.slice(1);
- if (/^drug-\d+$/.test(h)) return { v: "drug", g: +h.slice(5) };
- if (/^target-\d+$/.test(h)) return { v: "target", i: +h.slice(7) };
- if (["drugs", "targets", "trials", "completed", "papers", "about", "check", "unfinished", "repeat", "saved", "watch", "log", "reports"].includes(h)) return { v: h };
+ const raw = location.hash.slice(1), [h, qs] = [raw.split("?")[0], raw.split("?").slice(1).join("?")];
+ const f = qs ? readFilters(qs) : null;
+ if (/^drug-\d+$/.test(h)) return { v: "drug", g: +h.slice(5), f };
+ if (/^target-\d+$/.test(h)) return { v: "target", i: +h.slice(7), f };
+ if (["drugs", "targets", "trials", "completed", "papers", "about", "check", "unfinished", "repeat", "saved", "watch", "log", "reports"].includes(h)) return { v: h, f };
  return { v: "overview" };
 }
 function go(r, push = true) {
