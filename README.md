@@ -18,6 +18,18 @@ next trial is designed.
 **63% of stopped cancer trials never tested the drug at all.** They ran out of money, could not
 recruit, or lost their site. A drug in that pile is not a dead end — it is an open question.
 
+## Using it from code or an AI assistant
+
+The site loads its data after the page opens, so fetching the HTML alone shows you nothing. Fetch
+the JSON instead — it is CORS-open and needs no key.
+
+- [`SCHEMA.md`](SCHEMA.md) — what every key in `dead-ends.json` means
+- [`llms.txt`](llms.txt) — a short orientation for AI agents, at the site root
+- [`api/`](api/) — smaller pre-aggregated files for targets and drugs
+- [`connector/`](connector/) — an MCP server giving an assistant five read-only tools
+- In the site's Export menu, **Copy for AI** copies any filtered view as a prompt-ready block,
+  with the caveats about stopped-vs-failed included so a model cannot skip them.
+
 ## Accuracy
 
 Measured, not asserted: 300 records read by hand across three samples, each drawn after the

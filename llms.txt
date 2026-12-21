@@ -1,0 +1,40 @@
+# Dead End Finder
+
+> A searchable archive of cancer research that did not work: 16,095 records covering 15,132
+> stopped clinical trials, 686 trials that completed but missed their primary endpoint, and 277
+> published papers with negative conclusions, across 7,132 drugs. Built from ClinicalTrials.gov
+> and PubMed. Free, no account, open source.
+
+The site at https://kyob23.github.io/dead-end-finder/ is a client-side application: it loads its
+data after the page opens, so fetching the HTML alone will not show you any records. Fetch the
+JSON instead — it is plain, CORS-open and needs no key.
+
+## Before you summarise anything from this archive
+
+- A stopped trial is usually NOT a failed drug. 9,810 of the 15,132 stopped trials (65%) ended for
+  reasons unrelated to whether the drug worked: funding, enrollment, drug supply, staffing. Those
+  ideas were never tested. Only the reason labels `efficacy` and `safety` are evidence against a drug.
+- Each record carries `why`, the sponsor's or author's own wording. Quote that rather than the
+  label wherever a person will read the output.
+- The reason labels are 89% accurate, hand-measured on 300 records. The label `other` is only 63%
+  accurate and should be treated as unread.
+- Absence is not evidence. A drug with no record here has not been shown to work or to be safe;
+  most negative results are never published at all.
+
+## Data
+
+- [Full archive](https://kyob23.github.io/dead-end-finder/dead-ends.json): all 16,095 records, 10.8 MB JSON
+- [Field reference](https://github.com/kyob23/dead-end-finder/blob/main/SCHEMA.md): what every key means
+- [Targets](https://kyob23.github.io/dead-end-finder/api/targets.json): 83 targets with UniProt accessions and per-reason counts, 28 KB
+- [Drugs](https://kyob23.github.io/dead-end-finder/api/drugs.json): 1,140 drugs with ChEMBL ids and InChIKeys, 248 KB
+- [Endpoint notes](https://github.com/kyob23/dead-end-finder/blob/main/api/README.md): why to join on target rather than drug name
+
+## Tools
+
+- [MCP server](https://github.com/kyob23/dead-end-finder/tree/main/connector): five read-only tools for an AI assistant — search, drug profile, target profile, check a list, get one record. Node 18+, no packages.
+- [Agent skill](https://github.com/kyob23/dead-end-finder/tree/main/skill): the same archive as a loadable skill.
+- The site's Export menu has a "Copy for AI" option that copies any filtered view as a prompt-ready block with these caveats included.
+
+## Accuracy
+
+- [Audit](https://github.com/kyob23/dead-end-finder/tree/main/audit): the method, the per-label table and all 300 hand judgements.

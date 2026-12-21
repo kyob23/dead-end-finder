@@ -523,7 +523,56 @@ function asMarkdown(list) {
           "| --- | --- | --- | --- | --- |"].concat(rows).join("\n");
 }
 
+// Built for pasting into a chat assistant rather than for a reference manager. The point of the
+// extra prose is that a model reading a bare table will treat every row as a failed drug, which is
+// the single worst misreading of this archive: most of these trials never tested the drug at all.
+// The caveats therefore travel WITH the data, not in a footnote the model can skip.
+const AI_CAP = 200;
+
+function asPrompt(list) {
+  const shown = list.slice(0, AI_CAP);
+  const head = [
+    "Dead End Finder — " + plural(list.length, "record") +
+      (list.length > AI_CAP ? " matched, first " + AI_CAP + " included below" : ""),
+    "Filtered view: " + location.href,
+    "Retrieved: " + new Date().toISOString().slice(0, 10),
+    "",
+    "WHAT THIS IS",
+    "Cancer trials that stopped early, trials that completed but missed their primary endpoint,",
+    "and published papers whose conclusions are negative. Drawn from ClinicalTrials.gov and PubMed.",
+    "Each record's \"Reason given\" is the sponsor's or author's own wording, quoted verbatim.",
+    "",
+    "HOW TO READ THIS BEFORE YOU SUMMARISE IT",
+    "1. A stopped trial is usually NOT a failed drug. Reasons labelled enrollment, business,",
+    "   supply or logistics mean the trial ended for reasons unrelated to whether the drug worked,",
+    "   so the idea was never actually tested. Only efficacy and safety are evidence against a drug.",
+    "2. The reason labels are 89% accurate, measured by hand on 300 records. The label \"other\"",
+    "   is only 63% accurate — for those, ignore the label and read the quoted wording.",
+    "3. Absence is not evidence. A drug with no record here has not been shown to be safe or",
+    "   effective; most negative results are never published at all.",
+    "4. Quote the sponsor's wording rather than the label when a person will read your answer.",
+    "",
+    "RECORDS",
+  ].join("\n");
+
+  const body = shown.map((t, i) => {
+    const bits = [(i + 1) + ". " + t.id + "  [" + (SRCNAME[t.s] || t.s) + "]"];
+    bits.push("   Title: " + (t.t || "").replace(/\s+/g, " "));
+    bits.push("   Reason: " + (RN[t.r] || t.r) + (t.why ? " — \"" + String(t.why).replace(/\s+/g, " ") + "\"" : ""));
+    const meta = [t.ph && t.ph.length ? t.ph.join(", ") : "", t.yr || "",
+                  t.n == null ? "" : "enrolled " + t.n, t.sp || ""].filter(Boolean);
+    if (meta.length) bits.push("   " + meta.join(" · "));
+    const dg = drugsOf(t); if (dg) bits.push("   Drugs: " + dg);
+    const cn = condsOf(t); if (cn) bits.push("   Cancers: " + cn);
+    const u = recUrl(t); if (u) bits.push("   " + u);
+    return bits.join("\n");
+  }).join("\n\n");
+
+  return head + "\n" + body + "\n";
+}
+
 const FORMATS = {
+  ai: { name: "txt", mime: "text/plain", make: asPrompt, clip: true, label: "Copy for AI (ChatGPT, Claude)" },
   csv: { name: "csv", mime: "text/csv", make: asCSV, label: "CSV (spreadsheet)" },
   ris: { name: "ris", mime: "application/x-research-info-systems", make: asRIS, label: "RIS (Zotero, EndNote)" },
   bib: { name: "bib", mime: "application/x-bibtex", make: asBibTeX, label: "BibTeX" },
@@ -544,6 +593,13 @@ async function exportRecords(list, kind) {
   if (!f || !list.length) return "Nothing to export";
   const text = f.make(list);
   const file = "dead-ends-" + new Date().toISOString().slice(0, 10) + "." + f.name;
+  if (f.clip) {                        // headed for a chat box: the clipboard is the destination
+    try {
+      await navigator.clipboard.writeText(text);
+      const n = Math.min(list.length, AI_CAP);
+      return plural(n, "record") + " copied — paste into ChatGPT or Claude";
+    } catch (e) { /* no clipboard permission: fall through and save a file */ }
+  }
   if (window.claude && typeof window.claude.use === "function") {
     try {
       const dl = await window.claude.use("downloads");
