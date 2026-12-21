@@ -529,12 +529,20 @@ function asMarkdown(list) {
 // The caveats therefore travel WITH the data, not in a footnote the model can skip.
 const AI_CAP = 100;   // ~55k characters: a comfortable paste. Filtered views are far smaller.
 
+// The URL reproduces a filtered table, but a search deliberately keeps its term out of the hash,
+// so for a search we name the term instead of handing over a link that would not reproduce it.
+function viewLine() {
+  const r = (typeof route === "object" && route) ? route : null;
+  if (r && r.v === "search" && r.q) return 'Search: "' + r.q + '"  (' + location.href + ')';
+  return "Filtered view: " + location.href;
+}
+
 function asPrompt(list) {
   const shown = list.slice(0, AI_CAP);
   const head = [
     "Dead End Finder — " + plural(list.length, "record") +
       (list.length > AI_CAP ? " matched, first " + AI_CAP + " included below" : ""),
-    "Filtered view: " + location.href,
+    viewLine(),
     "Retrieved: " + new Date().toISOString().slice(0, 10),
     "",
     "WHAT THIS IS",
