@@ -1,0 +1,13 @@
+{
+  "name": "kyob23-dead-ends",
+  "owner": {
+    "name": "Kyle O'Brien"
+  },
+  "plugins": [
+    {
+      "name": "dead-end-finder",
+      "source": "./"
+    }
+  ],
+  "description": "Research tools built on the Dead End Finder archive of cancer trials and papers that didn't work."
+}

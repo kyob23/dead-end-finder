@@ -18,6 +18,17 @@ next trial is designed.
 **63% of stopped cancer trials never tested the drug at all.** They ran out of money, could not
 recruit, or lost their site. A drug in that pile is not a dead end — it is an open question.
 
+## Use it inside Claude
+
+Install the skill in Claude Code:
+
+```
+/plugin install dead-end-finder --marketplace kyob23/dead-end-finder
+```
+
+Then ask Claude whether a drug, combination or candidate list has already hit a dead end. The
+skill carries its own offline copy of the archive, so it works without network access.
+
 ## Using it from code or an AI assistant
 
 The site loads its data after the page opens, so fetching the HTML alone shows you nothing. Fetch

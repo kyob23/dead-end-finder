@@ -1,7 +1,7 @@
 """Make the compact archive the Claude skill and connector read.
 
   python3 export_lite.py site/dead-ends.json
-writes skill/dead-end-finder/data/dead-ends-lite.json.gz and connector/data/dead-ends-lite.json.gz
+writes skills/dead-end-finder/data/dead-ends-lite.json.gz and connector/data/dead-ends-lite.json.gz
 """
 import gzip, json, os, shutil, sys
 
@@ -12,7 +12,7 @@ def main(src):
     with open(src, encoding="utf-8") as f:
         d = json.load(f)
     lite = {"built": d["built"], "drugs": d["drugs"], "targets": d.get("targets", []), "trials": [{k: t[k] for k in KEEP if t.get(k) not in (None, "", [])} for t in d["trials"]]}
-    a = os.path.join(HERE, "skill", "dead-end-finder", "data", "dead-ends-lite.json.gz")
+    a = os.path.join(HERE, "skills", "dead-end-finder", "data", "dead-ends-lite.json.gz")
     os.makedirs(os.path.dirname(a), exist_ok=True)
     with gzip.open(a, "wt", encoding="utf-8", compresslevel=9) as f:
         json.dump(lite, f, separators=(",", ":"), ensure_ascii=False)
