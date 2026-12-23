@@ -2,7 +2,7 @@
   "name": "dead-end-finder",
   "displayName": "Dead End Finder",
   "description": "Check whether a cancer drug, combination or target has already hit a dead end \u2014 stopped trials, missed endpoints, negative papers \u2014 before proposing or testing it. Separates drugs that failed from trials that merely stopped.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Kyle O'Brien"
   },
