@@ -18,6 +18,16 @@ next trial is designed.
 **63% of stopped cancer trials never tested the drug at all.** They ran out of money, could not
 recruit, or lost their site. A drug in that pile is not a dead end — it is an open question.
 
+## Licence
+
+The code and the compiled archive in this repository are MIT licensed (see `LICENSE`).
+
+That covers this project's own work. The underlying records come from elsewhere and keep their
+own terms: trial records are from ClinicalTrials.gov, a US government source in the public
+domain, and the paper entries hold short quoted sentences from PubMed abstracts whose articles
+remain under their publishers' copyright. Cite the original record or paper, not this project,
+when the source is what matters.
+
 ## Use it inside Claude
 
 Install the skill in Claude Code:
